@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guía de uso · Motor de presentaciones</title>
+<link rel="stylesheet" href="motor/presentacion.css">
+<link rel="stylesheet" href="mi_estilo.css">
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════════════════
+     GUÍA DE USO DEL MOTOR DE PRESENTACIONES
+     Cada diapositiva muestra a la izquierda el CÓDIGO que escribes y a la
+     derecha el RESULTADO. Copia y pega lo que necesites en tus clases.
+     ═══════════════════════════════════════════════════════════════════ -->
+<main class="presentacion" data-titulo="Guía de uso del motor de presentaciones" data-subtitulo="Componentes para escribir tus clases en HTML">
+
+  <!-- Portada automática: si la dejas vacía, el motor la arma sola -->
+  <section class="slide portada"></section>
+
+  <!-- ───────────────────────────────────────────────────────────── -->
+  <section class="slide" data-titulo="1 · Estructura de un archivo de clase" data-escala="1.1">
+    <div class="columnas" data-anchos="58,42">
+      <pre class="codigo">&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;title&gt;S01_C1 · Proposiciones&lt;/title&gt;
+  &lt;link rel="stylesheet" href="motor/presentacion.css"&gt;
+  &lt;link rel="stylesheet" href="mi_estilo.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;main class="presentacion"&gt;
+
+  &lt;section class="slide portada"&gt;&lt;/section&gt;
+
+  &lt;section class="slide" data-titulo="Mi primera diapositiva"&gt;
+    &lt;p&gt;Hola, mundo.&lt;/p&gt;
+  &lt;/section&gt;
+
+&lt;/main&gt;
+&lt;!-- datos de la planificación (no tocar) --&gt;
+&lt;script src="../../carga_academica_2027-1.js"&gt;&lt;/script&gt;
+&lt;script src="../programa_220165.js"&gt;&lt;/script&gt;
+&lt;script src="../planificacion_general.js"&gt;&lt;/script&gt;
+&lt;script src="config_presentaciones.js"&gt;&lt;/script&gt;
+&lt;script src="motor/presentacion.js"&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+      <div>
+        <ul>
+          <li>El nombre del archivo (<code>S01_C1.html</code>) dice al motor <strong>qué clase es</strong>: de ahí saca fecha, tema y RA.</li>
+          <li class="fragment">Cada <code>&lt;section class="slide"&gt;</code> es <strong>una diapositiva</strong>.</li>
+          <li class="fragment"><code>data-titulo</code> pone la banda azul con el título.</li>
+          <li class="fragment">La barra gris, el pie y el temporizador los agrega el motor: <strong>no los escribes</strong>.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────────────────────────────────────────────────────── -->
+  <section class="slide" data-titulo="2 · Texto, listas y énfasis">
+    <div class="columnas">
+      <pre class="codigo">&lt;section class="slide" data-titulo="…"&gt;
+  &lt;p&gt;Un párrafo con &lt;strong&gt;negrita&lt;/strong&gt;,
+     &lt;em&gt;cursiva&lt;/em&gt; y &lt;u&gt;subrayado&lt;/u&gt;.&lt;/p&gt;
+  &lt;ul&gt;
+    &lt;li&gt;Viñeta
+      &lt;ul&gt;&lt;li&gt;Sub-viñeta&lt;/li&gt;&lt;/ul&gt;
+    &lt;/li&gt;
+  &lt;/ul&gt;
+  &lt;ol&gt;
+    &lt;li&gt;Primero&lt;/li&gt;
+    &lt;li&gt;Segundo&lt;/li&gt;
+  &lt;/ol&gt;
+  &lt;p&gt;&lt;span class="rojo"&gt;Ojo&lt;/span&gt; y
+     &lt;span class="resaltar"&gt;clave&lt;/span&gt;&lt;/p&gt;
+&lt;/section&gt;</pre>
+      <div>
+        <p>Un párrafo con <strong>negrita</strong>, <em>cursiva</em> y <u>subrayado</u>.</p>
+        <ul><li>Viñeta<ul><li>Sub-viñeta</li></ul></li></ul>
+        <ol><li>Primero</li><li>Segundo</li></ol>
+        <p><span class="rojo">Ojo</span> y <span class="resaltar">clave</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────────────────────────────────────────────────────── -->
+  <section class="slide" data-titulo="3 · Aparecer por pasos (el \pause de Beamer)">
+    <div class="columnas">
+      <pre class="codigo">&lt;p class="fragment"&gt;Aparece con el 1er clic&lt;/p&gt;
+&lt;p class="fragment"&gt;Aparece con el 2º clic&lt;/p&gt;
+
+&lt;ul&gt;
+  &lt;li class="fragment"&gt;Funciona en viñetas&lt;/li&gt;
+  &lt;li class="fragment"&gt;…y en cualquier elemento&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;!-- aparece solo, sin clic --&gt;
+&lt;p class="fragment-auto" data-delay="800"&gt;…&lt;/p&gt;</pre>
+      <div>
+        <p class="fragment">Aparece con el 1er clic</p>
+        <p class="fragment">Aparece con el 2º clic</p>
+        <ul><li class="fragment">Funciona en viñetas</li><li class="fragment">…y en cualquier elemento</li></ul>
+        <p class="fragment-auto" data-delay="800"><em>Este apareció solo (fragment-auto).</em></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────────────────────────────────────────────────────── -->
+  <section class="slide" data-titulo="4 · Fórmulas (igual que en LaTeX)">
+    <div class="columnas">
+      <pre class="codigo">&lt;p&gt;En línea: $p \wedge q$ o \(x^2+1\)&lt;/p&gt;
+
+&lt;p&gt;Destacada:&lt;/p&gt;
+$$ \sin^2\theta + \cos^2\theta = 1 $$
+
+\[ (a+b)^n = \sum_{k=0}^{n}
+   \binom{n}{k} a^{n-k} b^k \]</pre>
+      <div>
+        <p>En línea: $p \wedge q$ o \(x^2+1\)</p>
+        <p>Destacada:</p>
+        $$ \sin^2\theta + \cos^2\theta = 1 $$
+        \[ (a+b)^n = \sum_{k=0}^{n} \binom{n}{k} a^{n-k} b^k \]
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────────────────────────────────────────────────────── -->
+  <section class="slide denso" data-titulo="5 · Cajas teóricas (mismas que guías y manual)">
+    <div class="columnas" data-anchos="47,53">
+      <pre class="codigo">&lt;div class="definicion" data-titulo="Proposición"&gt;
+  &lt;p&gt;Enunciado que es V o F.&lt;/p&gt;
+&lt;/div&gt;
+
+&lt;div class="ejemplo fragment"&gt;
+  &lt;p&gt;¿$2+2=5$ es proposición?&lt;/p&gt;
+  &lt;div class="solucion"&gt;Sí, y es falsa.&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- también: teorema, propiedad, ejercicio,
+     observacion, y bloque (caja azul simple) --&gt;
+&lt;div class="bloque" data-titulo="Recuerda"&gt;…&lt;/div&gt;</pre>
+      <div>
+        <div class="definicion" data-titulo="Proposición"><p>Enunciado que es V o F.</p></div>
+        <div class="ejemplo fragment"><p>¿$2+2=5$ es proposición?</p><div class="solucion">Sí, y es falsa.</div></div>
+        <div class="teorema fragment" data-titulo="De Morgan"><p>$\neg(p\wedge q)\equiv \neg p \vee \neg q$</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────────────────────────────────────────────────────── -->
+  <section class="slide" data-titulo="6 · Columnas e imágenes">
+    <div class="columnas" data-anchos="55,45">
+      <pre class="codigo">&lt;div class="columnas" data-anchos="60,40"&gt;
+  &lt;div&gt;
+    &lt;p&gt;Texto a la izquierda&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;div&gt;
+    &lt;figure&gt;
+      &lt;img src="IMG/LogoUBB.png" alt="UBB"&gt;
+      &lt;figcaption&gt;Pie de figura&lt;/figcaption&gt;
+    &lt;/figure&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- las imágenes van en PRESENTACIONES/IMG/ --&gt;</pre>
+      <div class="columnas" data-anchos="50,50">
+        <div><p>Texto a la izquierda</p></div>
+        <div><figure><img src="IMG/LogoUBB.png" alt="UBB"><figcaption>Pie de figura</figcaption></figure></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────────────────────────────────────────────────────── -->
+  <section class="slide" data-titulo="7 · Preguntas de activación (P → R)" data-tiempo="3 min">
+    <div class="columnas" data-anchos="52,48">
+      <pre class="codigo">&lt;section class="slide" data-titulo="Activación"
+         data-tiempo="3 min"&gt;
+  &lt;div class="pyr"&gt;
+    &lt;div class="pregunta"&gt;¿Qué es una proposición?&lt;/div&gt;
+    &lt;div class="respuesta"&gt;Un enunciado V o F.&lt;/div&gt;
+    &lt;div class="pregunta"&gt;¿"Cierra la puerta" lo es?&lt;/div&gt;
+    &lt;div class="respuesta"&gt;No: es una orden.&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/section&gt;
+
+&lt;!-- data-tiempo pone ⌛ en el título y
+     pre-carga el temporizador (tecla T) --&gt;</pre>
+      <div class="pyr">
+        <div class="pregunta">¿Qué es una proposición?</div>
+        <div class="respuesta">Un enunciado que es verdadero o falso.</div>
+        <div class="pregunta">¿“Cierra la puerta” es una proposición?</div>
+        <div class="respuesta">No: es una orden, no se puede decir si es V o F.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────────────────────────────────────────────────────── -->
+  <section class="slide" data-titulo="8 · Diapositivas automáticas">
+    <pre class="codigo">&lt;section class="slide portada"&gt;&lt;/section&gt;            &lt;!-- título, fecha, RA de la clase --&gt;
+&lt;section class="slide indice" data-actual="Desarrollo"&gt;&lt;/section&gt;
+&lt;section class="slide agenda"&gt;&lt;/section&gt;             &lt;!-- agenda de tu planificación de aula --&gt;
+&lt;section class="slide objetivo"&gt;&lt;/section&gt;           &lt;!-- RA, criterios y objetivo de la sesión --&gt;
+&lt;section class="slide final"&gt;&lt;/section&gt;              &lt;!-- "Gracias por su atención…" --&gt;
+&lt;section class="slide final-ampolleta"&gt;&lt;/section&gt;    &lt;!-- tu animación de la ampolleta --&gt;
+
+&lt;!-- Si escribes algo DENTRO de la sección, el motor respeta lo tuyo. --&gt;
+&lt;!-- Agenda escrita a mano: --&gt;
+&lt;ol class="agenda"&gt;
+  &lt;li data-min="10" class="fragment"&gt;Activación&lt;/li&gt;
+  &lt;li data-min="50" class="fragment"&gt;Desarrollo&lt;/li&gt;
+&lt;/ol&gt;</pre>
+  </section>
+
+  <section class="slide indice" data-actual="Desarrollo"></section>
+
+  <!-- ───────────────────────────────────────────────────────────── -->
+  <section class="slide" data-titulo="9 · Tablas">
+    <div class="columnas">
+      <pre class="codigo">&lt;table class="data"&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;&lt;th&gt;$p$&lt;/th&gt;&lt;th&gt;$q$&lt;/th&gt;&lt;th&gt;$p\wedge q$&lt;/th&gt;&lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;&lt;td&gt;V&lt;/td&gt;&lt;td&gt;V&lt;/td&gt;&lt;td&gt;V&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td&gt;V&lt;/td&gt;&lt;td&gt;F&lt;/td&gt;&lt;td&gt;F&lt;/td&gt;&lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;</pre>
+      <table class="data">
+        <thead><tr><th>$p$</th><th>$q$</th><th>$p\wedge q$</th></tr></thead>
+        <tbody><tr><td>V</td><td>V</td><td>V</td></tr><tr><td>V</td><td>F</td><td>F</td></tr><tr><td>F</td><td>V</td><td>F</td></tr><tr><td>F</td><td>F</td><td>F</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ───────────────────────────────────────────────────────────── -->
+  <section class="slide denso" data-titulo="10 · QR, videos e interactivos">
+    <div class="columnas" data-anchos="58,42">
+      <pre class="codigo">&lt;!-- Código QR --&gt;
+&lt;div class="qr" data-url="https://www.geogebra.org"
+     data-etiqueta="Abrir GeoGebra"&gt;&lt;/div&gt;
+
+&lt;!-- Video: data-auto = solo, en bucle, sin sonido --&gt;
+&lt;video src="IMG/video.mp4" data-auto
+       data-enlace="https://www.dropbox.com/…"&gt;&lt;/video&gt;
+
+&lt;!-- Página interactiva o applet --&gt;
+&lt;iframe src="https://www.geogebra.org/calculator"
+        data-enlace="https://www.geogebra.org/calculator"&gt;&lt;/iframe&gt;
+
+&lt;!-- En Beamer, video e iframe se vuelven QR + enlace.
+     data-enlace es la dirección pública que irá en el QR. --&gt;</pre>
+      <div style="text-align:center">
+        <div class="qr" data-url="https://www.geogebra.org" data-etiqueta="Abrir GeoGebra"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────────────────────────────────────────────────────── -->
+  <section class="slide" data-titulo="11 · Tamaño, centrado y espacio">
+    <div class="columnas">
+      <pre class="codigo">&lt;section class="slide" data-escala="1.4"&gt;  &lt;!-- más grande --&gt;
+&lt;section class="slide centro"&gt;    &lt;!-- todo centrado --&gt;
+&lt;section class="slide denso"&gt;     &lt;!-- letra más chica --&gt;
+&lt;section class="slide sin-margen"&gt; &lt;!-- para iframes --&gt;
+
+&lt;!-- En vivo: teclas + y − ajustan la diapositiva
+     actual; Ctrl+S (o ⬇) lo guarda en el archivo
+     como data-escala. --&gt;</pre>
+      <div>
+        <div class="bloque" data-titulo="Consejo"><p>Escribe primero el contenido. Después, presentando, ajusta el tamaño con <strong>+</strong> / <strong>−</strong> y guárdalo con <strong>Ctrl+S</strong>.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────────────────────────────────────────────────────── -->
+  <section class="slide" data-titulo="12 · Atajos y exportar">
+    <table class="data">
+      <thead><tr><th>Tecla / botón</th><th>Qué hace</th></tr></thead>
+      <tbody>
+        <tr><td>← → · espacio · clicker</td><td>Avanza / retrocede (y revela fragmentos)</td></tr>
+        <tr><td>+ / −</td><td>Agranda / achica el CONTENIDO de la diapositiva actual (barra y título quedan fijos)</td></tr>
+        <tr><td>Ctrl+S · ⬇</td><td>Guarda los tamaños en tu archivo .html</td></tr>
+        <tr><td>T · ◔</td><td>Temporizador (reloj de arena, regresiva o cronómetro)</td></tr>
+        <tr><td>B · TeX</td><td>Exporta a Beamer (.tex para copiar o descargar)</td></tr>
+        <tr><td>E</td><td>Exporta un solo HTML con todo incluido, para compartir</td></tr>
+        <tr><td>F · ⤢</td><td>Pantalla completa</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="slide final-ampolleta"></section>
+
+</main>
+
+<script src="config_presentaciones.js"></script>
+<script src="motor/presentacion.js"></script>
+</body>
+</html>

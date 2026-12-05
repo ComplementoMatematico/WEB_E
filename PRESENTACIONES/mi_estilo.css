@@ -1,0 +1,24 @@
+/* =====================================================================
+   MI ESTILO · tus ajustes de diseño
+   ---------------------------------------------------------------------
+   Este archivo se carga DESPUÉS del motor, así que todo lo que escribas
+   aquí le gana. Es tu espacio para aprender CSS sin romper nada:
+   si algo sale mal, bórralo y el motor sigue intacto.
+
+   Ejemplos (cópialos FUERA de este comentario para activarlos):
+
+   1) Cambiar el azul de toda la presentación:
+      :root{ --uow:#003B75; }
+
+   2) Títulos de diapositiva un poco más chicos:
+      .frametitle{ font-size:calc(22px*var(--scale)); }
+
+   3) Una clase propia para resaltar texto:
+      .resaltar{ background:#fff3b0; padding:0 4px; border-radius:3px; }
+      … y en tu HTML:  <span class="resaltar">importante</span>
+   ===================================================================== */
+
+/* Resaltado amarillo (úsalo con <span class="resaltar">…</span>) */
+.resaltar{ background:#fff3b0; padding:0 4px; border-radius:3px; }
+/* Texto rojo en negrita, igual que <rojo> en las guías (<span class="rojo">…</span>) */
+.rojo{ color:#d00; font-weight:700; }
