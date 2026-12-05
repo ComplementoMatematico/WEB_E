@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clases Particulares — Prof. Bastiani Calabrano</title>
+<meta name="theme-color" content="#0e1929">
+<link rel="icon" href="logo_cm.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Work+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="plataforma.css">
+<script>
+  // Definida acá arriba para que exista ANTES de que el navegador
+  // intente cargar las imágenes (evita el error de referencia).
+  function handleImgError(img, filename){
+    img.onerror = null;
+    const box = document.createElement("div");
+    box.className = "img-missing";
+    box.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22"><rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="8.5" cy="9.5" r="1.4" fill="currentColor"/><path d="M21 16l-5.5-5.5L9 17" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span>Falta<br>' + filename + '</span>';
+    img.replaceWith(box);
+  }
+</script>
+</head>
+<body>
+
+<a class="skip-link" href="#ruta">Saltar a mi ruta de aprendizaje</a>
+
+<!-- textura de cuaderno de fondo -->
+<div class="notebook-bg" aria-hidden="true"></div>
+
+<!-- ===== NAVEGACIÓN SUPERIOR ===== -->
+<nav class="topnav" id="topnav" aria-label="Secciones">
+  <a class="topnav-brand" href="#inicio">
+    <img src="logo_cm.png" alt="" onerror="this.remove()">
+    <span>Complemento <b>Matemático</b></span>
+  </a>
+  <div class="topnav-links">
+    <a href="#proxima">Próxima clase</a>
+    <a href="#ruta">Mi ruta</a>
+    <a href="#calendario">Calendario</a>
+    <a href="#material">Material</a>
+  </div>
+  <button class="topnav-dudas" type="button" data-abrir-dudas>
+    <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M4 5h16v11H8l-4 4V5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9.5 9.2a2.5 2.5 0 1 1 3.3 2.4c-.5.2-.8.6-.8 1.1v.3M12 15.2h.01" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    Dudas
+    <span class="dot-badge" data-badge-respuestas hidden></span>
+  </button>
+</nav>
+
+<header class="site-header" id="inicio">
+  <div class="spiral" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
+  <div class="header-inner">
+    <div class="header-text">
+      <p class="eyebrow" id="headerEyebrow">Plataforma personal de estudio</p>
+      <h1 class="site-title">Clases Particulares de Álgebra y Cálculo: <span data-nombre>Fernando Ramirez</span></h1>
+      <p class="teacher-line">Prof. Bastiani Calabrano Inostroza</p>
+      <ul class="role-list">
+        <li>Licenciado en Educación</li>
+        <li>Profesor de Educación Media en Educación Matemática</li>
+      </ul>
+    </div>
+
+    <div class="avatar-wrap">
+      <div class="avatar-circle">
+        <img src="logo_cm.png" alt="Logo Complemento Matemático"
+             onerror="handleImgError(this, 'logo_cm.png')">
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- ===== INTRO: nombre + descripción + foto ===== -->
+  <section class="intro-section">
+    <div class="intro-card">
+      <p class="intro-eyebrow">Sobre mí</p>
+      <h3 class="intro-name">Prof. Bastiani Calabrano</h3>
+      <p class="intro-desc">
+        Realizo clases particulares personalizadas de Matemática y Física para enseñanza media y superior.
+        Aquí encontrarás tu <b>planificación</b>, tus <b>próximas clases</b>, todo el <b>material</b> y un espacio para
+        <b>enviarme tus dudas</b> cuando las tengas, con fotos de tu cuaderno incluidas.
+      </p>
+    </div>
+
+    <div class="intro-photo">
+      <div class="intro-photo-circle">
+        <img src="bastiani.png" alt="Bastiani Calabrano"
+             onerror="handleImgError(this, 'bastiani.png')">
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PRÓXIMA CLASE + AVANCE ===== -->
+  <section class="dash" id="proxima" aria-label="Tu próxima clase y tu avance">
+    <article class="next-card" id="nextCard">
+      <p class="dash-eyebrow">Tu próxima clase</p>
+      <div class="next-body" id="nextBody">
+        <p class="next-empty">Cargando tu planificación…</p>
+      </div>
+    </article>
+
+    <article class="progress-card" id="progressCard">
+      <p class="dash-eyebrow">Tu avance</p>
+      <div class="progress-wrap">
+        <svg class="ring" viewBox="0 0 120 120" aria-hidden="true">
+          <circle cx="60" cy="60" r="50" class="ring-bg"/>
+          <circle cx="60" cy="60" r="50" class="ring-fg" id="ringFg"/>
+        </svg>
+        <div class="ring-label"><b id="ringPct">0%</b><span id="ringTxt">del plan</span></div>
+      </div>
+      <ul class="unit-mini" id="unitMini"></ul>
+    </article>
+  </section>
+
+  <!-- ===== MI RUTA DE APRENDIZAJE ===== -->
+  <section class="ruta-section" id="ruta">
+    <div class="content-heading">
+      <h3>Mi ruta de aprendizaje</h3>
+      <p id="rutaObjetivo">Tu planificación clase a clase.</p>
+    </div>
+
+    <div class="per-tabs" id="perTabs" role="tablist" aria-label="Semestres y programas" hidden></div>
+
+    <div class="units-track" id="unitsTrack" role="list"></div>
+
+    <div class="ruta-toolbar">
+      <div class="filter-pills" role="tablist" aria-label="Filtrar sesiones">
+        <button class="pill is-active" data-filtro="proximas" role="tab">Próximas</button>
+        <button class="pill" data-filtro="realizadas" role="tab">Realizadas</button>
+        <button class="pill" data-filtro="todas" role="tab">Todas</button>
+      </div>
+      <p class="ruta-horario" id="rutaHorario"></p>
+    </div>
+
+    <ol class="timeline" id="timeline"></ol>
+  </section>
+
+  <!-- ===== CALENDARIO ===== -->
+  <section class="cal-section" id="calendario">
+    <div class="content-heading">
+      <h3>Calendario</h3>
+      <p>Tus clases del mes. Toca un día para ver qué veremos.</p>
+    </div>
+    <div class="cal-card">
+      <div class="cal-nav">
+        <button class="cal-btn" id="calPrev" aria-label="Mes anterior">‹</button>
+        <h4 id="calTitle">—</h4>
+        <button class="cal-btn" id="calNext" aria-label="Mes siguiente">›</button>
+      </div>
+      <div class="cal-grid" id="calGrid"></div>
+      <div class="cal-detail" id="calDetail" aria-live="polite"></div>
+      <div class="cal-legend">
+        <span><i class="lg-done"></i>Realizada</span>
+        <span><i class="lg-next"></i>Próxima</span>
+        <span><i class="lg-plan"></i>Programada</span>
+        <span><i class="lg-off"></i>Feriado / pausa</span>
+      </div>
+    </div>
+    <button class="btn-ics" type="button" id="btnIcs">
+      <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3 10h18M8 3v4M16 3v4M12 13v5M9.5 15.5h5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+      Agregar mis próximas clases a mi calendario
+    </button>
+  </section>
+
+  <!-- ===== CARRUSEL 3D (MATERIAL) ===== -->
+  <div id="material" class="anchor"></div>
+  <section class="carousel-section" aria-label="Selector de material">
+    <button class="arrow arrow-left" id="prevBtn" aria-label="Panel anterior">
+      <svg viewBox="0 0 24 24" width="26" height="26"><path d="M15 4L7 12L15 20" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+
+    <div class="carousel-stage" id="carouselStage">
+      <div class="carousel-track" id="carouselTrack">
+        <article class="panel-card" data-index="0">
+          <span class="panel-tab">01</span>
+          <h2>Material Escrito</h2>
+          <p class="panel-sub">PDF &amp; Imágenes</p>
+        </article>
+        <article class="panel-card" data-index="1">
+          <span class="panel-tab">02</span>
+          <h2>Clases Grabadas</h2>
+          <p class="panel-sub">Video clases</p>
+        </article>
+        <article class="panel-card" data-index="2">
+          <span class="panel-tab">03</span>
+          <h2>Material Complementario</h2>
+          <p class="panel-sub">Enlaces &amp; recursos</p>
+        </article>
+      </div>
+    </div>
+
+    <button class="arrow arrow-right" id="nextBtn" aria-label="Panel siguiente">
+      <svg viewBox="0 0 24 24" width="26" height="26"><path d="M9 4L17 12L9 20" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+
+    <div class="dots" id="dots" role="tablist" aria-label="Ir a panel"></div>
+  </section>
+
+  <!-- ===== CONTENIDO SEGÚN PANEL ACTIVO ===== -->
+  <section class="content-section">
+
+    <div class="content-heading">
+      <h3 id="contentTitle">Material Escrito</h3>
+      <p id="contentSubtitle">Guías, apuntes e imágenes de apoyo para repasar en tu tiempo.</p>
+    </div>
+
+    <!-- Panel 0: Material escrito -->
+    <div class="content-panel is-active" id="panel-0">
+      <div class="docs-grid" id="docsGrid"></div>
+    </div>
+
+    <!-- Panel 1: Clases grabadas (estilo Udemy) -->
+    <div class="content-panel" id="panel-1">
+      <div class="lessons-layout">
+        <div class="lessons-player" id="lessonsPlayer">
+          <div class="player-frame" id="playerFrame">
+            <div class="player-placeholder">
+              <svg viewBox="0 0 24 24" width="46" height="46"><path d="M8 5v14l11-7L8 5z" fill="currentColor"/></svg>
+            </div>
+          </div>
+          <div class="player-meta">
+            <div class="player-meta-top">
+              <p class="player-module" id="playerModule">Módulo 1</p>
+              <div class="player-nav">
+                <button class="player-nav-btn" id="prevLessonBtn" aria-label="Clase anterior">
+                  <svg viewBox="0 0 24 24" width="14" height="14"><path d="M15 4L7 12L15 20" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  Anterior
+                </button>
+                <button class="player-nav-btn" id="nextLessonBtn" aria-label="Siguiente clase">
+                  Siguiente
+                  <svg viewBox="0 0 24 24" width="14" height="14"><path d="M9 4L17 12L9 20" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+              </div>
+            </div>
+            <h4 id="playerTitle">Selecciona una clase</h4>
+            <p class="player-desc" id="playerDesc">Elige una clase de la lista para ver el detalle aquí.</p>
+          </div>
+        </div>
+        <div class="lessons-list" id="lessonsList"></div>
+      </div>
+    </div>
+
+    <!-- Panel 2: Material complementario -->
+    <div class="content-panel" id="panel-2">
+      <div class="extra-grid" id="extraGrid"></div>
+    </div>
+
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <p>¿Una duda? Usa el botón <b>Dudas</b> o escribe a <strong>complemento.matematico.cm@gmail.com</strong></p>
+  <p class="footer-small" id="footerGenerado"></p>
+</footer>
+
+<!-- ===================================================================
+     DUDAS · barra lateral
+     Envía a Google Apps Script → hoja de cálculo + Drive + correo del profe
+     =================================================================== -->
+<button class="dudas-tab" type="button" data-abrir-dudas aria-controls="dudasDrawer" aria-expanded="false">
+  <span class="dudas-tab-icon" aria-hidden="true">?</span>
+  <span class="dudas-tab-text">¿Tienes dudas?</span>
+  <span class="dot-badge" data-badge-respuestas hidden></span>
+</button>
+
+<div class="dudas-scrim" id="dudasScrim" hidden></div>
+
+<aside class="dudas-drawer" id="dudasDrawer" aria-hidden="true" aria-labelledby="dudasTitle" role="dialog">
+  <div class="drawer-head">
+    <div>
+      <p class="drawer-eyebrow">Pregúntale al profe</p>
+      <h2 id="dudasTitle">Tus dudas</h2>
+    </div>
+    <button class="drawer-close" type="button" id="dudasCerrar" aria-label="Cerrar">✕</button>
+  </div>
+
+  <div class="drawer-tabs" role="tablist">
+    <button class="drawer-tab is-active" data-dtab="nueva" role="tab">Nueva duda</button>
+    <button class="drawer-tab" data-dtab="mias" role="tab">Mis dudas <span class="count" id="misCount"></span></button>
+  </div>
+
+  <!-- ---- Nueva duda ---- -->
+  <div class="drawer-panel is-active" data-dpanel="nueva">
+    <div class="drawer-note" id="dudasModo" hidden></div>
+
+    <form id="dudaForm" novalidate>
+      <div class="f-row">
+        <label class="f-field">
+          <span>Tu nombre</span>
+          <input name="nombre" id="fNombre" autocomplete="name" required>
+        </label>
+        <label class="f-field">
+          <span>Correo <i>(opcional, para avisarte)</i></span>
+          <input name="correo" id="fCorreo" type="email" autocomplete="email" placeholder="tu@correo.cl">
+        </label>
+      </div>
+
+      <label class="f-field">
+        <span>¿De qué clase o tema?</span>
+        <select name="clase" id="fClase"></select>
+      </label>
+
+      <label class="f-field">
+        <span>Asunto</span>
+        <input name="asunto" id="fAsunto" maxlength="120" placeholder="Ej: Ejercicio 4 de la guía 2" required>
+      </label>
+
+      <label class="f-field">
+        <span>Tu duda</span>
+        <textarea name="mensaje" id="fMensaje" rows="5" maxlength="4000" placeholder="Cuéntame qué intentaste y dónde te quedaste. Puedes escribir fórmulas entre signos $, por ejemplo $x^2-4=0$."></textarea>
+        <span class="f-help"><span id="fChars">0</span>/4000 · Las fórmulas entre $…$ se ven abajo</span>
+      </label>
+      <div class="math-preview" id="mathPreview" hidden></div>
+
+      <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Adjuntar imágenes o PDF">
+        <input type="file" id="fArchivos" accept="image/*,application/pdf" multiple hidden>
+        <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M12 16V4m0 0l-4.5 4.5M12 4l4.5 4.5" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>
+        <p><b>Sube fotos de tu cuaderno</b> o un PDF<br><span>arrástralas aquí, haz clic o pega con Ctrl+V · máx. 6</span></p>
+      </div>
+      <div class="thumbs" id="thumbs"></div>
+
+      <p class="f-error" id="fError" role="alert" hidden></p>
+
+      <button class="btn-send" type="submit" id="btnEnviar">
+        <span class="btn-send-txt">Enviar duda</span>
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 12l16-8-6 16-2.5-6.5L4 12z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      </button>
+      <p class="f-privacy">Tu duda y tus imágenes solo las ve el profesor.</p>
+    </form>
+
+    <div class="sent-ok" id="sentOk" hidden>
+      <div class="sent-check" aria-hidden="true">
+        <svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24" fill="none"/><path d="M15 27l7 7 15-16" fill="none"/></svg>
+      </div>
+      <h3>¡Duda enviada!</h3>
+      <p id="sentMsg">Te responderé lo antes posible. La respuesta aparecerá en <b>Mis dudas</b>.</p>
+      <button class="btn-ghost" type="button" id="btnOtra">Enviar otra duda</button>
+    </div>
+  </div>
+
+  <!-- ---- Mis dudas ---- -->
+  <div class="drawer-panel" data-dpanel="mias">
+    <div class="mias-head">
+      <p>Aquí verás las respuestas del profe.</p>
+      <button class="btn-ghost sm" type="button" id="btnRefrescar">↻ Actualizar</button>
+    </div>
+    <div id="misDudas"></div>
+  </div>
+</aside>
+
+<!-- Datos (los genera la Planificación General) -->
+<script src="plan.js" onerror="window.PLAN_ESTUDIANTE = window.PLAN_ESTUDIANTE || null"></script>
+<script src="config.js" onerror="window.CONFIG_WEB = window.CONFIG_WEB || {}"></script>
+<!-- Material (edita los arreglos DOCS / LESSONS / EXTRAS en script.js) -->
+<script src="script.js"></script>
+<script src="plataforma.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+</body>
+</html>
