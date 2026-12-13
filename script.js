@@ -390,6 +390,14 @@ function setupDocsViewer(){
 }
 
 // Muestra el documento seleccionado embebido en el visor.
+// Los archivos propios (material/…) se piden con la versión de la última publicación: así,
+// si reemplazas un PDF con el mismo nombre, nadie ve la copia vieja guardada en su navegador.
+function conVersion(url){
+  if (!url || /^(https?:)?\/\//.test(url) || url.startsWith("#")) return url;
+  const v = String(((window.PLAN_ESTUDIANTE || {}).generado) || "").replace(/\D/g, "");
+  return v ? url + (url.includes("?") ? "&" : "?") + "v=" + v : url;
+}
+
 function openDoc(index){
   const doc = DOCS[index];
   if (!doc || !doc.url || doc.url === "#") return;
@@ -399,17 +407,17 @@ function openDoc(index){
 
   document.getElementById("docsViewerKind").textContent = doc.tipo === "imagen" ? "Imagen" : doc.tipo === "guia" ? "Guía de la clase" : "PDF";
   document.getElementById("docsViewerTitle").textContent = doc.titulo;
-  document.getElementById("docsViewerOpen").href = doc.url;
+  document.getElementById("docsViewerOpen").href = conVersion(doc.url);
 
   if (doc.tipo === "imagen") {
-    body.innerHTML = `<img src="${doc.url}" alt="${doc.titulo}">`;
+    body.innerHTML = `<img src="${conVersion(doc.url)}" alt="${doc.titulo}">`;
     viewer.classList.add("is-image");
   } else if (doc.tipo === "guia") {
-    body.innerHTML = `<iframe src="${doc.url}" title="${doc.titulo}"></iframe>`;
+    body.innerHTML = `<iframe src="${conVersion(doc.url)}" title="${doc.titulo}"></iframe>`;
     viewer.classList.remove("is-image");
   } else {
     // #view=FitH ajusta el PDF al ancho del visor.
-    body.innerHTML = `<iframe src="${doc.url}#view=FitH" title="${doc.titulo}"></iframe>`;
+    body.innerHTML = `<iframe src="${conVersion(doc.url)}#view=FitH" title="${doc.titulo}"></iframe>`;
     viewer.classList.remove("is-image");
   }
 
