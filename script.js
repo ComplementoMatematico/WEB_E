@@ -39,6 +39,14 @@ const ETAPAS = {
 ---------------------------------------------------------------- */
 const DOCS = [
   {
+    etapa: "actual",
+    tipo: "pdf",
+    titulo: "Programa de estudio",
+    descripcion: "Objetivos, contenidos, habilidades, evaluaciones y calendario del programa (dic 2026 – feb 2027).",
+    meta: "Programa intensivo de Álgebra y Cálculo (PDF)",
+    url: "material/PROGRAMA/PROGRAMA_FERNANDO_RAMIREZ.pdf"
+  },
+  {
     etapa: "anterior",
     tipo: "pdf",
     titulo: "UNIDAD01_ALG",
