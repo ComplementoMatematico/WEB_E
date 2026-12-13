@@ -1,7 +1,7 @@
-/* Generado por la Planificación General el 2026-12-13 15:36.
+/* Generado por la Planificación General el 2026-12-13 15:49.
    NO editar a mano: se reescribe al publicar. */
 window.PLAN_ESTUDIANTE = {
-  "generado": "2026-12-13T15:36",
+  "generado": "2026-12-13T15:49",
   "estudiante": {
     "nombre": "Fernando Ramirez",
     "asignatura": "Ingeniería en Informática"
@@ -20,7 +20,7 @@ window.PLAN_ESTUDIANTE = {
         "objetivo": "Consolidar las bases de Álgebra y de Cálculo Diferencial e Integral del primer año de Ingeniería en Informática, para que Fernando razone con rigor, resuelva problemas de forma autónoma y enfrente con seguridad sus evaluaciones universitarias.",
         "inicio": "2026-12-14",
         "fin": "2027-02-28",
-        "horario": "Lunes 21:00–22:00 (Cálculo Diferencial e Integral) · Martes 21:00–22:00 (Álgebra) · Miércoles en la mañana · máx. 2 h (evaluación asincrónica de Álgebra) · Sábado 20:00–21:00 (Cálculo Diferencial e Integral) · Sábado 22:00–23:00 (Álgebra) · Domingo durante el día · máx. 2 h (evaluación asincrónica de Cálculo Diferencial e Integral)",
+        "horario": "Lunes 21:00–22:00 (Cálculo Diferencial e Integral) · Martes 21:00–22:00 (Álgebra) · Miércoles en la mañana · máx. 2 h (evaluación asincrónica de Álgebra) · Sábado 21:00–22:00 (Cálculo Diferencial e Integral) · Sábado 22:00–23:00 (Álgebra) · Domingo durante el día · máx. 2 h (evaluación asincrónica de Cálculo Diferencial e Integral)",
         "frecuencia": "Semanal",
         "bloques": [
           {
@@ -49,8 +49,8 @@ window.PLAN_ESTUDIANTE = {
           },
           {
             "dia": "Sábado",
-            "inicio": "20:00",
-            "fin": "21:00",
+            "inicio": "21:00",
+            "fin": "22:00",
             "linea": "CAL",
             "asinc": false,
             "ventana": ""
@@ -523,8 +523,8 @@ window.PLAN_ESTUDIANTE = {
           "linea": "CAL",
           "asinc": false,
           "fecha": "2026-12-19",
-          "inicio": "20:00",
-          "fin": "21:00",
+          "inicio": "21:00",
+          "fin": "22:00",
           "estado": "programada",
           "nl": 2,
           "totl": 22
@@ -647,8 +647,8 @@ window.PLAN_ESTUDIANTE = {
           "linea": "CAL",
           "asinc": false,
           "fecha": "2026-12-26",
-          "inicio": "20:00",
-          "fin": "21:00",
+          "inicio": "21:00",
+          "fin": "22:00",
           "estado": "programada",
           "nl": 4,
           "totl": 22
@@ -771,8 +771,8 @@ window.PLAN_ESTUDIANTE = {
           "linea": "CAL",
           "asinc": false,
           "fecha": "2027-01-02",
-          "inicio": "20:00",
-          "fin": "21:00",
+          "inicio": "21:00",
+          "fin": "22:00",
           "estado": "programada",
           "nl": 6,
           "totl": 22
@@ -895,8 +895,8 @@ window.PLAN_ESTUDIANTE = {
           "linea": "CAL",
           "asinc": false,
           "fecha": "2027-01-09",
-          "inicio": "20:00",
-          "fin": "21:00",
+          "inicio": "21:00",
+          "fin": "22:00",
           "estado": "programada",
           "nl": 8,
           "totl": 22
@@ -1019,8 +1019,8 @@ window.PLAN_ESTUDIANTE = {
           "linea": "CAL",
           "asinc": false,
           "fecha": "2027-01-16",
-          "inicio": "20:00",
-          "fin": "21:00",
+          "inicio": "21:00",
+          "fin": "22:00",
           "estado": "programada",
           "nl": 10,
           "totl": 22
@@ -1143,8 +1143,8 @@ window.PLAN_ESTUDIANTE = {
           "linea": "CAL",
           "asinc": false,
           "fecha": "2027-01-23",
-          "inicio": "20:00",
-          "fin": "21:00",
+          "inicio": "21:00",
+          "fin": "22:00",
           "estado": "programada",
           "nl": 12,
           "totl": 22
@@ -1267,8 +1267,8 @@ window.PLAN_ESTUDIANTE = {
           "linea": "CAL",
           "asinc": false,
           "fecha": "2027-01-30",
-          "inicio": "20:00",
-          "fin": "21:00",
+          "inicio": "21:00",
+          "fin": "22:00",
           "estado": "programada",
           "nl": 14,
           "totl": 22
@@ -1391,8 +1391,8 @@ window.PLAN_ESTUDIANTE = {
           "linea": "CAL",
           "asinc": false,
           "fecha": "2027-02-06",
-          "inicio": "20:00",
-          "fin": "21:00",
+          "inicio": "21:00",
+          "fin": "22:00",
           "estado": "programada",
           "nl": 16,
           "totl": 22
@@ -1515,8 +1515,8 @@ window.PLAN_ESTUDIANTE = {
           "linea": "CAL",
           "asinc": false,
           "fecha": "2027-02-13",
-          "inicio": "20:00",
-          "fin": "21:00",
+          "inicio": "21:00",
+          "fin": "22:00",
           "estado": "programada",
           "nl": 18,
           "totl": 22
@@ -1639,8 +1639,8 @@ window.PLAN_ESTUDIANTE = {
           "linea": "CAL",
           "asinc": false,
           "fecha": "2027-02-20",
-          "inicio": "20:00",
-          "fin": "21:00",
+          "inicio": "21:00",
+          "fin": "22:00",
           "estado": "programada",
           "nl": 20,
           "totl": 22
@@ -1763,8 +1763,8 @@ window.PLAN_ESTUDIANTE = {
           "linea": "CAL",
           "asinc": false,
           "fecha": "2027-02-27",
-          "inicio": "20:00",
-          "fin": "21:00",
+          "inicio": "21:00",
+          "fin": "22:00",
           "estado": "programada",
           "nl": 22,
           "totl": 22
@@ -1821,7 +1821,7 @@ window.PLAN_ESTUDIANTE = {
     "objetivo": "Consolidar las bases de Álgebra y de Cálculo Diferencial e Integral del primer año de Ingeniería en Informática, para que Fernando razone con rigor, resuelva problemas de forma autónoma y enfrente con seguridad sus evaluaciones universitarias.",
     "inicio": "2026-12-14",
     "fin": "2027-02-28",
-    "horario": "Lunes 21:00–22:00 (Cálculo Diferencial e Integral) · Martes 21:00–22:00 (Álgebra) · Miércoles en la mañana · máx. 2 h (evaluación asincrónica de Álgebra) · Sábado 20:00–21:00 (Cálculo Diferencial e Integral) · Sábado 22:00–23:00 (Álgebra) · Domingo durante el día · máx. 2 h (evaluación asincrónica de Cálculo Diferencial e Integral)",
+    "horario": "Lunes 21:00–22:00 (Cálculo Diferencial e Integral) · Martes 21:00–22:00 (Álgebra) · Miércoles en la mañana · máx. 2 h (evaluación asincrónica de Álgebra) · Sábado 21:00–22:00 (Cálculo Diferencial e Integral) · Sábado 22:00–23:00 (Álgebra) · Domingo durante el día · máx. 2 h (evaluación asincrónica de Cálculo Diferencial e Integral)",
     "frecuencia": "Semanal",
     "bloques": [
       {
@@ -1850,8 +1850,8 @@ window.PLAN_ESTUDIANTE = {
       },
       {
         "dia": "Sábado",
-        "inicio": "20:00",
-        "fin": "21:00",
+        "inicio": "21:00",
+        "fin": "22:00",
         "linea": "CAL",
         "asinc": false,
         "ventana": ""
@@ -2258,8 +2258,8 @@ window.PLAN_ESTUDIANTE = {
       "linea": "CAL",
       "asinc": false,
       "fecha": "2026-12-19",
-      "inicio": "20:00",
-      "fin": "21:00",
+      "inicio": "21:00",
+      "fin": "22:00",
       "estado": "programada",
       "nl": 2,
       "totl": 22
@@ -2382,8 +2382,8 @@ window.PLAN_ESTUDIANTE = {
       "linea": "CAL",
       "asinc": false,
       "fecha": "2026-12-26",
-      "inicio": "20:00",
-      "fin": "21:00",
+      "inicio": "21:00",
+      "fin": "22:00",
       "estado": "programada",
       "nl": 4,
       "totl": 22
@@ -2506,8 +2506,8 @@ window.PLAN_ESTUDIANTE = {
       "linea": "CAL",
       "asinc": false,
       "fecha": "2027-01-02",
-      "inicio": "20:00",
-      "fin": "21:00",
+      "inicio": "21:00",
+      "fin": "22:00",
       "estado": "programada",
       "nl": 6,
       "totl": 22
@@ -2630,8 +2630,8 @@ window.PLAN_ESTUDIANTE = {
       "linea": "CAL",
       "asinc": false,
       "fecha": "2027-01-09",
-      "inicio": "20:00",
-      "fin": "21:00",
+      "inicio": "21:00",
+      "fin": "22:00",
       "estado": "programada",
       "nl": 8,
       "totl": 22
@@ -2754,8 +2754,8 @@ window.PLAN_ESTUDIANTE = {
       "linea": "CAL",
       "asinc": false,
       "fecha": "2027-01-16",
-      "inicio": "20:00",
-      "fin": "21:00",
+      "inicio": "21:00",
+      "fin": "22:00",
       "estado": "programada",
       "nl": 10,
       "totl": 22
@@ -2878,8 +2878,8 @@ window.PLAN_ESTUDIANTE = {
       "linea": "CAL",
       "asinc": false,
       "fecha": "2027-01-23",
-      "inicio": "20:00",
-      "fin": "21:00",
+      "inicio": "21:00",
+      "fin": "22:00",
       "estado": "programada",
       "nl": 12,
       "totl": 22
@@ -3002,8 +3002,8 @@ window.PLAN_ESTUDIANTE = {
       "linea": "CAL",
       "asinc": false,
       "fecha": "2027-01-30",
-      "inicio": "20:00",
-      "fin": "21:00",
+      "inicio": "21:00",
+      "fin": "22:00",
       "estado": "programada",
       "nl": 14,
       "totl": 22
@@ -3126,8 +3126,8 @@ window.PLAN_ESTUDIANTE = {
       "linea": "CAL",
       "asinc": false,
       "fecha": "2027-02-06",
-      "inicio": "20:00",
-      "fin": "21:00",
+      "inicio": "21:00",
+      "fin": "22:00",
       "estado": "programada",
       "nl": 16,
       "totl": 22
@@ -3250,8 +3250,8 @@ window.PLAN_ESTUDIANTE = {
       "linea": "CAL",
       "asinc": false,
       "fecha": "2027-02-13",
-      "inicio": "20:00",
-      "fin": "21:00",
+      "inicio": "21:00",
+      "fin": "22:00",
       "estado": "programada",
       "nl": 18,
       "totl": 22
@@ -3374,8 +3374,8 @@ window.PLAN_ESTUDIANTE = {
       "linea": "CAL",
       "asinc": false,
       "fecha": "2027-02-20",
-      "inicio": "20:00",
-      "fin": "21:00",
+      "inicio": "21:00",
+      "fin": "22:00",
       "estado": "programada",
       "nl": 20,
       "totl": 22
@@ -3498,8 +3498,8 @@ window.PLAN_ESTUDIANTE = {
       "linea": "CAL",
       "asinc": false,
       "fecha": "2027-02-27",
-      "inicio": "20:00",
-      "fin": "21:00",
+      "inicio": "21:00",
+      "fin": "22:00",
       "estado": "programada",
       "nl": 22,
       "totl": 22

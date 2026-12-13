@@ -416,7 +416,7 @@ body.dudas-open .dudas-tab{ opacity: 0; pointer-events: none; }
 .prog-banner .pb-go{ font-weight: 700; font-size: 0.86rem; color: var(--red-pen); white-space: nowrap; }
 .topnav-prog{ display: none; color: var(--gold); text-decoration: none; font-size: 0.82rem; font-weight: 600; padding: 7px 10px; border-radius: 8px; border: 1px solid rgba(227,179,65,.45); margin-left: auto; margin-right: 8px; white-space: nowrap; }
 @media (max-width: 860px){
-  .topnav-prog:not([hidden]){ display: inline-flex; }
+  .topnav-prog:not([hidden]){ display: inline-flex !important; }
   .topnav-prog:not([hidden]) ~ .topnav-dudas{ margin-left: 0; }
 }
 @media (max-width: 420px){ .prog-banner .pb-t small{ display: none; } }

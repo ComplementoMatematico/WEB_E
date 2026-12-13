@@ -10,8 +10,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Work+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
-<link rel="stylesheet" href="styles.css">
-<link rel="stylesheet" href="plataforma.css">
+<link rel="stylesheet" href="styles.css?v=202612131549">
+<link rel="stylesheet" href="plataforma.css?v=202612131549">
 <script>
   // Definida acá arriba para que exista ANTES de que el navegador
   // intente cargar las imágenes (evita el error de referencia).
@@ -44,7 +44,7 @@
     <a href="#material">Material</a>
     <a href="programa.html" class="prog-link" data-prog hidden>📘 Programa</a>
   </div>
-  <a class="topnav-prog" href="programa.html" data-prog hidden>📘 Programa</a>
+  <a class="topnav-prog" href="programa.html" data-prog hidden style="display:none;text-decoration:none">📘 Programa</a>
   <button class="topnav-dudas" type="button" data-abrir-dudas>
     <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M4 5h16v11H8l-4 4V5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9.5 9.2a2.5 2.5 0 1 1 3.3 2.4c-.5.2-.8.6-.8 1.1v.3M12 15.2h.01" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
     Dudas
@@ -360,11 +360,11 @@
 </aside>
 
 <!-- Datos (los genera la Planificación General) -->
-<script src="plan.js" onerror="window.PLAN_ESTUDIANTE = window.PLAN_ESTUDIANTE || null"></script>
-<script src="config.js" onerror="window.CONFIG_WEB = window.CONFIG_WEB || {}"></script>
+<script src="plan.js?v=202612131549" onerror="window.PLAN_ESTUDIANTE = window.PLAN_ESTUDIANTE || null"></script>
+<script src="config.js?v=202612131549" onerror="window.CONFIG_WEB = window.CONFIG_WEB || {}"></script>
 <!-- Material (edita los arreglos DOCS / LESSONS / EXTRAS en script.js) -->
-<script src="script.js"></script>
-<script src="plataforma.js"></script>
+<script src="script.js?v=202612131549"></script>
+<script src="plataforma.js?v=202612131549"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
 </body>
