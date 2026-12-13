@@ -1,7 +1,7 @@
-/* Generado por la Planificación General el 2026-12-13 15:49.
+/* Generado por la Planificación General el 2026-12-13 15:51.
    NO editar a mano: se reescribe al publicar. */
 window.PLAN_ESTUDIANTE = {
-  "generado": "2026-12-13T15:49",
+  "generado": "2026-12-13T15:51",
   "estudiante": {
     "nombre": "Fernando Ramirez",
     "asignatura": "Ingeniería en Informática"
