@@ -368,3 +368,39 @@ body.dudas-open .dudas-tab{ opacity: 0; pointer-events: none; }
 .tl-pend{ color: var(--ink-soft); font-style: italic; font-weight: 500; }
 .cdd-rec{ display: flex; gap: 10px; flex-wrap: wrap; margin-top: 6px; font-size: 0.82rem; }
 .cdd-rec a{ color: var(--red-pen); font-weight: 600; text-decoration: none; }
+/* ---------- carrusel: separadores "Programa actual" / "Clases anteriores" ---------- */
+.etapa-sep{ grid-column: 1 / -1; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap;
+  padding: 10px 0 8px; margin-top: 6px; border-bottom: 2px solid var(--ink); }
+.etapa-sep:first-child{ margin-top: 0; }
+.etapa-sep .etapa-t{ font-family: var(--font-display, inherit); font-weight: 700; font-size: 1.05rem; color: var(--ink); }
+.etapa-sep .etapa-d{ font-size: 0.82rem; color: var(--ink-soft); opacity: .75; }
+.etapa-sep .etapa-n{ margin-left: auto; font-family: var(--font-mono, monospace); font-size: 0.72rem; color: var(--ink-soft); opacity: .7; }
+.etapa-sep.etapa-actual{ border-bottom-color: var(--gold); }
+.etapa-sep.etapa-actual .etapa-t::before{ content: "★ "; color: var(--gold); }
+.etapa-sep.etapa-anterior{ border-bottom-style: dashed; border-bottom-color: rgba(14,25,41,.35); }
+.etapa-vacia{ grid-column: 1 / -1; margin: 4px 0 10px; font-size: 0.88rem; color: var(--ink-soft); opacity: .75; font-style: italic; }
+.doc-card.is-guia .doc-icon{ background: rgba(227,179,65,.18); color: #8a5a00; }
+
+/* en la fila horizontal de clases grabadas el separador es una "ficha" vertical */
+.etapa-sep.is-lesson-sep{ flex: 0 0 auto; flex-direction: column; align-items: flex-start; justify-content: center; gap: 2px;
+  border: 0; border-left: 4px solid var(--gold); background: #fffaf0; border-radius: 12px; padding: 10px 14px; margin: 0; min-width: 150px; }
+.etapa-sep.is-lesson-sep.etapa-anterior{ border-left: 4px dashed rgba(14,25,41,.35); background: #f4f6f9; }
+.etapa-sep.is-lesson-sep .etapa-n{ margin-left: 0; }
+/* ---------- varias asignaturas y evaluaciones asincrónicas ---------- */
+.tag-linea{ display: inline-flex; align-items: center; gap: 5px; font-size: 0.7rem; font-weight: 700; letter-spacing: .02em; color: var(--lc); background: color-mix(in srgb, var(--lc) 10%, #fff); border: 1px solid color-mix(in srgb, var(--lc) 30%, #fff); border-radius: 100px; padding: 2px 9px; }
+.next-chip.ln{ background: color-mix(in srgb, var(--lc) 45%, transparent); border-color: color-mix(in srgb, var(--lc) 70%, #fff); color: #fff; font-weight: 600; }
+.next-eval{ display: flex; gap: 12px; align-items: flex-start; margin-top: 18px; padding: 12px 14px; border-radius: 14px; background: rgba(255,255,255,.08); border: 1px dashed rgba(242,193,78,.55); }
+.next-eval .ne-ico{ font-size: 1.3rem; line-height: 1; margin-top: 2px; }
+.next-eval small{ display: block; font-size: 0.7rem; letter-spacing: .1em; text-transform: uppercase; color: #f2c14e; }
+.next-eval b{ display: block; font-size: 0.95rem; margin: 2px 0; }
+.next-eval span{ display: block; font-size: 0.86rem; opacity: .85; }
+.unit-mini li.um-linea em{ grid-column: 2 / 4; font-style: normal; font-size: 0.72rem; color: var(--ink-soft); opacity: .75; margin-top: -2px; }
+.linea-pills{ display: inline-flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; background: #fff; border: 1px solid var(--line-soft); border-radius: 100px; padding: 4px; box-shadow: var(--card-shadow-sm); }
+.linea-pills .lp{ border: 0; background: transparent; border-radius: 100px; padding: 7px 14px; font: 500 0.84rem var(--font-body); color: var(--ink-soft); cursor: pointer; display: inline-flex; align-items: center; gap: 7px; }
+.linea-pills .lp i{ width: 9px; height: 9px; border-radius: 50%; background: var(--lc); }
+.linea-pills .lp.is-active{ background: var(--ink); color: #fff; }
+.tl-item.asinc .tl-card{ background: #fffbf2; border-style: dashed; }
+.tl-item.asinc .tl-dot{ border-style: dashed; }
+.tl-plazo{ margin: 2px 0 6px; font-size: 0.84rem; color: #8a5a00; }
+.cdd.asinc{ border-left-style: dashed; background: #fffbf2; }
+.topnav-links a.prog-link{ color: var(--gold); }

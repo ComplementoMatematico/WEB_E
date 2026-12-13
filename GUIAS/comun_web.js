@@ -25,7 +25,8 @@
   if (s) {
     const f = s.fecha ? (([y, m, d]) => new Date(y, m - 1, d))(s.fecha.split('-').map(Number)) : null;
     const u = (per.unidades || []).find(x => x.id === s.unidad);
-    const asig = (P.estudiante && P.estudiante.asignatura) || (per.programa && per.programa.titulo) || 'Clases particulares';
+    const ln = s.linea && (per.lineas || []).find(l => l.id === s.linea);
+    const asig = (ln && ln.nombre) || (P.estudiante && P.estudiante.asignatura) || (per.programa && per.programa.titulo) || 'Clases particulares';
     X = {
       id, n: s.n, sesion: s.n, semana: 0, ses: s, periodo: per.id || '', carpeta: '',
       fechaTexto: f ? String(f.getDate()).padStart(2, '0') + ' de ' + MES[f.getMonth()] + ' de ' + f.getFullYear() : 'Fecha por definir',

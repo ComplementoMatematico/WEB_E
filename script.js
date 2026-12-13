@@ -19,6 +19,17 @@
      • "#" o vacío -> se muestra el ícono de play (sin video aún)
    ========================================================= */
 
+/* ---------- 0. ETAPAS: separadores del carrusel ----------
+   Cada material y cada clase grabada lleva   etapa: "actual"   o   etapa: "anterior".
+   En "Material Escrito" y "Clases Grabadas" se muestran en dos grupos,
+   primero el programa actual y después las clases anteriores.
+   (Las guías que publiques desde la Planificación aparecen solas en "actual".)
+---------------------------------------------------------------- */
+const ETAPAS = {
+  actual:   { titulo: "Programa actual",   detalle: "Diciembre 2026 – febrero 2027" },
+  anterior: { titulo: "Clases anteriores", detalle: "Agosto – noviembre 2026" }
+};
+
 /* ---------- 1. MATERIAL ESCRITO (PDF / imágenes) ----------
    Sube tus archivos a una carpeta "material/" en el repositorio y
    pon la ruta en "url". Ejemplos:
@@ -28,6 +39,7 @@
 ---------------------------------------------------------------- */
 const DOCS = [
   {
+    etapa: "anterior",
     tipo: "pdf",
     titulo: "UNIDAD01_ALG",
     descripcion: "Presentación de Álgebra Básica.",
@@ -35,6 +47,7 @@ const DOCS = [
     url: "material/ALG/UNIDAD_1_ALGEBRA_BASICA_2026.pdf"
   },
   {
+    etapa: "anterior",
     tipo: "pdf",
     titulo: "TALLER_1",
     descripcion: "Proporcionalidad-potencias-raices-logaritmos",
@@ -42,6 +55,7 @@ const DOCS = [
     url: "material/ALG/TALLER_1_proporcionalidad_potencias_raices_y_logaritmos.pdf"
   },
   {
+    etapa: "anterior",
     tipo: "pdf",
     titulo: "TALLER_2",
     descripcion: "Productos Notables-Factorización.",
@@ -49,6 +63,7 @@ const DOCS = [
     url: "material/ALG/TALLER 2_Productos_notables_y_factorizacion.pdf"
   },
   {
+    etapa: "anterior",
     tipo: "pdf",
     titulo: "TALLER_3",
     descripcion: "Ecuaciones.",
@@ -56,6 +71,7 @@ const DOCS = [
     url: "material/ALG/TALLER_3_Ecuaciones.pdf"
   },
   {
+    etapa: "anterior",
     tipo: "pdf",
     titulo: "Registros de Clase 01",
     descripcion: "Registros de clase del 18 de agosto.",
@@ -63,6 +79,7 @@ const DOCS = [
     url: "material/ALG/CLASE_18_AGO.pdf"
   },
    {
+    etapa: "anterior",
     tipo: "pdf",
     titulo: "CONTROL_01_25_AGO",
     descripcion: "Control 01 de Taller 01-02.",
@@ -70,6 +87,7 @@ const DOCS = [
     url: "material/ALG/CONTROL_01_25_AGO.pdf"
   }, 
   {
+    etapa: "anterior",
     tipo: "pdf",
     titulo: "CONTROL_02_25_AGO",
     descripcion: "Control 02 de Taller 03.",
@@ -77,6 +95,7 @@ const DOCS = [
     url: "material/ALG/CONTROL_02_25_AGO.pdf"
   }, 
   {
+    etapa: "anterior",
     tipo: "pdf",
     titulo: "Apuntes de Cálculo",
     descripcion: "Apuntes del profesor de la asignatura.",
@@ -84,6 +103,7 @@ const DOCS = [
     url: "material/CAL/Unidad_201_20Numeros_20Reales_20_y_20Funciones_20Reales.pdf"
   },
     {
+    etapa: "anterior",
     tipo: "pdf",
     titulo: "Guia 01",
     descripcion: "Conjuntos y Ecuaciones de primer grado.",
@@ -91,6 +111,7 @@ const DOCS = [
     url: "material/CAL/guia01.pdf"
   },
     {
+    etapa: "anterior",
     tipo: "pdf",
     titulo: "Guia 02",
     descripcion: "Ecuaciones cuadráticas e inecuaciones.",
@@ -98,6 +119,7 @@ const DOCS = [
     url: "material/CAL/guia02.pdf"
   },
   {
+    etapa: "anterior",
     tipo: "pdf",
     titulo: "Libro Calculo",
     descripcion: "Libro complementario de la asignatura.",
@@ -109,6 +131,7 @@ const DOCS = [
 /* ---------- 2. CLASES GRABADAS (estilo Udemy) ---------- */
 const LESSONS = [
   {
+    etapa: "anterior",
     modulo: "Cálculo",
     titulo: "Clase 01 de Cálculo / Parte I",
     duracion: "00:35:31",
@@ -116,6 +139,7 @@ const LESSONS = [
     url: "https://www.dropbox.com/scl/fi/icj7wuh8m3qsmabyrue2i/video1662629645.mp4?rlkey=tr8om3stj904szbmyo8pi4qlk&st=axi501l0&dl=0"
   },
   {
+    etapa: "anterior",
     modulo: "Cálculo",
     titulo: "Clase 01 de Cálculo / Parte II",
     duracion: "01:18:30",
@@ -123,6 +147,7 @@ const LESSONS = [
     url: "https://www.dropbox.com/scl/fi/o20q7tnzifrczgqmbv85s/video1642135982.mp4?rlkey=r3xxpqrvr3ch4t078io14d7zf&st=njdfu329&dl=0"
   },
   {
+    etapa: "anterior",
     modulo: "Álgebra",
     titulo: "Clase 02 de Álgebra",
     duracion: "01:33:35",
@@ -279,10 +304,33 @@ updateCarousel();
 const docIconPdf = `<svg viewBox="0 0 24 24" width="20" height="20"><path d="M6 2h9l5 5v15H6z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M15 2v5h5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>`;
 const docIconImg = `<svg viewBox="0 0 24 24" width="20" height="20"><rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="8.5" cy="9.5" r="1.5" fill="currentColor"/><path d="M21 16l-5.5-5.5L9 17" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>`;
 
+/* Separadores por etapa (programa actual / clases anteriores) */
+const etapaDe = x => (x.etapa === "anterior" ? "anterior" : "actual");
+function separador(etapa, n, cls){
+  const e = ETAPAS[etapa] || { titulo: etapa, detalle: "" };
+  return `<div class="etapa-sep ${cls || ""} etapa-${etapa}" role="presentation">
+      <span class="etapa-t">${e.titulo}</span>${e.detalle ? `<span class="etapa-d">${e.detalle}</span>` : ""}<span class="etapa-n">${n}</span>
+    </div>`;
+}
+
+// Las guías publicadas desde la Planificación General se suman solas al programa actual
+(function guiasDelPlan(){
+  const P = window.PLAN_ESTUDIANTE; if (!P) return;
+  const pers = P.periodos && P.periodos.length ? P.periodos : [{ sesiones: P.sesiones || [] }];
+  const MC = ["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
+  pers.forEach(p => (p.sesiones || []).forEach(s => {
+    if (!s.guia || !s.archivo) return;
+    const f = s.fecha ? s.fecha.split("-").map(Number) : null;
+    DOCS.push({ etapa: "actual", tipo: "guia", titulo: "Guía · Clase " + String(s.n).padStart(2, "0"),
+      descripcion: s.tema || "Guía de trabajo de la clase", meta: f ? f[2] + " " + MC[f[1] - 1] + " " + f[0] : "Fecha por definir",
+      url: "GUIAS/ver.html?id=" + encodeURIComponent(s.archivo), fecha: s.fecha || "" });
+  }));
+})();
+
 function renderDocs(){
   const grid = document.getElementById("docsGrid");
-  grid.innerHTML = DOCS.map((doc, i) => `
-    <button class="doc-card" data-index="${i}">
+  const card = (doc, i) => `
+    <button class="doc-card${doc.tipo === "guia" ? " is-guia" : ""}" data-index="${i}">
       <div class="doc-icon ${doc.tipo === "imagen" ? "is-image" : ""}">
         ${doc.tipo === "imagen" ? docIconImg : docIconPdf}
       </div>
@@ -290,8 +338,15 @@ function renderDocs(){
       <p>${doc.descripcion}</p>
       <span class="doc-meta">${doc.meta}</span>
       <span class="doc-link">Ver aquí →</span>
-    </button>
-  `).join("");
+    </button>`;
+  let html = "";
+  ["actual", "anterior"].forEach(et => {
+    const items = DOCS.map((d, i) => [d, i]).filter(([d]) => etapaDe(d) === et);
+    html += separador(et, items.length + (items.length === 1 ? " documento" : " documentos"));
+    html += items.length ? items.map(([d, i]) => card(d, i)).join("")
+      : `<p class="etapa-vacia">${et === "actual" ? "Aquí irá apareciendo el material de las nuevas clases." : "Sin material."}</p>`;
+  });
+  grid.innerHTML = html;
 
   grid.querySelectorAll(".doc-card").forEach(btn => {
     btn.addEventListener("click", () => openDoc(Number(btn.dataset.index)));
@@ -334,13 +389,16 @@ function openDoc(index){
   const viewer = document.getElementById("docsViewer");
   const body = document.getElementById("docsViewerBody");
 
-  document.getElementById("docsViewerKind").textContent = doc.tipo === "imagen" ? "Imagen" : "PDF";
+  document.getElementById("docsViewerKind").textContent = doc.tipo === "imagen" ? "Imagen" : doc.tipo === "guia" ? "Guía de la clase" : "PDF";
   document.getElementById("docsViewerTitle").textContent = doc.titulo;
   document.getElementById("docsViewerOpen").href = doc.url;
 
   if (doc.tipo === "imagen") {
     body.innerHTML = `<img src="${doc.url}" alt="${doc.titulo}">`;
     viewer.classList.add("is-image");
+  } else if (doc.tipo === "guia") {
+    body.innerHTML = `<iframe src="${doc.url}" title="${doc.titulo}"></iframe>`;
+    viewer.classList.remove("is-image");
   } else {
     // #view=FitH ajusta el PDF al ancho del visor.
     body.innerHTML = `<iframe src="${doc.url}#view=FitH" title="${doc.titulo}"></iframe>`;
@@ -349,8 +407,8 @@ function openDoc(index){
 
   viewer.hidden = false; // visible ANTES de renderizar (pdf.js necesita medir el ancho)
 
-  document.querySelectorAll(".doc-card").forEach((el, i) => {
-    el.classList.toggle("is-current", i === index);
+  document.querySelectorAll(".doc-card").forEach(el => {
+    el.classList.toggle("is-current", Number(el.dataset.index) === index);
   });
 
   viewer.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -513,7 +571,9 @@ function setupLessonsCarousel(){
 
 function renderLessons(){
   const list = document.getElementById("lessonsList");
-  list.innerHTML = LESSONS.map((l, i) => `
+  // primero las del programa actual, después las anteriores (con un separador antes de cada grupo)
+  ORDEN_LESSONS = ["actual", "anterior"].flatMap(et => LESSONS.map((l, i) => i).filter(i => etapaDe(LESSONS[i]) === et));
+  const item = i => { const l = LESSONS[i]; return `
     <button class="lesson-item" data-index="${i}">
       <div class="lesson-thumb">
         <svg viewBox="0 0 24 24" width="16" height="16"><path d="M8 5v14l11-7L8 5z" fill="currentColor"/></svg>
@@ -523,8 +583,11 @@ function renderLessons(){
         <span>${l.modulo} · ${l.duracion}</span>
       </div>
       <div class="lesson-check"></div>
-    </button>
-  `).join("");
+    </button>`; };
+  list.innerHTML = ["actual", "anterior"].map(et => {
+    const ids = ORDEN_LESSONS.filter(i => etapaDe(LESSONS[i]) === et);
+    return separador(et, ids.length ? ids.length + (ids.length === 1 ? " clase" : " clases") : (et === "actual" ? "pronto" : "—"), "is-lesson-sep") + ids.map(item).join("");
+  }).join("");
 
   list.querySelectorAll(".lesson-item").forEach(btn => {
     btn.addEventListener("click", () => selectLesson(Number(btn.dataset.index)));
@@ -532,8 +595,10 @@ function renderLessons(){
 
   setupLessonsCarousel();
 
-  if (LESSONS.length) selectLesson(0);
+  if (ORDEN_LESSONS.length) selectLesson(ORDEN_LESSONS[0]);
 }
+let ORDEN_LESSONS = [];   // índices de LESSONS en el orden en que se muestran
+const posLesson = i => ORDEN_LESSONS.indexOf(i);
 
 let currentLessonIndex = 0;
 
@@ -567,19 +632,19 @@ function selectLesson(index, autoplay){
   document.getElementById("playerTitle").textContent = lesson.titulo;
   document.getElementById("playerDesc").textContent = lesson.descripcion;
 
-  document.querySelectorAll(".lesson-item").forEach((el, i) => {
-    el.classList.toggle("is-current", i === index);
+  document.querySelectorAll(".lesson-item").forEach(el => {
+    el.classList.toggle("is-current", Number(el.dataset.index) === index);
   });
 
   updateLessonNavButtons();
 }
 
-// Pasa a la siguiente clase (se llama al terminar el video actual).
+// Pasa a la siguiente clase en el orden en que se muestran (se llama al terminar el video actual).
 function autoAdvance(){
-  if (currentLessonIndex < LESSONS.length - 1) {
-    selectLesson(currentLessonIndex + 1, true);
-    document.getElementById("lessonsList")
-      .children[currentLessonIndex]
+  const p = posLesson(currentLessonIndex);
+  if (p >= 0 && p < ORDEN_LESSONS.length - 1) {
+    selectLesson(ORDEN_LESSONS[p + 1], true);
+    document.querySelector('#lessonsList .lesson-item[data-index="' + currentLessonIndex + '"]')
       ?.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
   }
 }
@@ -588,15 +653,18 @@ function updateLessonNavButtons(){
   const prevBtn = document.getElementById("prevLessonBtn");
   const nextBtn = document.getElementById("nextLessonBtn");
   if (!prevBtn || !nextBtn) return;
-  prevBtn.disabled = currentLessonIndex <= 0;
-  nextBtn.disabled = currentLessonIndex >= LESSONS.length - 1;
+  const p = posLesson(currentLessonIndex);
+  prevBtn.disabled = p <= 0;
+  nextBtn.disabled = p < 0 || p >= ORDEN_LESSONS.length - 1;
 }
 
 document.getElementById("prevLessonBtn")?.addEventListener("click", () => {
-  if (currentLessonIndex > 0) selectLesson(currentLessonIndex - 1, true);
+  const p = posLesson(currentLessonIndex);
+  if (p > 0) selectLesson(ORDEN_LESSONS[p - 1], true);
 });
 document.getElementById("nextLessonBtn")?.addEventListener("click", () => {
-  if (currentLessonIndex < LESSONS.length - 1) selectLesson(currentLessonIndex + 1, true);
+  const p = posLesson(currentLessonIndex);
+  if (p >= 0 && p < ORDEN_LESSONS.length - 1) selectLesson(ORDEN_LESSONS[p + 1], true);
 });
 
 /* =========================================================

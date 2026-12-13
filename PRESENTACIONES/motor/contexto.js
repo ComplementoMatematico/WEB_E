@@ -23,7 +23,8 @@
     const pers = P.periodos && P.periodos.length ? P.periodos : [{ id: '', programa: P.programa, unidades: P.unidades, sesiones: P.sesiones }];
     let per = null, s = null;
     pers.forEach(p => { if (!s) { const x = (p.sesiones || []).find(z => z.archivo === id); if (x) { per = p; s = x; } } });
-    const est = P.estudiante || {}, asig = est.asignatura || (per && per.programa && per.programa.titulo) || 'Clases particulares';
+    const ln = s && s.linea && per && (per.lineas || []).find(l => l.id === s.linea);   // asignatura de la sesión (Cálculo / Álgebra)
+    const est = P.estudiante || {}, asig = (ln && ln.nombre) || est.asignatura || (per && per.programa && per.programa.titulo) || 'Clases particulares';
     if (!m.area) m.area = asig + ' · ' + (est.nombre || '').split(' ')[0];
     if (!m.pie) m.pie = asig + ' · ' + (est.nombre || '') + (per ? ' · ' + (per.corto || per.id) : '');
     if (s) {

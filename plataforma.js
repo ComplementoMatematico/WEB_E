@@ -41,11 +41,42 @@
     (p.sesiones || []).forEach(s => { s.per = p; s.key = (p.id ? p.id + "-" : "") + s.n; s.u = p.U[s.unidad] || null; });
   });
   const TODAS = PERS.reduce((a, p) => a.concat(p.sesiones || []), []);
+
+  /* La página es estática: plan.js trae los estados del día en que se publicó.
+     Para que la "próxima clase" y la "próxima evaluación" avancen solas con la fecha,
+     se recalculan aquí con la hora actual. (Lo ya registrado como vista ✓ se respeta.)
+     Para probar otra fecha: ?hoy=2026-12-20 */
+  (function estadosAlDia() {
+    const qh = new URLSearchParams(location.search).get("hoy");
+    const ahora = qh && /^\d{4}-\d{2}-\d{2}$/.test(qh) ? new Date(qh + "T12:00:00") : new Date();
+    const termino = s => new Date(s.fecha + "T" + (s.fin || s.inicio || "23:59") + ":00");
+    let prox = null, proxEv = null;
+    TODAS.filter(s => s.fecha).sort((a, b) => (a.fecha + (a.inicio || "")).localeCompare(b.fecha + (b.inicio || ""))).forEach(s => {
+      if (s.estado === "proxima") s.estado = "programada";
+      s.proximaEval = false;
+      const paso = termino(s) < ahora;
+      if (paso && s.estado === "programada") s.estado = s.asinc ? "realizada" : "por_confirmar";   // ya pasó: se confirma al volver a publicar
+      if (!paso && s.estado === "programada") {
+        if (s.asinc) { if (!proxEv) proxEv = s; } else if (!prox) prox = s;
+      }
+    });
+    if (prox) prox.estado = "proxima";
+    if (proxEv) proxEv.proximaEval = true;
+  })();
   let PA = PERS.find(p => p.id === (P && P.periodoActual)) || PERS[PERS.length - 1] || null;
   let U = PA ? PA.U : {}, ses = PA ? PA.sesiones : [];
   const porKey = k => TODAS.find(s => s.key === String(k));
   const colorDe = s => (s.u && s.u.color) || "#64748b";
   const nombrePer = p => p ? (p.programaEspecial ? "Programa " + (p.corto || "") : "Semestre " + p.id) : "";
+
+  /* Varias asignaturas en un mismo programa (p. ej. Cálculo y Álgebra) y evaluaciones asincrónicas */
+  PERS.forEach(p => { p.L = {}; (p.lineas || []).forEach(l => p.L[l.id] = l); (p.sesiones || []).forEach(s => { s.ln = s.linea ? p.L[s.linea] || null : null; }); });
+  const multi = () => !!(PA && PA.lineas && PA.lineas.length);
+  let lineaSel = "";                                        // filtro de asignatura en "Mi ruta"
+  const lineaChip = s => s.ln ? '<span class="tag-linea" style="--lc:' + esc(s.ln.color) + '">' + esc(s.ln.nombre) + "</span>" : "";
+  // "Cálculo · clase 5 de 22" · "Álgebra · evaluación 3 de 11" · o "Clase 5 de 26" si hay una sola asignatura
+  const rotulo = s => s.ln && s.nl ? esc(s.ln.nombre) + " · " + (s.asinc ? "evaluación " : "clase ") + s.nl + " de " + s.totl : "Clase " + s.n + " de " + s.per.sesiones.length;
+  const horaDe = s => s.asinc ? (s.ventana || "evaluación asincrónica") : esc(s.inicio) + " – " + esc(s.fin) + " hrs";
 
   function math(el) {
     if (!el) return;
@@ -62,6 +93,8 @@
     $$("[data-asignatura]").forEach(el => el.textContent = P.estudiante.asignatura || P.programa.titulo);
     document.title = "Clases Particulares · " + P.estudiante.nombre + " — Prof. Bastiani Calabrano";
     const f = $("#footerGenerado"); if (f) f.textContent = "Planificación actualizada el " + P.generado.replace("T", " a las ");
+    // enlace al programa de estudio, si el profe lo completó (objetivos por asignatura o descripción)
+    if (PERS.some(p => (p.lineas && p.lineas.length) || (p.info && p.info.descripcion))) $$("[data-prog]").forEach(a => a.hidden = false);
   }
 
   /* ============ próxima clase ============ */
@@ -70,23 +103,27 @@
     const box = $("#nextBody");
     if (!P) { box.innerHTML = '<p class="next-empty">Tu planificación aparecerá aquí muy pronto.</p>'; return; }
     const t = hoy();
-    const s = TODAS.find(x => x.estado === "proxima") || TODAS.find(x => x.fecha && x.fecha >= t && x.estado !== "realizada");
+    // la próxima CLASE en vivo (las evaluaciones asincrónicas van aparte, abajo)
+    const s = TODAS.find(x => x.estado === "proxima" && !x.asinc) || TODAS.find(x => x.fecha && x.fecha >= t && x.estado !== "realizada" && !x.asinc);
+    const ev = TODAS.find(x => x.proximaEval) || TODAS.find(x => x.asinc && x.fecha && x.fecha >= t && x.estado !== "realizada");
+    const evHtml = ev ? '<div class="next-eval"><span class="ne-ico">📝</span><div><small>Próxima evaluación asincrónica' + (ev.ln ? " · " + esc(ev.ln.nombre) : "") + "</small>" +
+      "<b>" + cap(fLarga(ev.fecha)) + " · " + esc(ev.ventana || "máx. 2 h") + "</b><span>" + (esc(ev.tema) || "Tema por confirmar") + "</span></div></div>" : "";
     if (!s) {
-      box.innerHTML = '<p class="next-empty">No hay clases programadas por ahora. Si quieres agendar, escríbeme por la sección <b>Dudas</b>.</p>';
+      box.innerHTML = '<p class="next-empty">No hay clases programadas por ahora. Si quieres agendar, escríbeme por la sección <b>Dudas</b>.</p>' + evHtml;
       return;
     }
     const u = s.u;
     box.innerHTML =
       '<p class="next-date">' + cap(fLarga(s.fecha)) + '</p>' +
-      '<p class="next-time">' + esc(s.inicio) + " – " + esc(s.fin) + " hrs · Clase " + s.n + " de " + s.per.sesiones.length + (PERS.length > 1 ? " · " + esc(nombrePer(s.per)) : "") + "</p>" +
+      '<p class="next-time">' + esc(s.inicio) + " – " + esc(s.fin) + " hrs · " + rotulo(s) + (PERS.length > 1 ? " · " + esc(nombrePer(s.per)) : "") + "</p>" +
       '<div id="countdown"></div>' +
       '<p class="next-topic">' + (esc(s.tema) || "Tema por confirmar") + "</p>" +
       (s.objetivo ? '<p class="next-obj">🎯 ' + esc(s.objetivo) + "</p>" : "") +
-      '<div class="next-chips">' + (u ? '<span class="next-chip">' + esc(u.nombre) + "</span>" : "") + '<span class="next-chip">' + (TIPO[s.tipo] || s.tipo) + "</span></div>" +
+      '<div class="next-chips">' + (s.ln ? '<span class="next-chip ln" style="--lc:' + esc(s.ln.color) + '">' + esc(s.ln.nombre) + "</span>" : "") + (u ? '<span class="next-chip">' + esc(u.nombre) + "</span>" : "") + '<span class="next-chip">' + (TIPO[s.tipo] || s.tipo) + "</span></div>" +
       '<div class="next-actions"><button class="btn-light gold" type="button" data-duda-sesion="' + s.key + '">💬 Preguntar sobre esta clase</button>' +
       '<button class="btn-light" type="button" data-ics="' + s.key + '">📅 Agregar al calendario</button>' +
       recursos(s, "btn-light") +
-      (s.material && s.material.length ? '<a class="btn-light" href="' + esc(s.material[0].url) + '" target="_blank" rel="noopener">📎 ' + esc(s.material[0].titulo || "Material") + "</a>" : "") + "</div>";
+      (s.material && s.material.length ? '<a class="btn-light" href="' + esc(s.material[0].url) + '" target="_blank" rel="noopener">📎 ' + esc(s.material[0].titulo || "Material") + "</a>" : "") + "</div>" + evHtml;
     const target = new Date(s.fecha + "T" + (s.inicio || "00:00") + ":00");
     const end = new Date(s.fecha + "T" + (s.fin || s.inicio || "00:00") + ":00");
     const tick = () => {
@@ -114,8 +151,18 @@
     const pct = total ? Math.round(hechas / total * 100) : 0;
     const eb = $("#progressCard .dash-eyebrow"); if (eb) eb.textContent = "Tu avance" + (PA.id ? " · " + nombrePer(PA) : "");
     $("#ringPct").textContent = pct + "%";
-    $("#ringTxt").textContent = hechas + " de " + total + " clases";
+    $("#ringTxt").textContent = hechas + " de " + total + (multi() ? " actividades" : " clases");
     requestAnimationFrame(() => { $("#ringFg").style.strokeDashoffset = String(314.16 * (1 - pct / 100)); });
+    if (multi()) {        // una barra por asignatura: clases y evaluaciones
+      $("#unitMini").innerHTML = PA.lineas.map(l => {
+        const de = ses.filter(s => s.linea === l.id), cl = de.filter(s => !s.asinc), evs = de.filter(s => s.asinc);
+        const d = de.filter(s => s.estado === "realizada").length;
+        return '<li class="um-linea"><i style="background:' + esc(l.color) + '"></i><span>' + esc(l.nombre) + "</span><small>" + d + "/" + de.length + "</small>" +
+          '<div class="um-bar"><span style="width:' + (de.length ? d / de.length * 100 : 0) + "%;background:" + esc(l.color) + '"></span></div>' +
+          '<em>' + cl.filter(s => s.estado === "realizada").length + "/" + cl.length + " clases · " + evs.filter(s => s.estado === "realizada").length + "/" + evs.length + " evaluaciones</em></li>";
+      }).join("");
+      return;
+    }
     $("#unitMini").innerHTML = PA.unidades.map(u => {
       const n = ses.filter(s => s.unidad === u.id).length, d = ses.filter(s => s.unidad === u.id && s.estado === "realizada").length;
       return '<li><i style="background:' + u.color + '"></i><span>' + esc(u.nombre) + "</span><small>" + d + "/" + n + '</small><div class="um-bar"><span style="width:' + (n ? d / n * 100 : 0) + "%;background:" + u.color + '"></span></div></li>';
@@ -140,12 +187,25 @@
     renderPeriodos();
     const pg = PA.programa || {};
     $("#rutaObjetivo").textContent = pg.objetivo || pg.titulo || "Tu planificación clase a clase.";
-    $("#rutaHorario").textContent = "🕑 " + (pg.horario || "") + " · " + (pg.frecuencia || "") + (pg.inicio && pg.fin && PA.id ? " · " + nombrePer(PA) + ": " + fLarga(pg.inicio) + " → " + fLarga(pg.fin) : (pg.fin ? " · hasta el " + fLarga(pg.fin) : ""));
-    $("#unitsTrack").innerHTML = PA.unidades.map((u, i) => {
+    const bl = pg.bloques || [];
+    $("#rutaHorario").textContent = multi() && bl.length
+      ? "🕑 " + bl.filter(b => !b.asinc).length + " clases en vivo y " + bl.filter(b => b.asinc).length + " evaluaciones asincrónicas por semana · " + fLarga(pg.inicio) + " → " + fLarga(pg.fin) + " · horario completo en 📘 Programa"
+      : "🕑 " + (pg.horario || "") + " · " + (pg.frecuencia || "") + (pg.inicio && pg.fin && PA.id ? " · " + nombrePer(PA) + ": " + fLarga(pg.inicio) + " → " + fLarga(pg.fin) : (pg.fin ? " · hasta el " + fLarga(pg.fin) : ""));
+    // filtro por asignatura (solo si el programa tiene varias)
+    let pills = $("#lineaPills");
+    if (multi()) {
+      if (!pills) { pills = document.createElement("div"); pills.id = "lineaPills"; pills.className = "linea-pills"; pills.setAttribute("role", "tablist"); $("#unitsTrack").before(pills); }
+      pills.innerHTML = [{ id: "", nombre: "Todas" }].concat(PA.lineas).map(l => '<button type="button" role="tab" class="lp' + (lineaSel === l.id ? " is-active" : "") + '" data-linea="' + esc(l.id) + '"' + (l.color ? ' style="--lc:' + esc(l.color) + '"' : "") + ">" + (l.color ? "<i></i>" : "") + esc(l.nombre) + "</button>").join("");
+    } else if (pills) pills.remove();
+    const nUni = {};
+    $("#unitsTrack").innerHTML = PA.unidades.map(u => {
+      const k = u.linea || ""; nUni[k] = (nUni[k] || 0) + 1;
+      if (lineaSel && u.linea !== lineaSel) return "";
       const lst = ses.filter(s => s.unidad === u.id), d = lst.filter(s => s.estado === "realizada").length;
       const est = lst.length && d === lst.length ? ["done", "Completada"] : (d > 0 || lst.some(s => s.estado === "proxima" || s.estado === "por_confirmar")) ? ["now", "En curso"] : ["next", "Próximamente"];
+      const ln = u.linea && PA.L[u.linea];
       return '<button class="unit-step' + (unidadSel === u.id ? " is-selected" : "") + '" style="--uc:' + u.color + '" data-unidad="' + u.id + '" role="listitem" title="' + esc(u.descripcion || "") + '">' +
-        '<span class="unit-num">UNIDAD ' + (i + 1) + "</span><h4>" + esc(u.nombre) + '</h4><span class="unit-state ' + est[0] + '">' + est[1] + "</span>" +
+        '<span class="unit-num">' + (ln ? esc(ln.nombre.split(" ")[0]).toUpperCase() + " · " : "") + "UNIDAD " + nUni[k] + "</span><h4>" + esc(u.nombre) + '</h4><span class="unit-state ' + est[0] + '">' + est[1] + "</span>" +
         '<div class="unit-bar"><span style="width:' + (lst.length ? d / lst.length * 100 : 0) + '%"></span></div><div class="unit-count">' + d + " / " + lst.length + " sesiones</div></button>";
     }).join("");
   }
@@ -153,6 +213,7 @@
     const ol = $("#timeline");
     if (!P) { ol.innerHTML = '<li class="empty-state">Aún no hay planificación publicada.</li>'; return; }
     let lst = ses.slice();
+    if (lineaSel) lst = lst.filter(s => s.linea === lineaSel);
     if (unidadSel) lst = lst.filter(s => s.unidad === unidadSel);
     if (filtro === "proximas") lst = lst.filter(s => s.estado === "proxima" || s.estado === "programada" || s.estado === "sin_fecha");
     if (filtro === "realizadas") lst = lst.filter(s => s.estado === "realizada").reverse();
@@ -163,10 +224,11 @@
     lst.forEach((s, i) => {
       while (pausas.length && s.fecha && pausas[0].desde <= s.fecha) { const p = pausas.shift(); html += '<li class="tl-off">⏸ Pausa: ' + esc(p.motivo || "sin clases") + " (" + fLarga(p.desde) + " → " + fLarga(p.hasta) + ")</li>"; }
       const d = s.fecha ? parseD(s.fecha) : null, u = U[s.unidad];
-      html += '<li class="tl-item ' + s.estado + '" style="--uc:' + colorDe(s) + ";animation-delay:" + Math.min(i * 40, 300) + 'ms"><span class="tl-dot"></span><div class="tl-card">' +
-        '<div class="tl-date">' + (d ? '<span class="d">' + d.getDate() + '</span><span class="m">' + MC[d.getMonth()] + '</span><span class="w">' + DIAS[d.getDay()].slice(0, 3) + " " + esc(s.inicio) + "</span>" : '<span class="sf">Por definir</span>') + "</div>" +
-        '<div><div class="tl-head"><span class="tl-n">#' + s.n + '</span><span class="tag-tipo ' + s.tipo + '">' + (TIPO[s.tipo] || s.tipo) + "</span>" + (u ? '<span class="tag-unidad">' + esc(u.nombre) + "</span>" : "") + '<span class="tag-estado ' + s.estado + '">' + (ESTADO[s.estado] || s.estado) + "</span></div>" +
-        "<h4>" + (esc(s.tema) || '<span class="tl-pend">Tema por confirmar</span>') + "</h4>" + (s.objetivo ? '<p class="tl-obj">🎯 ' + esc(s.objetivo) + "</p>" : "") +
+      html += '<li class="tl-item ' + s.estado + (s.asinc ? " asinc" : "") + '" style="--uc:' + colorDe(s) + ";animation-delay:" + Math.min(i * 40, 300) + 'ms"><span class="tl-dot"></span><div class="tl-card">' +
+        '<div class="tl-date">' + (d ? '<span class="d">' + d.getDate() + '</span><span class="m">' + MC[d.getMonth()] + '</span><span class="w">' + DIAS[d.getDay()].slice(0, 3) + " " + (s.asinc ? "📝" : esc(s.inicio)) + "</span>" : '<span class="sf">Por definir</span>') + "</div>" +
+        '<div><div class="tl-head"><span class="tl-n">' + (s.ln && s.nl ? (s.asinc ? "Ev " : "#") + s.nl : "#" + s.n) + "</span>" + lineaChip(s) +
+        '<span class="tag-tipo ' + s.tipo + '">' + (s.asinc ? "Evaluación asincrónica" : (TIPO[s.tipo] || s.tipo)) + "</span>" + (u ? '<span class="tag-unidad">' + esc(u.nombre) + "</span>" : "") + '<span class="tag-estado ' + s.estado + '">' + (s.asinc && s.estado === "realizada" ? "✓ Rendida" : (ESTADO[s.estado] || s.estado)) + "</span></div>" +
+        "<h4>" + (esc(s.tema) || '<span class="tl-pend">Tema por confirmar</span>') + "</h4>" + (s.asinc ? '<p class="tl-plazo">⏱ ' + esc(s.ventana || "máx. 2 h") + " · envía tus respuestas por la sección Dudas</p>" : "") + (s.objetivo ? '<p class="tl-obj">🎯 ' + esc(s.objetivo) + "</p>" : "") +
         ((s.material && s.material.length) || s.guia || s.pres ? '<div class="tl-mat">' + recursos(s, "") + (s.material || []).map(m => '<a href="' + esc(m.url) + '" target="_blank" rel="noopener">📎 ' + esc(m.titulo || "Material") + "</a>").join("") + "</div>" : "") +
         '<button class="tl-ask" type="button" data-duda-sesion="' + s.key + '">💬 Tengo una duda de esta clase</button></div></div></li>';
     });
@@ -181,8 +243,10 @@
     if (u) { unidadSel = unidadSel === u.dataset.unidad ? null : u.dataset.unidad; limite = 50; if (unidadSel) { filtro = "todas"; $$("[data-filtro]").forEach(b => b.classList.toggle("is-active", b.dataset.filtro === "todas")); } renderUnidades(); renderTimeline(); return; }
     if (e.target.closest("[data-quitar-unidad]")) { unidadSel = null; limite = 8; renderUnidades(); renderTimeline(); return; }
     if (e.target.closest("[data-mas]")) { limite += 8; renderTimeline(); return; }
+    const lp = e.target.closest("#lineaPills [data-linea]");
+    if (lp) { lineaSel = lp.dataset.linea; unidadSel = null; limite = 8; renderUnidades(); renderTimeline(); return; }
     const pe = e.target.closest("#perTabs [data-per]");
-    if (pe) { const p = PERS.find(x => x.id === pe.dataset.per); if (p && p !== PA) { PA = p; U = p.U; ses = p.sesiones; unidadSel = null; limite = 8; renderAvance(); renderUnidades(); renderTimeline(); } return; }
+    if (pe) { const p = PERS.find(x => x.id === pe.dataset.per); if (p && p !== PA) { PA = p; U = p.U; ses = p.sesiones; unidadSel = null; lineaSel = ""; limite = 8; renderAvance(); renderUnidades(); renderTimeline(); } return; }
     const ic = e.target.closest("[data-ics]");
     if (ic) { const s = porKey(ic.dataset.ics); if (s) descargarIcs([s]); return; }
     const ds = e.target.closest("[data-duda-sesion]");
@@ -221,7 +285,7 @@
     }
     grid.innerHTML = h;
     const det = $("#calDetail");
-    det.innerHTML = calSel && porDia[calSel] ? porDia[calSel].map(s => '<div class="cdd" style="--uc:' + colorDe(s) + '"><small>' + cap(fLarga(s.fecha)) + " · " + esc(s.inicio) + "–" + esc(s.fin) + " · " + (ESTADO[s.estado] || "") + "</small><b>#" + s.n + " " + (esc(s.tema) || "Tema por confirmar") + "</b>" + (s.objetivo ? esc(s.objetivo) : "") +
+    det.innerHTML = calSel && porDia[calSel] ? porDia[calSel].map(s => '<div class="cdd' + (s.asinc ? " asinc" : "") + '" style="--uc:' + colorDe(s) + '"><small>' + cap(fLarga(s.fecha)) + " · " + horaDe(s) + " · " + (s.asinc && s.estado === "realizada" ? "✓ Rendida" : (ESTADO[s.estado] || "")) + "</small><b>" + (s.ln ? esc(s.ln.nombre) + " · " : "") + (s.asinc ? "📝 " : "#" + (s.nl || s.n) + " ") + (esc(s.tema) || "Tema por confirmar") + "</b>" + (s.objetivo ? esc(s.objetivo) : "") +
       (s.guia || s.pres ? '<span class="cdd-rec">' + recursos(s, "") + "</span>" : "") + "</div>").join("") : "";
   }
   $("#calGrid") && $("#calGrid").addEventListener("click", e => { const b = e.target.closest("[data-dia]"); if (!b) return; calSel = calSel === b.dataset.dia ? null : b.dataset.dia; renderCal(); });
@@ -237,7 +301,7 @@
     const now = new Date().toISOString().replace(/[-:]/g, "").slice(0, 15) + "Z";
     const L = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Complemento Matematico//Clases//ES", "CALSCALE:GREGORIAN"];
     lista.forEach(s => L.push("BEGIN:VEVENT", "UID:cm-" + (C.alumno || "web") + "-" + s.fecha + "-" + s.n + "@complementomatematico", "DTSTAMP:" + now,
-      "DTSTART:" + f(s.fecha, s.inicio), "DTEND:" + f(s.fecha, s.fin || s.inicio), "SUMMARY:Clase particular #" + s.n + " · " + s.tema.replace(/[,;]/g, " ").slice(0, 70),
+      "DTSTART:" + f(s.fecha, s.inicio), "DTEND:" + f(s.fecha, s.fin || s.inicio), "SUMMARY:" + ((s.asinc ? "Evaluación asincrónica" : "Clase particular") + (s.ln ? " de " + s.ln.nombre : " #" + s.n) + " · " + (s.tema || "")).replace(/[,;]/g, " ").slice(0, 90),
       "DESCRIPTION:" + ((s.objetivo || "") + " Prof. Bastiani Calabrano").replace(/[,;\n]/g, " "), "BEGIN:VALARM", "TRIGGER:-PT30M", "ACTION:DISPLAY", "DESCRIPTION:Clase en 30 minutos", "END:VALARM", "END:VEVENT"));
     L.push("END:VCALENDAR");
     const a = document.createElement("a");
@@ -309,7 +373,7 @@
     const sel = $("#fClase");
     const hechas = TODAS.filter(s => s.estado === "realizada" || s.estado === "por_confirmar").slice(-3);
     const prox = TODAS.filter(s => s.estado === "proxima" || s.estado === "programada").slice(0, 4);
-    const txt = s => "Clase " + s.n + (PERS.length > 1 && s.per.id ? " (" + (s.per.corto || s.per.id) + ")" : "") + " · " + ((s.tema || "tema por confirmar").slice(0, 60));
+    const txt = s => (s.ln && s.nl ? s.ln.nombre.split(" ")[0] + " · " + (s.asinc ? "Evaluación " : "Clase ") + s.nl : "Clase " + s.n + (PERS.length > 1 && s.per.id ? " (" + (s.per.corto || s.per.id) + ")" : "")) + " · " + ((s.tema || "tema por confirmar").slice(0, 60));
     const op = s => '<option value="s' + esc(s.key) + '">' + esc(txt(s)) + (s.fecha ? " (" + parseD(s.fecha).getDate() + " " + MC[parseD(s.fecha).getMonth()] + ")" : "") + "</option>";
     sel.innerHTML = '<option value="">Tema general / otra materia</option>' +
       (hechas.length ? '<optgroup label="Clases vistas">' + hechas.map(op).join("") + "</optgroup>" : "") +

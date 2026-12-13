@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Programa de estudio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{ --navy:#0e1929; --navy2:#16243a; --gold:#E3B341; --red:#C0392B; --ink:#1b2433; --muted:#5d6b80; --line:#e3e7ee; --bg:#f4f6f9; }
+  *{ box-sizing:border-box; }
+  body{ margin:0; background:var(--bg); color:var(--ink); font:15.5px/1.6 Inter,system-ui,sans-serif; }
+  .barra{ position:sticky; top:0; z-index:5; background:var(--navy); color:#fff; display:flex; gap:10px; align-items:center; padding:10px 18px; font-size:14px; }
+  .barra a, .barra button{ color:#fff; text-decoration:none; background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.22); border-radius:20px; padding:5px 14px; font:inherit; cursor:pointer; }
+  .barra .sp{ flex:1; }
+  .barra .pri{ background:var(--gold); color:var(--navy); border-color:var(--gold); font-weight:700; }
+  .hoja{ max-width:980px; margin:24px auto 60px; background:#fff; border-radius:18px; box-shadow:0 18px 40px -24px rgba(14,25,41,.35); overflow:hidden; }
+  header.portada{ background:linear-gradient(125deg,var(--navy) 0%,var(--navy2) 70%,#2a3d5c 100%); color:#fff; padding:36px 40px 32px; position:relative; }
+  header.portada::after{ content:""; position:absolute; right:-80px; top:-80px; width:280px; height:280px; border-radius:50%; background:radial-gradient(circle,rgba(227,179,65,.35) 0%,transparent 65%); }
+  .eyebrow{ font-size:12px; letter-spacing:.18em; text-transform:uppercase; color:var(--gold); font-weight:700; }
+  header h1{ font-family:"Source Serif 4",Georgia,serif; font-size:32px; line-height:1.2; margin:8px 0 6px; max-width:760px; }
+  header .sub{ color:#c9d4e5; font-size:15px; }
+  header .logo{ position:absolute; right:40px; top:34px; width:74px; height:74px; border-radius:50%; background:#fff; object-fit:contain; border:3px solid var(--gold); z-index:1; }
+  .ficha{ display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:1px; background:var(--line); border-bottom:1px solid var(--line); }
+  .ficha div{ background:#fafbfd; padding:14px 18px; }
+  .ficha div.ancho{ grid-column:span 2; }
+  .ficha div.ancho ul{ columns:2; column-gap:22px; }
+  @media (max-width:700px){ .ficha div.ancho{ grid-column:auto; } .ficha div.ancho ul{ columns:1; } }
+  .ficha small{ display:block; font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); font-weight:700; }
+  .ficha b{ font-weight:600; font-size:14.5px; }
+  .ficha ul{ margin:2px 0 0; padding-left:16px; font-size:13.5px; }
+  section{ padding:28px 40px 6px; }
+  h2{ font-family:"Source Serif 4",Georgia,serif; font-size:23px; margin:0 0 12px; display:flex; align-items:center; gap:12px; }
+  h2 .num{ width:32px; height:32px; border-radius:50%; background:var(--navy); color:#fff; font:700 14px Inter,sans-serif; display:grid; place-items:center; flex:0 0 auto; }
+  h3{ font-size:16px; margin:18px 0 8px; }
+  p{ margin:0 0 12px; }
+  .objetivo{ border-left:4px solid var(--gold); background:#fffaf0; border-radius:0 12px 12px 0; padding:14px 18px; font-family:"Source Serif 4",Georgia,serif; font-size:17px; line-height:1.55; margin:0 0 12px; }
+  .asig{ border:1px solid var(--line); border-top:5px solid var(--lc); border-radius:14px; padding:20px 22px 8px; margin:0 0 22px; break-inside:avoid-page; }
+  .asig > h3:first-child{ margin-top:0; font-size:20px; font-family:"Source Serif 4",Georgia,serif; color:var(--lc); display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; }
+  .asig > h3:first-child small{ font:500 13px Inter,sans-serif; color:var(--muted); }
+  .og{ background:color-mix(in srgb,var(--lc) 7%,#fff); border-radius:10px; padding:12px 14px; margin:0 0 14px; }
+  .og b{ display:block; font-size:11.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--lc); }
+  table{ width:100%; border-collapse:collapse; font-size:13.5px; }
+  th{ text-align:left; font-size:11.5px; letter-spacing:.06em; text-transform:uppercase; color:#fff; background:var(--navy); padding:8px 10px; }
+  td{ padding:10px; border-bottom:1px solid var(--line); vertical-align:top; }
+  td ul{ margin:0; padding-left:16px; }
+  td li{ margin:2px 0; }
+  .uni-n{ width:34px; text-align:center; font-weight:700; color:#fff; }
+  .uni-n span{ display:inline-grid; place-items:center; width:26px; height:26px; border-radius:50%; background:var(--uc); font-size:12.5px; }
+  .uni-t b{ display:block; font-size:14.5px; }
+  .uni-t small{ color:var(--muted); }
+  .chips{ display:flex; flex-wrap:wrap; gap:6px; margin:0 0 12px; }
+  .chips span{ background:#eef2f8; border:1px solid #dde4ee; border-radius:20px; padding:3px 11px; font-size:13px; }
+  .lista{ margin:0 0 12px; padding-left:20px; }
+  .lista li{ margin:5px 0; }
+  .cal th:first-child, .cal td:first-child{ width:70px; text-align:center; }
+  .cal td{ font-size:12.5px; padding:7px 8px; }
+  .cal .sem b{ display:block; font-size:14px; }
+  .cal .sem small{ color:var(--muted); }
+  .it{ border-left:3px solid var(--lc); padding:2px 0 2px 7px; margin:0 0 6px; line-height:1.35; }
+  .it.asinc{ border-left-style:dashed; background:#fffaf0; }
+  .it small{ display:block; color:var(--muted); font-size:11px; }
+  .ev td:nth-child(1){ white-space:nowrap; }
+  .tag{ display:inline-block; font-size:11px; font-weight:700; color:var(--lc); border:1px solid color-mix(in srgb,var(--lc) 35%,#fff); border-radius:20px; padding:0 8px; }
+  footer{ padding:22px 40px 30px; color:var(--muted); font-size:12.5px; border-top:1px solid var(--line); margin-top:20px; }
+  .vacio{ padding:60px 30px; text-align:center; color:var(--muted); }
+  @media (max-width:700px){ section, header.portada, footer{ padding-left:18px; padding-right:18px; } header h1{ font-size:25px; } header .logo{ width:52px; height:52px; right:16px; top:16px; } .tabla-scroll{ overflow-x:auto; } }
+  @media print{
+    body{ background:#fff; font-size:12px; } .barra{ display:none; } .hoja{ margin:0; box-shadow:none; border-radius:0; max-width:none; }
+    *{ -webkit-print-color-adjust:exact; print-color-adjust:exact; } section{ padding:16px 24px 4px; } header.portada{ padding:26px 24px; }
+    tr, .asig, .it{ break-inside:avoid; } @page{ size:A4; margin:12mm; }
+  }
+</style>
+</head>
+<body>
+<div class="barra"><a href="index.html">← Volver a mi página</a><span class="sp"></span><button class="pri" onclick="window.print()">🖨 Imprimir / guardar PDF</button></div>
+<main class="hoja" id="doc"><div class="vacio">Cargando el programa…</div></main>
+
+<script src="plan.js"></script>
+<script>
+/* Programa de estudio: se arma solo desde plan.js (lo publica la Planificación General).
+   No es necesario editar este archivo. */
+(function () {
+  const P = window.PLAN_ESTUDIANTE, doc = document.getElementById('doc');
+  const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  if (!P) { doc.innerHTML = '<div class="vacio">El programa todavía no está publicado.</div>'; return; }
+  const pers = P.periodos && P.periodos.length ? P.periodos : [{ id: '', programa: P.programa, unidades: P.unidades, sesiones: P.sesiones, lineas: [], info: {} }];
+  const q = new URLSearchParams(location.search).get('p');
+  const per = pers.find(p => p.id === q) || pers.find(p => p.id === P.periodoActual) || pers[pers.length - 1];
+  const pg = per.programa || {}, info = per.info || {}, ses = per.sesiones || [];
+  const lineas = per.lineas && per.lineas.length ? per.lineas : [{ id: '', nombre: P.estudiante.asignatura || pg.titulo || 'Asignatura', color: '#1f4e9c', objetivoGeneral: '', habilidades: [], actitudes: [] }];
+  const MES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+  const MC = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+  const DIA = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+  const pd = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+  const ymd = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  const larga = s => { const d = pd(s); return d.getDate() + ' de ' + MES[d.getMonth()] + ' de ' + d.getFullYear(); };
+  const corta = s => { const d = pd(s); return d.getDate() + ' ' + MC[d.getMonth()]; };
+  const lunesDe = s => { const d = pd(s); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return ymd(d); };
+  const L = {}; lineas.forEach(l => L[l.id] = l);
+  const lineaDeU = u => u.linea || lineas[0].id;
+  const lineaDeS = s => s.linea || lineas[0].id;
+  const fechadas = ses.filter(s => s.fecha);
+  const semanas = [...new Set(fechadas.map(s => lunesDe(s.fecha)))].sort();
+  const clases = ses.filter(s => !s.asinc), evals = ses.filter(s => s.asinc);
+  const ul = arr => (arr && arr.length) ? '<ul class="lista">' + arr.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>' : '';
+  let n = 0; const sec = (t, h) => '<section><h2><span class="num">' + (++n) + '</span>' + t + '</h2>' + h + '</section>';
+
+  document.title = 'Programa · ' + P.estudiante.nombre + ' · ' + (pg.titulo || '');
+  let h = '<header class="portada"><img class="logo" src="logo_cm.png" alt="" onerror="this.remove()"><div class="eyebrow">Programa de estudio · Clases particulares</div>' +
+    '<h1>' + esc(pg.titulo || 'Programa de estudio') + '</h1><div class="sub">' + esc(P.estudiante.nombre) + ' · Prof. Bastiani Calabrano · ' +
+    (pg.inicio ? larga(pg.inicio) + ' – ' + larga(pg.fin) : '') + '</div></header>';
+
+  // 1. ficha
+  const bloques = pg.bloques || [];
+  h += '<div class="ficha"><div><small>Estudiante</small><b>' + esc(P.estudiante.nombre) + '</b></div><div><small>Profesor</small><b>Bastiani Calabrano Inostroza</b></div>' +
+    '<div><small>Período</small><b>' + (pg.inicio ? corta(pg.inicio) + ' → ' + corta(pg.fin) + ' · ' + semanas.length + ' semanas' : '—') + '</b></div>' +
+    '<div><small>Asignaturas</small><b>' + lineas.map(l => esc(l.nombre)).join(' · ') + '</b></div>' +
+    '<div class="ancho"><small>Horario semanal</small><ul>' + (bloques.length ? bloques.map(b => '<li>' + esc(b.dia) + ' ' + (b.asinc ? esc(b.ventana || 'evaluación') : esc(b.inicio) + '–' + esc(b.fin)) + (b.linea && L[b.linea] ? ' · ' + esc(L[b.linea].nombre) : '') + (b.asinc ? ' (evaluación asincrónica)' : '') + '</li>').join('') : '<li>' + esc(pg.horario || '—') + '</li>') + '</ul></div>' +
+    '<div class="ancho"><small>Carga</small><b>' + esc(info.cargaHoraria || (clases.length + ' clases' + (evals.length ? ' y ' + evals.length + ' evaluaciones' : ''))) + '</b></div></div>';
+
+  // 2. descripción y objetivo general
+  h += sec('Descripción y objetivo general', (info.descripcion ? '<p>' + esc(info.descripcion) + '</p>' : '') + (pg.objetivo ? '<div class="objetivo">' + esc(pg.objetivo) + '</div>' : ''));
+
+  // 3. asignaturas: objetivo general, unidades (objetivo específico, contenidos, habilidades), habilidades y actitudes
+  let a = '';
+  lineas.forEach(l => {
+    const us = (per.unidades || []).filter(u => lineaDeU(u) === l.id);
+    const sl = ses.filter(s => lineaDeS(s) === l.id);
+    a += '<div class="asig" style="--lc:' + esc(l.color) + '"><h3>' + esc(l.nombre) + '<small>' + us.length + ' unidades · ' + sl.filter(s => !s.asinc).length + ' clases · ' + sl.filter(s => s.asinc).length + ' evaluaciones</small></h3>' +
+      (l.objetivoGeneral ? '<div class="og"><b>Objetivo general</b>' + esc(l.objetivoGeneral) + '</div>' : '') +
+      '<div class="tabla-scroll"><table><thead><tr><th></th><th>Unidad y objetivo específico</th><th>Contenidos</th><th>Habilidades</th></tr></thead><tbody>' +
+      us.map((u, i) => {
+        const su = ses.filter(s => s.unidad === u.id && s.fecha).map(s => s.fecha).sort();
+        const nc = ses.filter(s => s.unidad === u.id && !s.asinc).length;
+        return '<tr><td class="uni-n" style="--uc:' + esc(u.color) + '"><span>' + (i + 1) + '</span></td><td class="uni-t"><b>' + esc(u.nombre) + '</b>' + esc(u.descripcion || '') +
+          '<br><small>' + nc + ' clase' + (nc === 1 ? '' : 's') + (su.length ? ' · ' + corta(su[0]) + (su.length > 1 ? ' – ' + corta(su[su.length - 1]) : '') : '') + '</small></td>' +
+          '<td>' + ((u.contenidos || []).length ? '<ul>' + u.contenidos.map(c => '<li>' + esc(c) + '</li>').join('') + '</ul>' : '—') + '</td>' +
+          '<td>' + ((u.habilidades || []).length ? '<ul>' + u.habilidades.map(c => '<li>' + esc(c) + '</li>').join('') + '</ul>' : '—') + '</td></tr>';
+      }).join('') + '</tbody></table></div>' +
+      ((l.habilidades || []).length ? '<h3>Habilidades que desarrollarás</h3>' + ul(l.habilidades) : '') +
+      ((l.actitudes || []).length ? '<h3>Actitudes</h3><div class="chips">' + l.actitudes.map(x => '<span>' + esc(x) + '</span>').join('') + '</div>' : '') + '</div>';
+  });
+  h += sec('Asignaturas: objetivos, contenidos y habilidades', a);
+
+  // 4. metodología
+  if ((info.metodologia || []).length) h += sec('Metodología', ul(info.metodologia));
+
+  // 5. evaluación + calendario de evaluaciones
+  if ((info.evaluacion || []).length || evals.length) {
+    h += sec('Evaluación', ul(info.evaluacion) + (evals.length ? '<h3>Calendario de evaluaciones</h3><div class="tabla-scroll"><table class="ev"><thead><tr><th>Fecha</th><th>Asignatura</th><th>Evaluación</th><th>Plazo</th></tr></thead><tbody>' +
+      evals.filter(s => s.fecha).sort((x, y) => x.fecha.localeCompare(y.fecha)).map(s => { const l = L[lineaDeS(s)] || lineas[0];
+        return '<tr><td>' + DIA[pd(s.fecha).getDay()].slice(0, 3) + ' ' + corta(s.fecha) + '</td><td><span class="tag" style="--lc:' + esc(l.color) + '">' + esc(l.nombre) + '</span></td><td>' + esc(s.tema) + '</td><td>' + esc(s.ventana || 'máx. 2 h') + '</td></tr>'; }).join('') + '</tbody></table></div>' : ''));
+  }
+
+  // 6. calendario semana a semana (columnas = días con bloques)
+  const dias = [...new Set(fechadas.map(s => (pd(s.fecha).getDay() + 6) % 7))].sort((x, y) => x - y);   // 0 = lunes
+  const NOM = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo'];
+  let c = '<div class="tabla-scroll"><table class="cal"><thead><tr><th>Semana</th>' + dias.map(d => '<th>' + NOM[d] + '</th>').join('') + '</tr></thead><tbody>';
+  semanas.forEach((w, i) => {
+    c += '<tr><td class="sem"><b>' + String(i + 1).padStart(2, '0') + '</b><small>' + corta(w) + '</small></td>';
+    dias.forEach(d => {
+      const f = (() => { const x = pd(w); x.setDate(x.getDate() + d); return ymd(x); })();
+      c += '<td>' + fechadas.filter(s => s.fecha === f).map(s => { const l = L[lineaDeS(s)] || lineas[0];
+        return '<div class="it' + (s.asinc ? ' asinc' : '') + '" style="--lc:' + esc(l.color) + '"><small>' + (s.asinc ? '📝 ' + esc(l.nombre.split(' ')[0]) + ' · evaluación' : esc(s.inicio) + ' · ' + esc(l.nombre.split(' ')[0])) + '</small>' + esc(s.tema || 'Por confirmar') + '</div>'; }).join('') + '</td>';
+    });
+    c += '</tr>';
+  });
+  h += sec('Calendario semana a semana', c + '</tbody></table></div>');
+
+  // 7. acuerdos
+  if ((info.compromisos || []).length) h += sec('Acuerdos y compromisos', ul(info.compromisos));
+
+  h += '<footer>Programa generado desde la Planificación General el ' + esc((P.generado || '').replace('T', ' a las ')) + '. Las fechas se ajustan solas si una clase se cancela o se reprograma: revisa siempre tu página para ver el calendario al día.</footer>';
+  doc.innerHTML = h;
+})();
+</script>
+</body>
+</html>
