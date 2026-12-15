@@ -12,15 +12,15 @@
   .ed svg { width: 600px; height: 400px; background: #fff; border: 1px solid #d6dbe6; border-radius: 10px; }
   .ed-panel { font-size: 21px; }
   .ed-panel label { display: block; margin: 14px 0 4px; font-weight: 600; }
-  .ed-panel input[type=range] { width: 100%; accent-color: #1f4e9c; }
-  .ed-panel .val { font-family: monospace; color: #1f4e9c; font-weight: 700; }
+  .ed-panel input[type=range] { width: 100%; accent-color: #001641; }
+  .ed-panel .val { font-family: monospace; color: #001641; font-weight: 700; }
   .ed-fn { display: flex; gap: 8px; }
-  .ed-fn button, .ed-sug { font: inherit; font-size: 18px; padding: 6px 12px; border-radius: 8px; border: 1px solid #1f4e9c; background: #fff; color: #1f4e9c; cursor: pointer; }
-  .ed-fn button.on { background: #1f4e9c; color: #fff; }
-  .ed-sug { margin-top: 14px; border-color: #b8860b; color: #8a6400; }
+  .ed-fn button, .ed-sug { font: inherit; font-size: 18px; padding: 6px 12px; border-radius: 8px; border: 1px solid #001641; background: #fff; color: #001641; cursor: pointer; }
+  .ed-fn button.on { background: #001641; color: #fff; }
+  .ed-sug { margin-top: 14px;  }
   .ed-estado { margin-top: 16px; padding: 10px 14px; border-radius: 10px; font-size: 19px; line-height: 1.35; }
-  .ed-estado.ok { background: #e7f5ea; border: 1px solid #5aa86b; color: #1d5e2b; }
-  .ed-estado.no { background: #fbeaea; border: 1px solid #d46a6a; color: #8a1f1f; }
+  .ed-estado.ok { background: #e9edf5; border: 1px solid #001641; color: #001641; }
+  .ed-estado.no { background: #fff; border: 1px dashed #555; color: #333; }
   .tres svg { width: 100%; height: auto; }
 </style>
 </head>
@@ -87,8 +87,8 @@
         <svg viewBox="0 0 200 170" aria-label="Gráfica de f(x)=x+1">
           <line x1="6" y1="150" x2="196" y2="150" stroke="#555"/><line x1="30" y1="160" x2="30" y2="4" stroke="#555"/>
           <line x1="90" y1="150" x2="90" y2="70" stroke="#999" stroke-dasharray="4 3"/><line x1="30" y1="70" x2="90" y2="70" stroke="#999" stroke-dasharray="4 3"/>
-          <line x1="6" y1="126" x2="174" y2="14" stroke="#1f4e9c" stroke-width="3"/>
-          <circle cx="90" cy="70" r="5" fill="#1f4e9c"/>
+          <line x1="6" y1="126" x2="174" y2="14" stroke="#001641" stroke-width="3"/>
+          <circle cx="90" cy="70" r="5" fill="#001641"/>
           <text x="86" y="166" font-size="13">1</text><text x="16" y="74" font-size="13">2</text>
         </svg>
         <p style="text-align:center">$f(x)=x+1$<br><small>$f(1)=2$</small></p>
@@ -97,8 +97,8 @@
         <svg viewBox="0 0 200 170" aria-label="Gráfica de g(x)=(x²-1)/(x-1)">
           <line x1="6" y1="150" x2="196" y2="150" stroke="#555"/><line x1="30" y1="160" x2="30" y2="4" stroke="#555"/>
           <line x1="90" y1="150" x2="90" y2="70" stroke="#999" stroke-dasharray="4 3"/><line x1="30" y1="70" x2="90" y2="70" stroke="#999" stroke-dasharray="4 3"/>
-          <line x1="6" y1="126" x2="174" y2="14" stroke="#1f4e9c" stroke-width="3"/>
-          <circle cx="90" cy="70" r="5.5" fill="#fff" stroke="#1f4e9c" stroke-width="2.5"/>
+          <line x1="6" y1="126" x2="174" y2="14" stroke="#001641" stroke-width="3"/>
+          <circle cx="90" cy="70" r="5.5" fill="#fff" stroke="#001641" stroke-width="2.5"/>
           <text x="86" y="166" font-size="13">1</text><text x="16" y="74" font-size="13">2</text>
         </svg>
         <p style="text-align:center">$g(x)=\dfrac{x^2-1}{x-1}$<br><small>$g(1)$ no existe</small></p>
@@ -107,9 +107,9 @@
         <svg viewBox="0 0 200 170" aria-label="Gráfica de h con h(1)=3">
           <line x1="6" y1="150" x2="196" y2="150" stroke="#555"/><line x1="30" y1="160" x2="30" y2="4" stroke="#555"/>
           <line x1="90" y1="150" x2="90" y2="70" stroke="#999" stroke-dasharray="4 3"/><line x1="30" y1="70" x2="90" y2="70" stroke="#999" stroke-dasharray="4 3"/>
-          <line x1="6" y1="126" x2="174" y2="14" stroke="#1f4e9c" stroke-width="3"/>
-          <circle cx="90" cy="70" r="5.5" fill="#fff" stroke="#1f4e9c" stroke-width="2.5"/>
-          <circle cx="90" cy="30" r="5" fill="#b5482a"/>
+          <line x1="6" y1="126" x2="174" y2="14" stroke="#001641" stroke-width="3"/>
+          <circle cx="90" cy="70" r="5.5" fill="#fff" stroke="#001641" stroke-width="2.5"/>
+          <circle cx="90" cy="30" r="5" fill="#001641"/>
           <text x="86" y="166" font-size="13">1</text><text x="16" y="74" font-size="13">2</text><text x="16" y="34" font-size="13">3</text>
         </svg>
         <p style="text-align:center">$h(x)=\begin{cases}x+1 &amp; x\neq1\\ 3 &amp; x=1\end{cases}$<br><small>$h(1)=3$</small></p>
@@ -455,16 +455,16 @@
     const Y = y => 370 - (y - c.yr[0]) / (c.yr[1] - c.yr[0]) * 350;
     svg.innerHTML = '';
     // franjas
-    el(svg, 'rect', { x: 50, y: Y(c.L + eps), width: 530, height: Y(c.L - eps) - Y(c.L + eps), fill: '#f2c14e', 'fill-opacity': .28 });
-    el(svg, 'rect', { x: X(c.a - del), y: 20, width: X(c.a + del) - X(c.a - del), height: 350, fill: '#1f4e9c', 'fill-opacity': .13 });
+    el(svg, 'rect', { x: 50, y: Y(c.L + eps), width: 530, height: Y(c.L - eps) - Y(c.L + eps), fill: '#9aa0a8', 'fill-opacity': .28 });
+    el(svg, 'rect', { x: X(c.a - del), y: 20, width: X(c.a + del) - X(c.a - del), height: 350, fill: '#001641', 'fill-opacity': .13 });
     // ejes y marcas enteras
     el(svg, 'line', { x1: 50, y1: 370, x2: 585, y2: 370, stroke: '#444' });
     el(svg, 'line', { x1: 50, y1: 15, x2: 50, y2: 370, stroke: '#444' });
     for (let k = Math.ceil(c.xr[0]); k <= c.xr[1]; k++) { el(svg, 'line', { x1: X(k), y1: 370, x2: X(k), y2: 376, stroke: '#444' }); txt(svg, X(k) - 4, 392, String(k), { 'font-size': 13, fill: '#666' }); }
     for (let k = c.yr[0]; k <= c.yr[1]; k += 2) { el(svg, 'line', { x1: 44, y1: Y(k), x2: 50, y2: Y(k), stroke: '#444' }); txt(svg, 24, Y(k) + 5, String(k), { 'font-size': 13, fill: '#666' }); }
     // guías a y L
-    el(svg, 'line', { x1: X(c.a), y1: 370, x2: X(c.a), y2: 20, stroke: '#1f4e9c', 'stroke-dasharray': '5 4' });
-    el(svg, 'line', { x1: 50, y1: Y(c.L), x2: 580, y2: Y(c.L), stroke: '#b8860b', 'stroke-dasharray': '5 4' });
+    el(svg, 'line', { x1: X(c.a), y1: 370, x2: X(c.a), y2: 20, stroke: '#001641', 'stroke-dasharray': '5 4' });
+    el(svg, 'line', { x1: 50, y1: Y(c.L), x2: 580, y2: Y(c.L), stroke: '#666', 'stroke-dasharray': '5 4' });
     // curva completa (gris)
     let d = '';
     for (let i = 0; i <= 200; i++) { const x = c.xr[0] + (c.xr[1] - c.xr[0]) * i / 200, y = c.f(x); if (y < c.yr[0] - 1 || y > c.yr[1] + 1) continue; d += (d ? 'L' : 'M') + X(x).toFixed(1) + ' ' + Y(y).toFixed(1); }
@@ -476,15 +476,15 @@
       const x1 = c.a - del + 2 * del * i / N, x2 = c.a - del + 2 * del * (i + 1) / N;
       const xm = (x1 + x2) / 2, dentro = Math.abs(c.f(xm) - c.L) < eps;
       if (!dentro) ok = false;
-      el(svg, 'line', { x1: X(x1), y1: Y(c.f(x1)), x2: X(x2), y2: Y(c.f(x2)), stroke: dentro ? '#2e8b45' : '#d0342c', 'stroke-width': 5, 'stroke-linecap': 'round' });
+      el(svg, 'line', { x1: X(x1), y1: Y(c.f(x1)), x2: X(x2), y2: Y(c.f(x2)), stroke: dentro ? '#001641' : '#1c1f24', 'stroke-width': dentro ? 6 : 5, opacity: dentro ? 1 : (i % 8 < 4 ? 1 : 0), 'stroke-linecap': 'round' });
     }
     // (los extremos a±δ no se evalúan: el intervalo 0<|x−a|<δ es abierto)
     el(svg, 'circle', { cx: X(c.a), cy: Y(c.L), r: 6, fill: '#fff', stroke: '#333', 'stroke-width': 2 });
     // rótulos
-    txt(svg, 556, Y(c.L + eps) - 4, 'L+ε', { fill: '#8a6400' });
-    txt(svg, 556, Y(c.L - eps) + 16, 'L−ε', { fill: '#8a6400' });
-    txt(svg, X(c.a - del) - 34, 36, 'a−δ', { fill: '#1f4e9c' });
-    txt(svg, X(c.a + del) + 4, 36, 'a+δ', { fill: '#1f4e9c' });
+    txt(svg, 556, Y(c.L + eps) - 4, 'L+ε', { fill: '#444' });
+    txt(svg, 556, Y(c.L - eps) + 16, 'L−ε', { fill: '#444' });
+    txt(svg, X(c.a - del) - 34, 36, 'a−δ', { fill: '#001641' });
+    txt(svg, X(c.a + del) + 4, 36, 'a+δ', { fill: '#001641' });
     const est = w.querySelector('.ed-estado');
     est.className = 'ed-estado ' + (ok ? 'ok' : 'no');
     est.textContent = ok

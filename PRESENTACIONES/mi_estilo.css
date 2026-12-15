@@ -22,3 +22,38 @@
 .resaltar{ background:#fff3b0; padding:0 4px; border-radius:3px; }
 /* Texto rojo en negrita, igual que <rojo> en las guías (<span class="rojo">…</span>) */
 .rojo{ color:#d00; font-weight:700; }
+
+/* =====================================================================
+   ESTILO SOBRIO (15-dic-2026): un solo azul, el del encabezado.
+   Todas las cajas (definición, teorema, propiedad, ejemplo, ejercicio,
+   observación) usan --uow, en todas las asignaturas.
+   ===================================================================== */
+:root{
+  --c-definicion:var(--uow); --c-teorema:var(--uow); --c-propiedad:var(--uow);
+  --c-ejemplo:var(--uow); --c-ejercicio:var(--uow); --c-observacion:var(--uow);
+}
+/* Énfasis sin colores: negrita en el mismo azul */
+.resaltar{ background:none; padding:0; border-radius:0; color:var(--uow); font-weight:700; }
+.rojo{ color:var(--uow); font-weight:700; }
+.qr .qr-img{ border-color:var(--uow); }
+
+/* Tablas de verdad: class="data tv"; con "col" se revelan columna por columna
+   (el encabezado con class="fragment" manda sobre las celdas de su columna) */
+table.tv td{ font-weight:600; }
+table.tv td.fin{ background:#e9edf5; font-weight:800; }          /* columna final */
+table.tv td.clave{ background:#e9edf5; outline:3px solid var(--uow); outline-offset:-3px; }
+table.tv.col tbody td{ transition:opacity .42s ease; }
+@supports selector(:has(*)){
+  table.tv.col:has(thead th:nth-child(2).fragment:not(.visible)) tbody td:nth-child(2),
+  table.tv.col:has(thead th:nth-child(3).fragment:not(.visible)) tbody td:nth-child(3),
+  table.tv.col:has(thead th:nth-child(4).fragment:not(.visible)) tbody td:nth-child(4),
+  table.tv.col:has(thead th:nth-child(5).fragment:not(.visible)) tbody td:nth-child(5),
+  table.tv.col:has(thead th:nth-child(6).fragment:not(.visible)) tbody td:nth-child(6),
+  table.tv.col:has(thead th:nth-child(7).fragment:not(.visible)) tbody td:nth-child(7),
+  table.tv.col:has(thead th:nth-child(8).fragment:not(.visible)) tbody td:nth-child(8),
+  table.tv.col:has(thead th:nth-child(9).fragment:not(.visible)) tbody td:nth-child(9){ opacity:0; }
+}
+/* Demostración paso a paso: class="data pasos" → expresión | justificación */
+table.data.pasos td{ border:0; border-bottom:1px solid #d5dae4; padding:6px 10px; text-align:left; }
+table.data.pasos td:last-child{ width:36%; color:var(--uow); font-weight:600; font-size:.92em; }
+table.data.pasos thead th{ text-align:left; }

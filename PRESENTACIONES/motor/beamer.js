@@ -43,7 +43,7 @@ window.BEAMER = (function () {
     }).join('');
   }
 
-  const CAJAS = { definicion: ['Definición', '003B75'], teorema: ['Teorema', '7A1F2B'], propiedad: ['Propiedad', '1F6B4A'], ejemplo: ['Ejemplo', '5B4A8A'], ejercicio: ['Ejercicio', 'B86E00'], observacion: ['Observación', '555555'], bloque: ['', '001641'] };
+  const CAJAS = { definicion: ['Definición', '001641'], teorema: ['Teorema', '001641'], propiedad: ['Propiedad', '001641'], ejemplo: ['Ejemplo', '001641'], ejercicio: ['Ejercicio', '001641'], observacion: ['Observación', '001641'], bloque: ['', '001641'] };
   const BLOQUE_TAGS = new Set(['P', 'UL', 'OL', 'DIV', 'TABLE', 'FIGURE', 'IMG', 'VIDEO', 'IFRAME', 'PRE', 'H1', 'H2', 'H3', 'H4', 'H5', 'H6', 'SECTION', 'BLOCKQUOTE', 'SVG', 'CANVAS', 'HR']);
   let avisos = [], fragil = false;
   /* Dentro de una caja (tcolorbox) un \pause deja "abierta" la invisibilidad hasta el final del
@@ -64,7 +64,7 @@ window.BEAMER = (function () {
       if (c.nodeType !== 1) return;
       const t = c.tagName, x = inl(c);
       const rojo = t === 'ROJO' || c.classList.contains('rojo');
-      if (rojo) out += '\\textcolor{red}{\\textbf{' + x + '}}';
+      if (rojo) out += '\\textcolor{ubbazul}{\\textbf{' + x + '}}';
       else if (t === 'B' || t === 'STRONG') out += '\\textbf{' + x + '}';
       else if (t === 'I' || t === 'EM') out += '\\emph{' + x + '}';
       else if (t === 'U') out += '\\underline{' + x + '}';

@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clase 01 de Álgebra · Conectivos, tablas de verdad y leyes lógicas</title>
+<link rel="stylesheet" href="motor/presentacion.css">
+<link rel="stylesheet" href="mi_estilo.css">
+<style>
+  /* «Tu turno»: elegir la ley de cada paso (solo para esta clase) */
+  .juego select { font: inherit; font-size: .95em; width: 100%; padding: 1px 6px; border: 1px solid #001641; border-radius: 6px; background: #fff; color: #001641; }
+  .juego select.ok { background: #e9edf5; font-weight: 700; }
+  .juego select.no { border-style: dashed; color: #555; text-decoration: line-through; }
+  .juego table.pasos td { padding: 3px 10px; }
+  .juego-barra { display: flex; gap: 12px; align-items: center; margin-top: 8px; font-size: 20px; }
+  .juego-barra button { font: inherit; padding: 5px 14px; border-radius: 6px; border: 1px solid #001641; background: #fff; color: #001641; cursor: pointer; }
+  .juego-barra button.pri { background: #001641; color: #fff; }
+  .juego-msg { font-weight: 600; color: #001641; }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════════════════
+     CLASE 01 DE ÁLGEBRA (P20261214_S02) · Fernando Ramirez · Martes 15 de diciembre · 21:00–22:00
+     Unidad 1: Lógica y teoría de conjuntos · nivel exigente (cursa Álgebra por tercera vez)
+     Tema: Conectivos, tablas de verdad y leyes lógicas
+     Ejercicios: Listado de Ejercicios N.º 1 de Álgebra (material/LISTADOS/LISTADO_01_ALGEBRA.pdf): 1, 2(a), 6, 7 y 8
+     Portada, objetivo y agenda se llenan solos desde ../plan.js.
+     ═══════════════════════════════════════════════════════════════════ -->
+<main class="presentacion" data-subtitulo="Clase 01 · Del valor de verdad a la demostración">
+
+  <section class="slide portada"></section>
+  <section class="slide agenda"></section>
+  <section class="slide objetivo"></section>
+
+  <!-- ═══════════ ACTIVACIÓN ═══════════ -->
+  <section class="slide indice" data-actual="Activación"></section>
+
+  <section class="slide" data-titulo="Diagnóstico: responde y justifica" data-tiempo="5 min">
+    <div class="pyr">
+      <div class="pregunta">«Si $2+2=5$, entonces la Luna es de queso.» ¿Es proposición? ¿Cuál es su valor?</div>
+      <div class="respuesta"><strong>Sí, y es verdadera.</strong> El antecedente es F, y un condicional con antecedente falso es siempre V (se dice que es verdadero <strong>por vacuidad</strong>).</div>
+      <div class="pregunta">«Todo entero par mayor que $2$ es suma de dos primos.» ¿Es proposición?</div>
+      <div class="respuesta"><strong>Sí.</strong> Tiene un valor de verdad, aunque hoy nadie lo haya demostrado (conjetura de Goldbach). No saber el valor no impide que sea proposición.</div>
+      <div class="pregunta">«Esta oración es falsa.» ¿Es proposición?</div>
+      <div class="respuesta"><strong>No.</strong> Si fuera V, sería F; si fuera F, sería V. No admite un único valor de verdad.</div>
+      <div class="pregunta">«$x^2\ge0$.» ¿Es proposición?</div>
+      <div class="respuesta"><strong>No:</strong> es una <strong>función proposicional</strong>, depende de $x$. En cambio, «$\forall x\in\mathbb{R}:\ x^2\ge0$» sí es proposición, y es V.</div>
+      <div class="pregunta">¿Cuál es la negación de «Si llueve, entonces me mojo»?</div>
+      <div class="respuesta">«Llueve <strong>y no</strong> me mojo.» <strong>No</strong> es «Si llueve, entonces no me mojo». Hoy vamos a demostrar por qué.</div>
+    </div>
+  </section>
+
+  <!-- ═══════════ DESARROLLO ═══════════ -->
+  <section class="slide indice" data-actual="Desarrollo"></section>
+
+  <section class="slide denso" data-titulo="Proposición y función proposicional" data-escala="1.8">
+    <div class="definicion" data-titulo="Proposición">
+      <p>Enunciado que tiene <strong>un único</strong> valor de verdad: verdadero (V) o falso (F). Se denota con $p,\ q,\ r,\dots$</p>
+    </div>
+    <div class="definicion fragment" data-titulo="Función proposicional">
+      <p>Expresión $p(x)$ con una variable, que se transforma en proposición al <strong>reemplazar</strong> $x$ por un elemento del universo o al <strong>cuantificarla</strong> ($\forall$, $\exists$).</p>
+    </div>
+    <p class="fragment"><strong>Notar que</strong> no son proposiciones las preguntas, las órdenes, las exclamaciones ni las paradojas.</p>
+    <p class="fragment">Una proposición es <strong>simple</strong> si no contiene conectivos, y <strong>compuesta</strong> si se forma con ellos.</p>
+  </section>
+
+  <section class="slide denso" data-titulo="Conectivos lógicos" data-escala="1.8">
+    <table class="data">
+      <thead><tr><th>Conectivo</th><th>Símbolo</th><th>Se lee</th><th>Regla de su valor de verdad</th><th>En código</th></tr></thead>
+      <tbody>
+        <tr class="fragment"><td>Negación</td><td>$\neg p$</td><td>«no $p$»</td><td>cambia el valor de $p$</td><td><code>!p</code></td></tr>
+        <tr class="fragment"><td>Conjunción</td><td>$p\wedge q$</td><td>«$p$ y $q$»</td><td>V solo si ambas son V</td><td><code>p &amp;&amp; q</code></td></tr>
+        <tr class="fragment"><td>Disyunción inclusiva</td><td>$p\vee q$</td><td>«$p$ o $q$»</td><td>F solo si ambas son F</td><td><code>p || q</code></td></tr>
+        <tr class="fragment"><td>Disyunción exclusiva</td><td>$p\veebar q$</td><td>«o $p$, o $q$»</td><td>V solo si tienen distinto valor</td><td><code>p != q</code></td></tr>
+        <tr class="fragment"><td>Condicional</td><td>$p\Rightarrow q$</td><td>«si $p$, entonces $q$»</td><td>F solo si $p$ es V y $q$ es F</td><td><code>!p || q</code></td></tr>
+        <tr class="fragment"><td>Bicondicional</td><td>$p\Leftrightarrow q$</td><td>«$p$ si y solo si $q$»</td><td>V solo si tienen igual valor</td><td><code>p == q</code></td></tr>
+      </tbody>
+    </table>
+    <p class="fragment"><strong>Jerarquía:</strong> primero $\neg$; luego $\wedge$, $\vee$ y $\veebar$ (entre ellos, siempre con paréntesis); después $\Rightarrow$ y al final $\Leftrightarrow$.</p>
+  </section>
+
+  <section class="slide denso" data-titulo="Tabla de verdad de los conectivos" data-escala="1.8">
+        <table class="data tv col">
+        <thead><tr><th>$p$</th><th>$q$</th><th class="fragment">$p\wedge q$</th><th class="fragment">$p\vee q$</th><th class="fragment">$p\veebar q$</th><th class="fragment">$p\Rightarrow q$</th><th class="fragment">$p\Leftrightarrow q$</th></tr></thead>
+        <tbody>
+          <tr><td>V</td><td>V</td><td>V</td><td>V</td><td>F</td><td>V</td><td>V</td></tr>
+          <tr><td>V</td><td>F</td><td>F</td><td>V</td><td>V</td><td>F</td><td>F</td></tr>
+          <tr><td>F</td><td>V</td><td>F</td><td>V</td><td>V</td><td>V</td><td>F</td></tr>
+          <tr><td>F</td><td>F</td><td>F</td><td>F</td><td>F</td><td>V</td><td>V</td></tr>
+        </tbody></table>
+    <p class="fragment"><strong>Notar que</strong> la columna de $\veebar$ es exactamente la opuesta a la de $\Leftrightarrow$. &nbsp;<strong>PDQ</strong> más adelante: ${p\veebar q\equiv\neg(p\Leftrightarrow q)}$.</p>
+    <p class="fragment"><strong>Notar que</strong> $p\Rightarrow q$ tiene <strong>una sola</strong> fila con F. Esa fila es la clave de casi todos los ejercicios de lógica.</p>
+  </section>
+
+  <section class="slide denso" data-titulo="Disyunción inclusiva y disyunción exclusiva" data-escala="1.65">
+    <div class="columnas" data-anchos="50,50">
+      <div>
+        <div class="definicion" data-titulo="Inclusiva · $p\vee q$">
+          <p>Una, la otra <strong>o ambas</strong>: al menos una es V.</p>
+        </div>
+        <table class="data tv col">
+        <thead><tr><th>$p$</th><th>$q$</th><th class="fragment">$p\vee q$</th></tr></thead>
+        <tbody>
+          <tr><td>V</td><td>V</td><td class="clave">V</td></tr>
+          <tr><td>V</td><td>F</td><td class="fin">V</td></tr>
+          <tr><td>F</td><td>V</td><td class="fin">V</td></tr>
+          <tr><td>F</td><td>F</td><td class="fin">F</td></tr>
+        </tbody></table>
+      </div>
+      <div>
+        <div class="definicion" data-titulo="Exclusiva · $p\veebar q$">
+          <p>Una u otra, <strong>no ambas</strong>: exactamente una es V.</p>
+        </div>
+        <table class="data tv col">
+        <thead><tr><th>$p$</th><th>$q$</th><th class="fragment">$p\veebar q$</th></tr></thead>
+        <tbody>
+          <tr><td>V</td><td>V</td><td class="clave">F</td></tr>
+          <tr><td>V</td><td>F</td><td class="fin">V</td></tr>
+          <tr><td>F</td><td>V</td><td class="fin">V</td></tr>
+          <tr><td>F</td><td>F</td><td class="fin">F</td></tr>
+        </tbody></table>
+      </div>
+    </div>
+    <p class="fragment"><strong>Notar que</strong> solo difieren en la <strong>primera fila</strong>, cuando ambas son V. ${\therefore\ p\veebar q\equiv(p\vee q)\wedge\neg(p\wedge q)}$.</p>
+    <p class="fragment"><strong>En matemática, si no se aclara, la «o» es inclusiva.</strong> La exclusiva también se escribe $p\oplus q$ (XOR).</p>
+  </section>
+
+  <section class="slide" data-titulo="¿Inclusiva o exclusiva?" data-tiempo="2 min">
+    <div class="pyr">
+      <div class="pregunta">«Para postular debes saber Python o Java.»</div>
+      <div class="respuesta"><strong>Inclusiva</strong> ($p\vee q$): si sabes los dos, también puedes postular.</div>
+      <div class="pregunta">«El menú incluye fruta o helado.»</div>
+      <div class="respuesta"><strong>Exclusiva</strong> ($p\veebar q$): eliges uno, no ambos. Aquí lo decide el contexto.</div>
+      <div class="pregunta">«Si $x\cdot y=0$, entonces $x=0$ o $y=0$.»</div>
+      <div class="respuesta"><strong>Inclusiva</strong> ($p\vee q$): ambos pueden ser $0$. Así se usa la «o» en matemática.</div>
+      <div class="pregunta">«Un entero es par o impar.»</div>
+      <div class="respuesta"><strong>Exclusiva</strong> ($p\veebar q$): siempre es uno de los dos, y nunca ambos.</div>
+    </div>
+  </section>
+
+  <section class="slide denso" data-titulo="El condicional: todas sus lecturas" data-escala="1.8">
+    <div class="columnas" data-anchos="50,50">
+      <div>
+        <p>En $p\Rightarrow q$, $\ p$ es el <strong>antecedente</strong> (hipótesis) y $q$ el <strong>consecuente</strong> (tesis). Se lee:</p>
+        <ul>
+          <li class="fragment">«Si $p$, entonces $q$».</li>
+          <li class="fragment">«$q$ si $p$».</li>
+          <li class="fragment">«$p$ <strong>solo si</strong> $q$».</li>
+          <li class="fragment">«$p$ es condición <strong>suficiente</strong> para $q$».</li>
+          <li class="fragment">«$q$ es condición <strong>necesaria</strong> para $p$».</li>
+          <li class="fragment">«No $p$, <strong>a menos que</strong> $q$».</li>
+        </ul>
+      </div>
+      <div>
+        <div class="ejemplo fragment" data-titulo="Una promesa">
+          <p>«Si apruebas, entonces te invito a comer.»</p>
+          <p>La promesa se rompe <strong>solo</strong> si apruebas (V) y no te invito (F). Si no apruebas, haga lo que haga, no la rompí.</p>
+        </div>
+        <p class="fragment"><strong>Error frecuente:</strong> confundir «$p$ si $q$», que es $q\Rightarrow p$, con «$p$ solo si $q$», que es $p\Rightarrow q$.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide denso" data-titulo="Recíproca, inversa y contrarrecíproca" data-escala="1.8">
+    <table class="data">
+      <thead><tr><th>Directa</th><th>Recíproca</th><th>Inversa</th><th>Contrarrecíproca</th></tr></thead>
+      <tbody><tr><td>$p\Rightarrow q$</td><td>$q\Rightarrow p$</td><td>$\neg p\Rightarrow\neg q$</td><td>$\neg q\Rightarrow\neg p$</td></tr></tbody>
+    </table>
+        <table class="data tv col">
+        <thead><tr><th>$p$</th><th>$q$</th><th class="fragment">$p\Rightarrow q$</th><th class="fragment">$q\Rightarrow p$</th><th class="fragment">$\neg p\Rightarrow\neg q$</th><th class="fragment">$\neg q\Rightarrow\neg p$</th></tr></thead>
+        <tbody>
+          <tr><td>V</td><td>V</td><td>V</td><td>V</td><td>V</td><td>V</td></tr>
+          <tr><td>V</td><td>F</td><td>F</td><td>V</td><td>V</td><td>F</td></tr>
+          <tr><td>F</td><td>V</td><td>V</td><td>F</td><td>F</td><td>V</td></tr>
+          <tr><td>F</td><td>F</td><td>V</td><td>V</td><td>V</td><td>V</td></tr>
+        </tbody></table>
+    <p class="fragment"><strong>Notar que</strong> la directa y la contrarrecíproca tienen la misma columna: ${\therefore\ p\Rightarrow q\equiv\neg q\Rightarrow\neg p}$.</p>
+    <p class="fragment"><strong>Notar que</strong> la recíproca y la inversa son equivalentes entre sí, pero <strong>no</strong> a la directa.</p>
+  </section>
+
+  <section class="slide denso" data-titulo="Ejercicio 1 · Formalizar" data-escala="1.55">
+    <p>$a$: «aprueba», &nbsp; $d$: «domina las demostraciones», &nbsp; $l$: «resuelve los listados», &nbsp; $r$: «rinde el examen».</p>
+    <table class="data">
+      <thead><tr><th>Enunciado</th><th>Notar que…</th><th>En símbolos</th></tr></thead>
+      <tbody>
+        <tr class="fragment"><td>(a) «Aprueba solo si domina las demostraciones y resuelve los listados.»</td><td>«solo si» marca el consecuente</td><td>$a\Rightarrow(d\wedge l)$</td></tr>
+        <tr class="fragment"><td>(b) «Resolver los listados es necesario, pero no suficiente, para aprobar.»</td><td>necesario: consecuente; no suficiente: se niega $l\Rightarrow a$</td><td>${(a\Rightarrow l)\wedge\neg(l\Rightarrow a)}$</td></tr>
+        <tr class="fragment"><td>(c) «O aprueba o rinde el examen, pero no ambas cosas; y rinde el examen si no domina las demostraciones.»</td><td>«no ambas»: exclusiva; «si» marca el antecedente</td><td>${(a\veebar r)\wedge(\neg d\Rightarrow r)}$</td></tr>
+        <tr class="fragment"><td>(d) «No aprueba, a menos que domine las demostraciones.»</td><td>«a menos que $d$» significa «si $\neg d$»</td><td>$\neg d\Rightarrow\neg a$</td></tr>
+      </tbody>
+    </table>
+    <p class="fragment"><strong>Notar que</strong> (d) es la contrarrecíproca de $a\Rightarrow d$: dice lo mismo que «aprueba solo si domina las demostraciones».</p>
+  </section>
+
+  <section class="slide denso" data-titulo="Cómo se construye una tabla de verdad" data-escala="1.8">
+    <div class="bloque" data-titulo="Procedimiento">
+      <ol>
+        <li><strong>(i) Filas:</strong> con $n$ proposiciones simples hay $2^n$ filas ($2\to4$, $3\to8$, $4\to16$).</li>
+        <li class="fragment"><strong>(ii) Orden:</strong> la primera columna va mitad V y mitad F; en cada columna siguiente los bloques se parten por la mitad; la última alterna V, F, V, F…</li>
+        <li class="fragment"><strong>(iii) Columnas:</strong> una por cada subproposición, de adentro hacia afuera: negaciones, paréntesis, corchetes y al final el <strong>conectivo principal</strong>.</li>
+        <li class="fragment"><strong>(iv) Conclusión:</strong> se clasifica mirando <strong>solo</strong> la columna del conectivo principal.</li>
+      </ol>
+    </div>
+    <p class="fragment"><strong>Notar que</strong> una tabla <strong>sí</strong> es una demostración, siempre que esté completa y se escriba la conclusión.</p>
+  </section>
+
+  <section class="slide denso" data-titulo="Tautología, contradicción, contingencia y equivalencia" data-escala="1.8">
+    <div class="definicion" data-titulo="Clasificación">
+      <p><strong>Tautología:</strong> siempre V. &nbsp; <strong>Contradicción:</strong> siempre F. &nbsp; <strong>Contingencia:</strong> toma ambos valores.</p>
+    </div>
+    <div class="definicion fragment" data-titulo="Equivalencia lógica">
+      <p>$P\equiv Q$ si $P$ y $Q$ tienen el <strong>mismo valor de verdad en todas las filas</strong>; es decir, si $P\Leftrightarrow Q$ es una tautología.</p>
+    </div>
+    <ul>
+      <li class="fragment">$P\Leftrightarrow Q$ es una <strong>proposición</strong>: puede ser V o F. $\ P\equiv Q$ es una <strong>afirmación sobre</strong> $P$ y $Q$.</li>
+      <li class="fragment">Para probar que <strong>no</strong> es tautología basta <strong>una</strong> fila con F. Para probar que <strong>sí</strong> lo es hay que revisarlas <strong>todas</strong>, o usar leyes lógicas.</li>
+    </ul>
+  </section>
+
+  <section class="slide denso" data-titulo="Ejercicio 2(a) · Tabla de ocho filas" data-escala="1.45">
+    <p><strong>PDQ</strong> $\ \big[(p\vee q)\wedge(p\Rightarrow r)\wedge(q\Rightarrow r)\big]\Rightarrow r\ $ es una tautología.</p>
+    <p class="fragment"><strong>Demostración:</strong> por tabla de verdad. &nbsp;<strong>(i)</strong> $2^3=8$ filas. &nbsp;<strong>(ii)</strong> Sea $\ s:\ (p\vee q)\wedge(p\Rightarrow r)\wedge(q\Rightarrow r)$.</p>
+        <table class="data tv col">
+        <thead><tr><th>$p$</th><th>$q$</th><th>$r$</th><th class="fragment">$p\vee q$</th><th class="fragment">$p\Rightarrow r$</th><th class="fragment">$q\Rightarrow r$</th><th class="fragment">$s$</th><th class="fragment">$s\Rightarrow r$</th></tr></thead>
+        <tbody>
+          <tr><td>V</td><td>V</td><td>V</td><td>V</td><td>V</td><td>V</td><td>V</td><td class="fin">V</td></tr>
+          <tr><td>V</td><td>V</td><td>F</td><td>V</td><td>F</td><td>F</td><td>F</td><td class="fin">V</td></tr>
+          <tr><td>V</td><td>F</td><td>V</td><td>V</td><td>V</td><td>V</td><td>V</td><td class="fin">V</td></tr>
+          <tr><td>V</td><td>F</td><td>F</td><td>V</td><td>F</td><td>V</td><td>F</td><td class="fin">V</td></tr>
+          <tr><td>F</td><td>V</td><td>V</td><td>V</td><td>V</td><td>V</td><td>V</td><td class="fin">V</td></tr>
+          <tr><td>F</td><td>V</td><td>F</td><td>V</td><td>V</td><td>F</td><td>F</td><td class="fin">V</td></tr>
+          <tr><td>F</td><td>F</td><td>V</td><td>F</td><td>V</td><td>V</td><td>F</td><td class="fin">V</td></tr>
+          <tr><td>F</td><td>F</td><td>F</td><td>F</td><td>V</td><td>V</td><td>F</td><td class="fin">V</td></tr>
+        </tbody></table>
+    <p class="fragment"><strong>Notar que</strong> la última columna es V en las $8$ filas. ${\therefore}$ Es una <strong>tautología</strong>. $\ \square$ &nbsp; (Es la base de la <strong>demostración por casos</strong>.)</p>
+  </section>
+
+  <!-- ═══════════ LEYES LÓGICAS ═══════════ -->
+  <section class="slide denso" data-titulo="¿Por qué leyes lógicas y no solo tablas?" data-escala="1.65">
+    <ul>
+      <li>Con $5$ proposiciones la tabla tiene $2^5=32$ filas; con leyes bastan unas pocas líneas.</li>
+      <li class="fragment">Las tablas <strong>comprueban</strong>; las leyes además <strong>simplifican</strong> y permiten descubrir a qué equivale una expresión.</li>
+      <li class="fragment">Son las <strong>mismas leyes</strong> que usaremos con los conjuntos: basta cambiar $\wedge,\vee,\neg$ por $\cap,\cup,{}^c$.</li>
+    </ul>
+    <div class="propiedad fragment" data-titulo="Principio de sustitución">
+      <p>En cualquier proposición se puede reemplazar una parte por otra <strong>equivalente</strong>, y el resultado es equivalente a la original. Por eso se puede trabajar <strong>por dentro</strong> de un corchete.</p>
+    </div>
+    <div class="propiedad fragment" data-titulo="Dualidad">
+      <p>Si en una ley con $\neg,\wedge,\vee$ se intercambian $\wedge\leftrightarrow\vee$ y $\text{V}\leftrightarrow\text{F}$, se obtiene otra ley. Se aprenden <strong>de a pares</strong>.</p>
+    </div>
+  </section>
+
+  <section class="slide denso" data-titulo="Leyes lógicas I · Las que simplifican" data-escala="1.8">
+    <table class="data">
+      <thead><tr><th>Ley</th><th>Con $\wedge$</th><th>Con $\vee$</th></tr></thead>
+      <tbody>
+        <tr class="fragment"><td>Identidad</td><td>$p\wedge\text{V}\equiv p$</td><td>$p\vee\text{F}\equiv p$</td></tr>
+        <tr class="fragment"><td>Dominación</td><td>$p\wedge\text{F}\equiv\text{F}$</td><td>$p\vee\text{V}\equiv\text{V}$</td></tr>
+        <tr class="fragment"><td>Idempotencia</td><td>$p\wedge p\equiv p$</td><td>$p\vee p\equiv p$</td></tr>
+        <tr class="fragment"><td>Contradicción y tercero excluido</td><td>$p\wedge\neg p\equiv\text{F}$</td><td>$p\vee\neg p\equiv\text{V}$</td></tr>
+        <tr class="fragment"><td>Absorción</td><td>$p\wedge(p\vee q)\equiv p$</td><td>$p\vee(p\wedge q)\equiv p$</td></tr>
+        <tr class="fragment"><td>Doble negación</td><td colspan="2">$\neg\neg p\equiv p$</td></tr>
+      </tbody>
+    </table>
+    <p class="fragment"><strong>Notar que</strong> estas son las que hacen <strong>desaparecer</strong> términos: son la meta de toda simplificación.</p>
+  </section>
+
+  <section class="slide denso" data-titulo="Leyes lógicas II · Las que reordenan" data-escala="1.8">
+    <table class="data">
+      <thead><tr><th>Ley</th><th>Con $\wedge$</th><th>Con $\vee$</th></tr></thead>
+      <tbody>
+        <tr class="fragment"><td>Conmutatividad</td><td>$p\wedge q\equiv q\wedge p$</td><td>$p\vee q\equiv q\vee p$</td></tr>
+        <tr class="fragment"><td>Asociatividad</td><td>$(p\wedge q)\wedge r\equiv p\wedge(q\wedge r)$</td><td>$(p\vee q)\vee r\equiv p\vee(q\vee r)$</td></tr>
+        <tr class="fragment"><td>Distributividad</td><td>$p\wedge(q\vee r)\equiv(p\wedge q)\vee(p\wedge r)$</td><td>$p\vee(q\wedge r)\equiv(p\vee q)\wedge(p\vee r)$</td></tr>
+        <tr class="fragment"><td>De Morgan</td><td>$\neg(p\wedge q)\equiv\neg p\vee\neg q$</td><td>$\neg(p\vee q)\equiv\neg p\wedge\neg q$</td></tr>
+      </tbody>
+    </table>
+    <p class="fragment"><strong>Notar que</strong> la distributividad se usa en los <strong>dos sentidos</strong>. De derecha a izquierda es «sacar factor común», y suele ser el paso decisivo.</p>
+    <p class="fragment"><strong>Notar que</strong> la asociatividad exige que los dos conectivos sean <strong>iguales</strong>: en $p\vee(q\wedge r)$ no se pueden mover los paréntesis.</p>
+  </section>
+
+  <section class="slide denso" data-titulo="Leyes lógicas III · Las que eliminan conectivos" data-escala="1.8">
+    <table class="data">
+      <thead><tr><th>Ley</th><th>Equivalencia</th><th>Cuándo se usa</th></tr></thead>
+      <tbody>
+        <tr class="fragment"><td>Implicación</td><td>$p\Rightarrow q\equiv\neg p\vee q$</td><td>primer paso de casi todo</td></tr>
+        <tr class="fragment"><td>Negación del condicional</td><td>$\neg(p\Rightarrow q)\equiv p\wedge\neg q$</td><td>para negar un «si…, entonces…»</td></tr>
+        <tr class="fragment"><td>Contrarrecíproca</td><td>$p\Rightarrow q\equiv\neg q\Rightarrow\neg p$</td><td>método de demostración (sábado)</td></tr>
+        <tr class="fragment"><td>Bicondicional</td><td>$p\Leftrightarrow q\equiv(p\Rightarrow q)\wedge(q\Rightarrow p)$</td><td>para separar «ida» y «vuelta»</td></tr>
+        <tr class="fragment"><td>Disyunción exclusiva</td><td>$p\veebar q\equiv(p\vee q)\wedge\neg(p\wedge q)$</td><td>es su definición</td></tr>
+      </tbody>
+    </table>
+    <p class="fragment"><strong>La negación del condicional no es nueva:</strong> $\ {\neg(p\Rightarrow q)\equiv\neg(\neg p\vee q)\equiv\neg\neg p\wedge\neg q\equiv p\wedge\neg q}$.</p>
+    <p class="fragment">Por eso la negación de «si llueve, me mojo» es «llueve y no me mojo».</p>
+  </section>
+
+  <section class="slide denso" data-titulo="Cómo se escribe una demostración con leyes" data-escala="1.75">
+    <div class="bloque" data-titulo="Estructura que usaremos siempre">
+      <ol>
+        <li><strong>PDQ</strong> $\ P\equiv Q$. &nbsp;Se parte del lado <strong>más complicado</strong> y se llega al otro.</li>
+        <li class="fragment"><strong>(i) Eliminar</strong> $\Leftrightarrow$, $\veebar$ y $\Rightarrow$: dejar solo $\neg$, $\wedge$ y $\vee$.</li>
+        <li class="fragment"><strong>(ii) Entrar las negaciones</strong> con De Morgan y doble negación, hasta que $\neg$ solo afecte a letras.</li>
+        <li class="fragment"><strong>(iii) Buscar factor común</strong> (distributividad) para que aparezca $q\wedge\neg q$ o $q\vee\neg q$.</li>
+        <li class="fragment"><strong>(iv) Simplificar</strong> con contradicción, tercero excluido, identidad, dominación y absorción.</li>
+        <li class="fragment">$\therefore$ Escribir la conclusión. $\ \square$</li>
+      </ol>
+    </div>
+    <p class="fragment"><strong>Regla de oro:</strong> una ley por línea y su nombre al lado. Un paso sin justificar es un paso que no vale.</p>
+  </section>
+
+  <section class="slide denso" data-titulo="Primer ejemplo · Demostrar la ley de absorción" data-escala="1.8">
+    <p><strong>PDQ</strong> $\ p\vee(p\wedge q)\equiv p$. &nbsp;<strong>Demostración:</strong> con leyes lógicas.</p>
+        <table class="data pasos">
+        <tbody>
+          <tr><td>$p\vee(p\wedge q)$</td><td>lado izquierdo</td></tr>
+          <tr class="fragment"><td>$\equiv\ (p\wedge\text{V})\vee(p\wedge q)$</td><td>Identidad</td></tr>
+          <tr class="fragment"><td>$\equiv\ p\wedge(\text{V}\vee q)$</td><td>Distributividad (factor común $p$)</td></tr>
+          <tr class="fragment"><td>$\equiv\ p\wedge\text{V}$</td><td>Dominación</td></tr>
+          <tr class="fragment"><td>$\equiv\ p$</td><td>Identidad</td></tr>
+        </tbody></table>
+    <p class="fragment">$\therefore\ p\vee(p\wedge q)\equiv p$. $\ \square$</p>
+    <p class="fragment"><strong>Notar que</strong> el truco es escribir $p$ como $p\wedge\text{V}$: se <strong>agrega</strong> algo neutro para poder sacar factor común, igual que escribir $x=x\cdot1$.</p>
+  </section>
+
+  <!-- ═══════════ EJERCICIOS DEL LISTADO 1 ═══════════ -->
+  <section class="slide indice" data-actual="Ejercicios"></section>
+
+  <section class="slide denso" data-titulo="Ejercicio 1(a) · Negar un enunciado compuesto" data-escala="1.8">
+    <p>Negar «Aprueba solo si domina las demostraciones y resuelve los listados», de modo que $\neg$ solo afecte a proposiciones simples.</p>
+        <table class="data pasos">
+        <tbody>
+          <tr><td>$\neg\big[a\Rightarrow(d\wedge l)\big]$</td><td>negación de (a)</td></tr>
+          <tr class="fragment"><td>$\equiv\ \neg\big[\neg a\vee(d\wedge l)\big]$</td><td>Implicación</td></tr>
+          <tr class="fragment"><td>$\equiv\ \neg\neg a\wedge\neg(d\wedge l)$</td><td>De Morgan</td></tr>
+          <tr class="fragment"><td>$\equiv\ a\wedge\neg(d\wedge l)$</td><td>Doble negación</td></tr>
+          <tr class="fragment"><td>$\equiv\ a\wedge(\neg d\vee\neg l)$</td><td>De Morgan</td></tr>
+        </tbody></table>
+    <p class="fragment">$\therefore$ «Aprueba, <strong>pero</strong> no domina las demostraciones <strong>o</strong> no resuelve los listados.» $\ \square$</p>
+  </section>
+
+  <section class="slide denso" data-titulo="Ejercicio 6(b) · Simplificar" data-escala="1.8">
+    <p>Simplificar $\ (p\vee q)\wedge\neg(\neg p\wedge q)$.</p>
+        <table class="data pasos">
+        <tbody>
+          <tr><td>$(p\vee q)\wedge\neg(\neg p\wedge q)$</td><td>proposición dada</td></tr>
+          <tr class="fragment"><td>$\equiv\ (p\vee q)\wedge(\neg\neg p\vee\neg q)$</td><td>De Morgan</td></tr>
+          <tr class="fragment"><td>$\equiv\ (p\vee q)\wedge(p\vee\neg q)$</td><td>Doble negación</td></tr>
+          <tr class="fragment"><td>$\equiv\ p\vee(q\wedge\neg q)$</td><td>Distributividad (factor común $p$)</td></tr>
+          <tr class="fragment"><td>$\equiv\ p\vee\text{F}$</td><td>Contradicción</td></tr>
+          <tr class="fragment"><td>$\equiv\ p$</td><td>Identidad</td></tr>
+        </tbody></table>
+    <p class="fragment">$\therefore\ (p\vee q)\wedge\neg(\neg p\wedge q)\equiv p$. $\ \square$</p>
+    <p class="fragment"><strong>Notar que</strong> $q$ desapareció: el valor de la expresión <strong>no depende</strong> de $q$.</p>
+  </section>
+
+  <section class="slide denso" data-titulo="Ejercicio 7(a) · Demostrar una equivalencia" data-escala="1.8">
+    <p><strong>PDQ</strong> $\ (p\Rightarrow r)\wedge(q\Rightarrow r)\equiv(p\vee q)\Rightarrow r$.</p>
+        <table class="data pasos">
+        <tbody>
+          <tr><td>$(p\Rightarrow r)\wedge(q\Rightarrow r)$</td><td>lado izquierdo</td></tr>
+          <tr class="fragment"><td>$\equiv\ (\neg p\vee r)\wedge(\neg q\vee r)$</td><td>Implicación (dos veces)</td></tr>
+          <tr class="fragment"><td>$\equiv\ (\neg p\wedge\neg q)\vee r$</td><td>Distributividad (factor común $r$)</td></tr>
+          <tr class="fragment"><td>$\equiv\ \neg(p\vee q)\vee r$</td><td>De Morgan</td></tr>
+          <tr class="fragment"><td>$\equiv\ (p\vee q)\Rightarrow r$</td><td>Implicación</td></tr>
+        </tbody></table>
+    <p class="fragment">$\therefore\ (p\Rightarrow r)\wedge(q\Rightarrow r)\equiv(p\vee q)\Rightarrow r$. $\ \square$</p>
+    <p class="fragment"><strong>Notar que</strong> el «y» de la izquierda se vuelve «o» en el antecedente: si $r$ se deduce de $p$ y también de $q$, basta que se cumpla <strong>una</strong> de las dos.</p>
+  </section>
+
+  <section class="slide denso" data-titulo="Ejercicio 8(a) · Ley de Peirce" data-escala="1.8">
+    <p><strong>PDQ</strong> $\ \big[(p\Rightarrow q)\Rightarrow p\big]\Rightarrow p\ $ es una tautología, es decir, equivale a V.</p>
+        <table class="data pasos">
+        <tbody>
+          <tr><td>$\big[(p\Rightarrow q)\Rightarrow p\big]\Rightarrow p$</td><td>proposición dada</td></tr>
+          <tr class="fragment"><td>$\equiv\ \neg\big[(p\Rightarrow q)\Rightarrow p\big]\vee p$</td><td>Implicación (la de afuera)</td></tr>
+          <tr class="fragment"><td>$\equiv\ \neg\big[\neg(p\Rightarrow q)\vee p\big]\vee p$</td><td>Implicación (la del medio)</td></tr>
+          <tr class="fragment"><td>$\equiv\ \neg\big[(p\wedge\neg q)\vee p\big]\vee p$</td><td>Negación del condicional</td></tr>
+          <tr class="fragment"><td>$\equiv\ \neg p\vee p$</td><td>Absorción</td></tr>
+          <tr class="fragment"><td>$\equiv\ \text{V}$</td><td>Tercero excluido</td></tr>
+        </tbody></table>
+    <p class="fragment">$\therefore$ Es una <strong>tautología</strong>. $\ \square$</p>
+    <p class="fragment"><strong>Notar que</strong> se eliminan los condicionales <strong>de afuera hacia adentro</strong>, y que sin la absorción el desarrollo sería bastante más largo.</p>
+  </section>
+
+  <section class="slide denso" data-titulo="Ejercicio 7(d) · Parte 1: eliminar y negar" data-escala="1.8">
+    <p><strong>PDQ</strong> $\ \neg(p\Leftrightarrow q)\equiv p\veebar q$, &nbsp;donde $\ p\veebar q:\equiv(p\vee q)\wedge\neg(p\wedge q)$.</p>
+        <table class="data pasos">
+        <tbody>
+          <tr><td>$\neg(p\Leftrightarrow q)$</td><td>lado izquierdo</td></tr>
+          <tr class="fragment"><td>$\equiv\ \neg\big[(p\Rightarrow q)\wedge(q\Rightarrow p)\big]$</td><td>Bicondicional</td></tr>
+          <tr class="fragment"><td>$\equiv\ \neg(p\Rightarrow q)\vee\neg(q\Rightarrow p)$</td><td>De Morgan</td></tr>
+          <tr class="fragment"><td>$\equiv\ (p\wedge\neg q)\vee(q\wedge\neg p)$</td><td>Negación del condicional (dos veces)</td></tr>
+          <tr class="fragment"><td>$\equiv\ \big[(p\wedge\neg q)\vee q\big]\wedge\big[(p\wedge\neg q)\vee\neg p\big]$</td><td>Distributividad</td></tr>
+        </tbody></table>
+    <p class="fragment"><strong>Notar que</strong> la línea 4 ya dice algo útil: «una es V y la otra es F». Falta llevarla a la forma de la definición.</p>
+  </section>
+
+  <section class="slide denso" data-titulo="Ejercicio 7(d) · Parte 2: distribuir y simplificar" data-escala="1.8">
+        <table class="data pasos">
+        <tbody>
+          <tr><td>$\equiv\ \big[(p\wedge\neg q)\vee q\big]\wedge\big[(p\wedge\neg q)\vee\neg p\big]$</td><td>Distributividad</td></tr>
+          <tr class="fragment"><td>$\equiv\ \big[(p\vee q)\wedge(\neg q\vee q)\big]\wedge\big[(p\vee\neg p)\wedge(\neg q\vee\neg p)\big]$</td><td>Distributividad (en cada corchete)</td></tr>
+          <tr class="fragment"><td>$\equiv\ \big[(p\vee q)\wedge\text{V}\big]\wedge\big[\text{V}\wedge(\neg q\vee\neg p)\big]$</td><td>Tercero excluido (dos veces)</td></tr>
+          <tr class="fragment"><td>$\equiv\ (p\vee q)\wedge(\neg p\vee\neg q)$</td><td>Identidad y conmutatividad</td></tr>
+          <tr class="fragment"><td>$\equiv\ (p\vee q)\wedge\neg(p\wedge q)$</td><td>De Morgan</td></tr>
+          <tr class="fragment"><td>$\equiv\ p\veebar q$</td><td>Definición de $\veebar$</td></tr>
+        </tbody></table>
+    <p class="fragment">$\therefore\ \neg(p\Leftrightarrow q)\equiv p\veebar q$. $\ \square$</p>
+    <p class="fragment"><strong>Notar que</strong> quedó demostrado lo que vimos en la tabla: la «o» exclusiva es la negación del bicondicional.</p>
+  </section>
+
+  <section class="slide denso" data-titulo="Tu turno · Ejercicio 6(e): ¿qué ley se usó?" data-escala="1.7" data-tiempo="4 min">
+    <div class="juego">
+        <table class="data pasos">
+        <tbody>
+          <tr><td>$\big[(p\Rightarrow q)\wedge\neg q\big]\Rightarrow\neg p$</td><td>proposición dada</td></tr>
+          <tr><td>$\equiv\ \neg\big[(\neg p\vee q)\wedge\neg q\big]\vee\neg p$</td><td><select data-ley="Implicación (dos veces)" aria-label="Ley del paso 1"><option value="">elige la ley…</option><option>Conmutatividad y asociatividad</option><option>Contradicción</option><option>De Morgan y doble negación</option><option>Distributividad</option><option>Dominación</option><option>Identidad</option><option>Implicación (dos veces)</option><option>Tercero excluido</option></select></td></tr>
+          <tr><td>$\equiv\ \neg\big[(\neg p\wedge\neg q)\vee(q\wedge\neg q)\big]\vee\neg p$</td><td><select data-ley="Distributividad" aria-label="Ley del paso 2"><option value="">elige la ley…</option><option>Conmutatividad y asociatividad</option><option>Contradicción</option><option>De Morgan y doble negación</option><option>Distributividad</option><option>Dominación</option><option>Identidad</option><option>Implicación (dos veces)</option><option>Tercero excluido</option></select></td></tr>
+          <tr><td>$\equiv\ \neg\big[(\neg p\wedge\neg q)\vee\text{F}\big]\vee\neg p$</td><td><select data-ley="Contradicción" aria-label="Ley del paso 3"><option value="">elige la ley…</option><option>Conmutatividad y asociatividad</option><option>Contradicción</option><option>De Morgan y doble negación</option><option>Distributividad</option><option>Dominación</option><option>Identidad</option><option>Implicación (dos veces)</option><option>Tercero excluido</option></select></td></tr>
+          <tr><td>$\equiv\ \neg(\neg p\wedge\neg q)\vee\neg p$</td><td><select data-ley="Identidad" aria-label="Ley del paso 4"><option value="">elige la ley…</option><option>Conmutatividad y asociatividad</option><option>Contradicción</option><option>De Morgan y doble negación</option><option>Distributividad</option><option>Dominación</option><option>Identidad</option><option>Implicación (dos veces)</option><option>Tercero excluido</option></select></td></tr>
+          <tr><td>$\equiv\ (p\vee q)\vee\neg p$</td><td><select data-ley="De Morgan y doble negación" aria-label="Ley del paso 5"><option value="">elige la ley…</option><option>Conmutatividad y asociatividad</option><option>Contradicción</option><option>De Morgan y doble negación</option><option>Distributividad</option><option>Dominación</option><option>Identidad</option><option>Implicación (dos veces)</option><option>Tercero excluido</option></select></td></tr>
+          <tr><td>$\equiv\ (p\vee\neg p)\vee q$</td><td><select data-ley="Conmutatividad y asociatividad" aria-label="Ley del paso 6"><option value="">elige la ley…</option><option>Conmutatividad y asociatividad</option><option>Contradicción</option><option>De Morgan y doble negación</option><option>Distributividad</option><option>Dominación</option><option>Identidad</option><option>Implicación (dos veces)</option><option>Tercero excluido</option></select></td></tr>
+          <tr><td>$\equiv\ \text{V}\vee q$</td><td><select data-ley="Tercero excluido" aria-label="Ley del paso 7"><option value="">elige la ley…</option><option>Conmutatividad y asociatividad</option><option>Contradicción</option><option>De Morgan y doble negación</option><option>Distributividad</option><option>Dominación</option><option>Identidad</option><option>Implicación (dos veces)</option><option>Tercero excluido</option></select></td></tr>
+          <tr><td>$\equiv\ \text{V}$</td><td><select data-ley="Dominación" aria-label="Ley del paso 8"><option value="">elige la ley…</option><option>Conmutatividad y asociatividad</option><option>Contradicción</option><option>De Morgan y doble negación</option><option>Distributividad</option><option>Dominación</option><option>Identidad</option><option>Implicación (dos veces)</option><option>Tercero excluido</option></select></td></tr>
+        </tbody></table>
+      <div class="juego-barra"><button type="button" class="pri" data-accion="comprobar">Comprobar</button><button type="button" data-accion="limpiar">Limpiar</button><span class="juego-msg"></span></div>
+    </div>
+    <p class="fragment">$\therefore\ \big[(p\Rightarrow q)\wedge\neg q\big]\Rightarrow\neg p\ $ es una <strong>tautología</strong>: se llama <em>modus tollens</em>. $\ \square$</p>
+  </section>
+
+  <section class="slide denso" data-titulo="Errores que cuestan puntaje en el certamen" data-escala="1.8">
+    <table class="data">
+      <thead><tr><th>Error</th><th>Lo correcto</th><th>Valores que lo delatan</th></tr></thead>
+      <tbody>
+        <tr class="fragment"><td>$\neg(p\wedge q)\equiv\neg p\wedge\neg q$</td><td>$\neg(p\wedge q)\equiv\neg p\vee\neg q$</td><td>$p$: V, $q$: F</td></tr>
+        <tr class="fragment"><td>$\neg(p\Rightarrow q)\equiv p\Rightarrow\neg q$</td><td>$\neg(p\Rightarrow q)\equiv p\wedge\neg q$</td><td>$p$: F</td></tr>
+        <tr class="fragment"><td>$p\Rightarrow q\equiv q\Rightarrow p$</td><td>$p\Rightarrow q\equiv\neg q\Rightarrow\neg p$</td><td>$p$: V, $q$: F</td></tr>
+        <tr class="fragment"><td>$p\vee(q\wedge r)\equiv(p\vee q)\wedge r$</td><td>$p\vee(q\wedge r)\equiv(p\vee q)\wedge(p\vee r)$</td><td>$p$: V, $r$: F</td></tr>
+      </tbody>
+    </table>
+    <ul>
+      <li class="fragment">Aplicar dos o tres leyes en una línea y nombrar solo una.</li>
+      <li class="fragment">Partir de lo que se quiere demostrar, como si ya fuera cierto.</li>
+      <li class="fragment">No escribir la conclusión ($\therefore\ \dots\ \square$).</li>
+    </ul>
+  </section>
+
+  <!-- ── PÁGINA WEB embebida: pizarra para trabajar en vivo ── -->
+  <section class="slide sin-margen">
+    <iframe src="https://complementomatematico.github.io/pizarracomplementomatematico/"
+            data-enlace="https://complementomatematico.github.io/pizarracomplementomatematico/"
+            data-etiqueta="Abrir la pizarra"></iframe>
+  </section>
+
+  <!-- ═══════════ CIERRE ═══════════ -->
+  <section class="slide indice" data-actual="Cierre"></section>
+
+  <section class="slide denso" data-titulo="Ticket de salida" data-escala="1.8" data-tiempo="5 min">
+    <div class="bloque" data-titulo="Responde en tu cuaderno, justificando cada paso">
+      <ol>
+        <li>Simplifica $\ \neg(p\Rightarrow\neg q)$.</li>
+        <li>¿Qué ley permite pasar de $\ (p\vee q)\wedge(p\vee r)\ $ a $\ p\vee(q\wedge r)$?</li>
+        <li>Niega «Si el servidor responde, entonces la página carga».</li>
+      </ol>
+    </div>
+    <div class="solucion fragment">
+      <p>1. $\neg(p\Rightarrow\neg q)\equiv p\wedge\neg\neg q\equiv p\wedge q$ (negación del condicional y doble negación).</p>
+      <p>2. Distributividad: factor común $p$.</p>
+      <p>3. «El servidor responde y la página no carga».</p>
+    </div>
+  </section>
+
+  <section class="slide" data-titulo="Para la próxima clase" data-escala="1.7">
+    <div class="columnas" data-anchos="66,34">
+      <div>
+        <div class="bloque" data-titulo="Listado de Ejercicios N.º 1 de Álgebra">
+          <ul>
+            <li>Para la evaluación: <strong>1(b)–(d), 2(b)–(c), 3, 6(a), 6(c), 6(d), 7(b) y 8(b)</strong>.</li>
+            <li>Desafío: <strong>5, 7(c) y 8(d)</strong>.</li>
+            <li>Escribe la ley usada en <strong>cada</strong> paso.</li>
+          </ul>
+        </div>
+        <p class="fragment">Miércoles 16: <strong>Evaluación 1</strong> (asincrónica, en la mañana, máx. 2 h).<br>Sábado 19, 22:00: <strong>métodos de demostración y cuantificadores</strong>.</p>
+      </div>
+      <div style="text-align:center">
+        <div class="qr" data-url="https://complementomatematico.github.io/WEB_E/material/LISTADOS/LISTADO_01_ALGEBRA.pdf" data-etiqueta="Listado 1 de Álgebra (PDF)"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide final"></section>
+
+</main>
+
+<!-- Datos de la planificación (no tocar) -->
+<script src="../plan.js"></script>
+<script src="config_presentaciones.js"></script>
+<script src="motor/contexto.js"></script>
+<script src="motor/presentacion.js"></script>
+
+<!-- «Tu turno»: elegir la ley de cada paso y comprobar -->
+<script>
+(function () {
+  const msg = (j, t) => { j.querySelector('.juego-msg').textContent = t; };
+  document.addEventListener('change', e => {
+    const s = e.target.closest && e.target.closest('.juego select'); if (!s) return;
+    s.classList.remove('ok', 'no'); msg(s.closest('.juego'), '');
+    s.blur();                                              // así las flechas vuelven a avanzar la presentación
+  });
+  document.addEventListener('click', e => {
+    const j = e.target.closest && e.target.closest('.juego'); if (!j) return;
+    e.stopPropagation();                                   // que un clic aquí no avance la diapositiva
+    const b = e.target.closest('button'); if (!b) return;
+    const ss = [...j.querySelectorAll('select')];
+    if (b.dataset.accion === 'limpiar') { ss.forEach(s => { s.value = ''; s.classList.remove('ok', 'no'); }); msg(j, ''); }
+    if (b.dataset.accion === 'comprobar') {
+      let bien = 0, vacias = 0;
+      ss.forEach(s => {
+        s.classList.remove('ok', 'no');
+        if (!s.value) { vacias++; return; }
+        const ok = s.value === s.dataset.ley; s.classList.add(ok ? 'ok' : 'no'); if (ok) bien++;
+      });
+      msg(j, bien === ss.length ? '✓ Demostración completa: cada paso quedó justificado.'
+        : bien + ' de ' + ss.length + ' correctas' + (bien + vacias < ss.length ? ' · revisa las tachadas' : '') + (vacias ? ' · faltan ' + vacias : ''));
+    }
+    b.blur();
+  }, true);
+})();
+</script>
+</body>
+</html>

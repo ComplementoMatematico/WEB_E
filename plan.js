@@ -1,10 +1,10 @@
-/* Generado por la Planificación General el 2026-12-14 23:47.
+/* Generado por la Planificación General el 2026-12-15 20:52.
    NO editar a mano: se reescribe al publicar. */
 window.PLAN_ESTUDIANTE = {
-  "generado": "2026-12-14T23:47",
+  "generado": "2026-12-15T20:52",
   "estudiante": {
     "nombre": "Fernando Ramirez",
-    "asignatura": "Ingeniería en Informática"
+    "asignatura": "2° año Ingeniería en Informática"
   },
   "periodoActual": "P20261214",
   "periodos": [
@@ -144,20 +144,21 @@ window.PLAN_ESTUDIANTE = {
           "id": "A1",
           "nombre": "Lógica y teoría de conjuntos",
           "color": "#b5482a",
-          "descripcion": "Utilizar el lenguaje de la lógica proposicional, los cuantificadores y la teoría de conjuntos para formalizar enunciados, demostrar equivalencias y resolver problemas.",
+          "descripcion": "Demostrar con rigor: usar leyes lógicas, métodos de demostración y cuantificadores, y aplicarlos a las propiedades de los conjuntos.",
           "contenidos": [
-            "Proposiciones, conectivos lógicos y tablas de verdad.",
-            "Tautología, contradicción y contingencia; equivalencias y leyes lógicas.",
+            "Proposiciones, conectivos lógicos (incluida la disyunción exclusiva) y tablas de verdad.",
+            "Tautología, contradicción, contingencia y equivalencia; leyes lógicas y demostración con leyes.",
+            "Métodos de demostración: directo, contrarrecíproco, absurdo, por casos, bicondicional y contraejemplo.",
             "Funciones proposicionales y cuantificadores; negación de enunciados cuantificados.",
-            "Conjuntos: extensión, comprensión, cardinalidad y subconjuntos.",
-            "Operaciones con conjuntos, álgebra de conjuntos y diagramas de Venn.",
-            "Producto cartesiano y problemas de conteo con diagramas de Venn."
+            "Conjuntos: inclusión, igualdad, operaciones y demostración de propiedades (doble inclusión y leyes del álgebra de conjuntos).",
+            "Conjunto potencia, diferencia simétrica, producto cartesiano y problemas de conteo."
           ],
           "linea": "ALG",
           "habilidades": [
             "Formalizar enunciados del lenguaje natural.",
-            "Demostrar equivalencias con leyes lógicas.",
-            "Representar y resolver problemas con diagramas de Venn."
+            "Demostrar equivalencias con leyes lógicas, justificando cada paso.",
+            "Elegir el método de demostración adecuado y escribirla completa.",
+            "Demostrar propiedades de conjuntos y refutar afirmaciones falsas con contraejemplos."
           ]
         },
         {
@@ -501,13 +502,38 @@ window.PLAN_ESTUDIANTE = {
           "n": 2,
           "unidad": "A1",
           "tipo": "T",
-          "tema": "Proposiciones, conectivos lógicos y tablas de verdad",
-          "objetivo": "Formalizar enunciados y construir tablas de verdad.",
+          "tema": "Conectivos, tablas de verdad y leyes lógicas",
+          "objetivo": "Clasificar proposiciones con tablas de verdad y demostrar equivalencias con leyes lógicas, justificando cada paso.",
           "material": [],
-          "agenda": [],
-          "archivo": "",
+          "agenda": [
+            {
+              "texto": "Activación: diagnóstico de lógica",
+              "min": 5
+            },
+            {
+              "texto": "Conectivos, las dos disyunciones y el condicional",
+              "min": 12
+            },
+            {
+              "texto": "Tablas de verdad, tautologías y equivalencia lógica",
+              "min": 10
+            },
+            {
+              "texto": "Leyes lógicas y cómo se escribe una demostración",
+              "min": 12
+            },
+            {
+              "texto": "Demostraciones con leyes: Listado 1 (6, 7 y 8)",
+              "min": 16
+            },
+            {
+              "texto": "Cierre y ticket de salida",
+              "min": 5
+            }
+          ],
+          "archivo": "P20261214_S02",
           "guia": false,
-          "pres": false,
+          "pres": true,
           "linea": "ALG",
           "asinc": false,
           "fecha": "2026-12-15",
@@ -521,8 +547,8 @@ window.PLAN_ESTUDIANTE = {
           "n": 3,
           "unidad": "A1",
           "tipo": "EV",
-          "tema": "Evaluación 1 · Diagnóstico y lógica proposicional",
-          "objetivo": "Identificar conocimientos previos y construir tablas de verdad.",
+          "tema": "Evaluación 1 · Tablas de verdad y leyes lógicas",
+          "objetivo": "Formalizar enunciados, clasificar proposiciones y demostrar equivalencias con leyes lógicas.",
           "material": [],
           "agenda": [],
           "archivo": "",
@@ -563,8 +589,8 @@ window.PLAN_ESTUDIANTE = {
           "n": 5,
           "unidad": "A1",
           "tipo": "P",
-          "tema": "Equivalencias y leyes lógicas; funciones proposicionales y cuantificadores",
-          "objetivo": "Demostrar equivalencias con leyes lógicas y negar enunciados cuantificados.",
+          "tema": "Métodos de demostración; cuantificadores y su negación",
+          "objetivo": "Demostrar por método directo, contrarrecíproco y absurdo, refutar con contraejemplos y negar enunciados cuantificados.",
           "material": [],
           "agenda": [],
           "archivo": "",
@@ -625,8 +651,8 @@ window.PLAN_ESTUDIANTE = {
           "n": 8,
           "unidad": "A1",
           "tipo": "T",
-          "tema": "Conjuntos: definición, cardinalidad, subconjuntos y operaciones",
-          "objetivo": "Operar conjuntos y demostrar propiedades con el álgebra de conjuntos.",
+          "tema": "Conjuntos: inclusión, igualdad y demostración de propiedades",
+          "objetivo": "Demostrar propiedades de conjuntos por doble inclusión y con las leyes del álgebra de conjuntos.",
           "material": [],
           "agenda": [],
           "archivo": "",
@@ -645,8 +671,8 @@ window.PLAN_ESTUDIANTE = {
           "n": 9,
           "unidad": "A1",
           "tipo": "EV",
-          "tema": "Evaluación 2 · Equivalencias, cuantificadores y conjuntos",
-          "objetivo": "Demostrar equivalencias, negar cuantificadores y operar conjuntos.",
+          "tema": "Evaluación 2 · Métodos de demostración, cuantificadores y propiedades de conjuntos",
+          "objetivo": "Elegir y aplicar un método de demostración, negar cuantificadores y demostrar propiedades de conjuntos.",
           "material": [],
           "agenda": [],
           "archivo": "",
@@ -687,8 +713,8 @@ window.PLAN_ESTUDIANTE = {
           "n": 11,
           "unidad": "A1",
           "tipo": "P",
-          "tema": "Diagramas de Venn, producto cartesiano y problemas de conteo",
-          "objetivo": "Resolver problemas con diagramas de Venn y producto cartesiano.",
+          "tema": "Conjunto potencia, diferencia simétrica, producto cartesiano y conteo",
+          "objetivo": "Demostrar propiedades del conjunto potencia, la diferencia simétrica y el producto cartesiano, y resolver problemas de conteo.",
           "material": [],
           "agenda": [],
           "archivo": "",
@@ -769,8 +795,8 @@ window.PLAN_ESTUDIANTE = {
           "n": 15,
           "unidad": "A2",
           "tipo": "EV",
-          "tema": "Evaluación 3 · Diagramas de Venn y análisis de funciones",
-          "objetivo": "Resolver problemas con Venn y analizar funciones e inversas.",
+          "tema": "Evaluación 3 · Conjuntos, producto cartesiano y análisis de funciones",
+          "objetivo": "Demostrar propiedades de conjuntos y analizar funciones e inversas.",
           "material": [],
           "agenda": [],
           "archivo": "",
@@ -1909,20 +1935,21 @@ window.PLAN_ESTUDIANTE = {
       "id": "A1",
       "nombre": "Lógica y teoría de conjuntos",
       "color": "#b5482a",
-      "descripcion": "Utilizar el lenguaje de la lógica proposicional, los cuantificadores y la teoría de conjuntos para formalizar enunciados, demostrar equivalencias y resolver problemas.",
+      "descripcion": "Demostrar con rigor: usar leyes lógicas, métodos de demostración y cuantificadores, y aplicarlos a las propiedades de los conjuntos.",
       "contenidos": [
-        "Proposiciones, conectivos lógicos y tablas de verdad.",
-        "Tautología, contradicción y contingencia; equivalencias y leyes lógicas.",
+        "Proposiciones, conectivos lógicos (incluida la disyunción exclusiva) y tablas de verdad.",
+        "Tautología, contradicción, contingencia y equivalencia; leyes lógicas y demostración con leyes.",
+        "Métodos de demostración: directo, contrarrecíproco, absurdo, por casos, bicondicional y contraejemplo.",
         "Funciones proposicionales y cuantificadores; negación de enunciados cuantificados.",
-        "Conjuntos: extensión, comprensión, cardinalidad y subconjuntos.",
-        "Operaciones con conjuntos, álgebra de conjuntos y diagramas de Venn.",
-        "Producto cartesiano y problemas de conteo con diagramas de Venn."
+        "Conjuntos: inclusión, igualdad, operaciones y demostración de propiedades (doble inclusión y leyes del álgebra de conjuntos).",
+        "Conjunto potencia, diferencia simétrica, producto cartesiano y problemas de conteo."
       ],
       "linea": "ALG",
       "habilidades": [
         "Formalizar enunciados del lenguaje natural.",
-        "Demostrar equivalencias con leyes lógicas.",
-        "Representar y resolver problemas con diagramas de Venn."
+        "Demostrar equivalencias con leyes lógicas, justificando cada paso.",
+        "Elegir el método de demostración adecuado y escribirla completa.",
+        "Demostrar propiedades de conjuntos y refutar afirmaciones falsas con contraejemplos."
       ]
     },
     {
@@ -2266,13 +2293,38 @@ window.PLAN_ESTUDIANTE = {
       "n": 2,
       "unidad": "A1",
       "tipo": "T",
-      "tema": "Proposiciones, conectivos lógicos y tablas de verdad",
-      "objetivo": "Formalizar enunciados y construir tablas de verdad.",
+      "tema": "Conectivos, tablas de verdad y leyes lógicas",
+      "objetivo": "Clasificar proposiciones con tablas de verdad y demostrar equivalencias con leyes lógicas, justificando cada paso.",
       "material": [],
-      "agenda": [],
-      "archivo": "",
+      "agenda": [
+        {
+          "texto": "Activación: diagnóstico de lógica",
+          "min": 5
+        },
+        {
+          "texto": "Conectivos, las dos disyunciones y el condicional",
+          "min": 12
+        },
+        {
+          "texto": "Tablas de verdad, tautologías y equivalencia lógica",
+          "min": 10
+        },
+        {
+          "texto": "Leyes lógicas y cómo se escribe una demostración",
+          "min": 12
+        },
+        {
+          "texto": "Demostraciones con leyes: Listado 1 (6, 7 y 8)",
+          "min": 16
+        },
+        {
+          "texto": "Cierre y ticket de salida",
+          "min": 5
+        }
+      ],
+      "archivo": "P20261214_S02",
       "guia": false,
-      "pres": false,
+      "pres": true,
       "linea": "ALG",
       "asinc": false,
       "fecha": "2026-12-15",
@@ -2286,8 +2338,8 @@ window.PLAN_ESTUDIANTE = {
       "n": 3,
       "unidad": "A1",
       "tipo": "EV",
-      "tema": "Evaluación 1 · Diagnóstico y lógica proposicional",
-      "objetivo": "Identificar conocimientos previos y construir tablas de verdad.",
+      "tema": "Evaluación 1 · Tablas de verdad y leyes lógicas",
+      "objetivo": "Formalizar enunciados, clasificar proposiciones y demostrar equivalencias con leyes lógicas.",
       "material": [],
       "agenda": [],
       "archivo": "",
@@ -2328,8 +2380,8 @@ window.PLAN_ESTUDIANTE = {
       "n": 5,
       "unidad": "A1",
       "tipo": "P",
-      "tema": "Equivalencias y leyes lógicas; funciones proposicionales y cuantificadores",
-      "objetivo": "Demostrar equivalencias con leyes lógicas y negar enunciados cuantificados.",
+      "tema": "Métodos de demostración; cuantificadores y su negación",
+      "objetivo": "Demostrar por método directo, contrarrecíproco y absurdo, refutar con contraejemplos y negar enunciados cuantificados.",
       "material": [],
       "agenda": [],
       "archivo": "",
@@ -2390,8 +2442,8 @@ window.PLAN_ESTUDIANTE = {
       "n": 8,
       "unidad": "A1",
       "tipo": "T",
-      "tema": "Conjuntos: definición, cardinalidad, subconjuntos y operaciones",
-      "objetivo": "Operar conjuntos y demostrar propiedades con el álgebra de conjuntos.",
+      "tema": "Conjuntos: inclusión, igualdad y demostración de propiedades",
+      "objetivo": "Demostrar propiedades de conjuntos por doble inclusión y con las leyes del álgebra de conjuntos.",
       "material": [],
       "agenda": [],
       "archivo": "",
@@ -2410,8 +2462,8 @@ window.PLAN_ESTUDIANTE = {
       "n": 9,
       "unidad": "A1",
       "tipo": "EV",
-      "tema": "Evaluación 2 · Equivalencias, cuantificadores y conjuntos",
-      "objetivo": "Demostrar equivalencias, negar cuantificadores y operar conjuntos.",
+      "tema": "Evaluación 2 · Métodos de demostración, cuantificadores y propiedades de conjuntos",
+      "objetivo": "Elegir y aplicar un método de demostración, negar cuantificadores y demostrar propiedades de conjuntos.",
       "material": [],
       "agenda": [],
       "archivo": "",
@@ -2452,8 +2504,8 @@ window.PLAN_ESTUDIANTE = {
       "n": 11,
       "unidad": "A1",
       "tipo": "P",
-      "tema": "Diagramas de Venn, producto cartesiano y problemas de conteo",
-      "objetivo": "Resolver problemas con diagramas de Venn y producto cartesiano.",
+      "tema": "Conjunto potencia, diferencia simétrica, producto cartesiano y conteo",
+      "objetivo": "Demostrar propiedades del conjunto potencia, la diferencia simétrica y el producto cartesiano, y resolver problemas de conteo.",
       "material": [],
       "agenda": [],
       "archivo": "",
@@ -2534,8 +2586,8 @@ window.PLAN_ESTUDIANTE = {
       "n": 15,
       "unidad": "A2",
       "tipo": "EV",
-      "tema": "Evaluación 3 · Diagramas de Venn y análisis de funciones",
-      "objetivo": "Resolver problemas con Venn y analizar funciones e inversas.",
+      "tema": "Evaluación 3 · Conjuntos, producto cartesiano y análisis de funciones",
+      "objetivo": "Demostrar propiedades de conjuntos y analizar funciones e inversas.",
       "material": [],
       "agenda": [],
       "archivo": "",

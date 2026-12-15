@@ -1,6 +1,6 @@
 %% ================================================================
 %% LISTADO DE EJERCICIOS N.º 1 · ÁLGEBRA
-%% Unidad 1: Lógica proposicional y teoría de conjuntos
+%% Unidad 1: Lógica, métodos de demostración y propiedades de conjuntos
 %% Programa intensivo dic. 2026 – feb. 2027 · Fernando Ramirez
 %% Compilar con pdflatex (el logo está dos carpetas arriba: ../../logo_cm.png)
 %% ================================================================
@@ -21,9 +21,10 @@
 
 % ---------- estilo del listado ----------
 \setlength{\parindent}{0pt}
-\setlist[enumerate,1]{label=\arabic*., leftmargin=*, itemsep=9pt, topsep=8pt}
-\setlist[enumerate,2]{label=(\alph*), itemsep=3pt, topsep=4pt}
-\newcommand{\tema}[1]{\par\vspace{10pt}\noindent\fbox{\textsc{#1}}\par\vspace{2pt}}
+\setlist[enumerate,1]{label=\arabic*., leftmargin=*, itemsep=6pt, topsep=5pt}
+\setlist[enumerate,2]{label=(\alph*), itemsep=2pt, topsep=2pt}
+\usepackage{needspace}
+\newcommand{\tema}[1]{\par\needspace{5\baselineskip}\vspace{8pt}\noindent\fbox{\textsc{#1}}\par\vspace{2pt}}
 \newcommand{\Z}{\mathbb{Z}}
 \newcommand{\N}{\mathbb{N}}
 \newcommand{\R}{\mathbb{R}}
@@ -50,227 +51,231 @@ Prof.\ Bastiani Calabrano
 \vspace{8pt}
 \noindent\fcolorbox{black!70}{black!4}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{\centering\vspace{3pt}
 {\Large Listado de Ejercicios - Unidad \# 1}\\[2pt]
-{\normalsize Lógica proposicional y teoría de conjuntos}\vspace{3pt}}}
+{\normalsize Lógica, métodos de demostración y propiedades de conjuntos}\vspace{3pt}}}
 
 \vspace{6pt}
 {\small\textit{Estudiante:} Fernando Ramirez \hfill \textit{Evaluaciones:} mié.\ 16 y mié.\ 23 de diciembre\\
 \textit{Clases:} mar.\ 15, sáb.\ 19, mar.\ 22 y sáb.\ 26 de diciembre}
 
 % =================================================================
-\tema{Lógica proposicional}
+\tema{Formalización, tablas de verdad y conectivos}
 \begin{enumerate}
-\item Indique cuáles de los siguientes enunciados son proposiciones y, en ese caso, su valor de verdad.
+\item Sean $a$: «el estudiante aprueba», $d$: «domina las demostraciones», $l$: «resuelve los listados» y $r$: «rinde el examen». Escriba en símbolos cada enunciado y luego su negación, de modo que en esta última el símbolo $\neg$ solo afecte a proposiciones simples.
 \begin{enumerate}
-\item «$7$ es un número primo.»
-\item «¿Hay clase el sábado?»
-\item «$x+2=5$.»
-\item «$\sqrt{2}$ es un número racional.»
-\item «¡Resuelve el listado!»
-\item «$2^{10}>1000$.»
+\item «Aprueba solo si domina las demostraciones y resuelve los listados.»
+\item «Resolver los listados es necesario, pero no suficiente, para aprobar.»
+\item «O aprueba o rinde el examen, pero no ambas cosas; y rinde el examen si no domina las demostraciones.»
+\item «No aprueba, a menos que domine las demostraciones.»
 \end{enumerate}
 
-\item Sean $p$: «Fernando estudia», $q$: «Fernando aprueba Cálculo» y $r$: «Fernando aprueba Álgebra».
+\item Construya la tabla de verdad completa y clasifique cada proposición como tautología, contradicción o contingencia.
 \begin{enumerate}
-\item Escriba en símbolos: «Fernando aprueba Cálculo pero no Álgebra».
-\item Escriba en símbolos: «Si Fernando no estudia, entonces no aprueba ninguna de las dos».
-\item Escriba en símbolos: «Fernando aprueba Álgebra solo si estudia».
-\item Escriba en lenguaje natural: $\neg(q\vee r)$ \ y \ $p\Rightarrow(q\wedge r)$.
+\item $\big[(p\vee q)\wedge(p\Rightarrow r)\wedge(q\Rightarrow r)\big]\Rightarrow r$
+\item $(p\Rightarrow q)\Leftrightarrow(q\Rightarrow p)$
+\item $(p\Leftrightarrow q)\wedge(p\veebar q)$
+\item $\big[p\veebar(q\veebar r)\big]\Leftrightarrow\big[(p\veebar q)\veebar r\big]$
 \end{enumerate}
 
-\item Construya la tabla de verdad de cada proposición y clasifíquela como tautología, contradicción o contingencia.
+\item Se sabe que $(p\wedge q)\Rightarrow(r\vee\neg s)$ es \textbf{falsa}. Sin construir una tabla:
 \begin{enumerate}
-\item $(p\Rightarrow q)\Leftrightarrow(\neg q\Rightarrow\neg p)$
-\item $(p\wedge q)\Rightarrow p$
-\item $p\wedge\neg(p\vee q)$
-\item $\big[(p\Rightarrow q)\wedge(q\Rightarrow r)\big]\Rightarrow(p\Rightarrow r)$
-\item $(p\vee q)\Rightarrow(p\wedge q)$
+\item Determine el valor de verdad de $p$, $q$, $r$ y $s$.
+\item Determine el valor de $(p\Leftrightarrow r)\veebar s$ \ y de \ $(\neg p\vee r)\Rightarrow(q\wedge s)$.
+\item Demuestre que $\big[(p\Rightarrow r)\vee t\big]\Leftrightarrow t$ es verdadera para cualquier $t$.
+\item Encuentre el valor de $t$ para que $(t\veebar q)\Rightarrow r$ sea verdadera.
 \end{enumerate}
 
-\item Si se sabe que $p\Rightarrow q$ es \textbf{falsa}, determine el valor de verdad de:
+\item Considere las proposiciones (con $n\in\Z$): \ (I) «Si $n$ es divisible por $12$, entonces es divisible por $4$ y por $6$.» \ (II) «Si $n$ es divisible por $24$, entonces es divisible por $4$ y por $6$.»
 \begin{enumerate}
-\item $p\wedge q$
-\item $\neg p\vee q$
-\item $q\Rightarrow p$
-\item $(p\vee r)\Rightarrow q$, para cualquier $r$
-\item $\neg q\Leftrightarrow p$
-\end{enumerate}
+\item Escriba la recíproca, la inversa y la contrarrecíproca de cada una, y determine su valor de verdad.
+\item ¿En cuál de las dos la hipótesis es condición necesaria y suficiente para la tesis? Justifique.
+\item Escriba la negación de (I) y de (II).
 \end{enumerate}
 
-% =================================================================
-\tema{Equivalencias y leyes lógicas}
-\begin{enumerate}[resume]
-\item Usando leyes lógicas (sin tablas de verdad), simplifique al máximo, indicando la ley usada en cada paso:
+\item Se define el conectivo $p\uparrow q\ :\equiv\ \neg(p\wedge q)$. Demuestre, usando leyes lógicas, que:
 \begin{enumerate}
-\item $\neg(p\Rightarrow q)$
-\item $\neg(\neg p\wedge q)\vee q$
-\item $(p\wedge q)\vee(p\wedge\neg q)$
-\item $p\wedge(p\vee q)$
-\item $\neg(p\vee\neg q)\vee(\neg p\wedge\neg q)$
-\end{enumerate}
-
-\item Demuestre las siguientes equivalencias usando leyes lógicas:
-\begin{enumerate}
-\item $p\Rightarrow q\ \equiv\ \neg q\Rightarrow\neg p$ \quad (contrarrecíproca).
-\item $(p\Rightarrow r)\wedge(q\Rightarrow r)\ \equiv\ (p\vee q)\Rightarrow r$.
-\item $p\Rightarrow(q\Rightarrow r)\ \equiv\ (p\wedge q)\Rightarrow r$.
-\end{enumerate}
-
-\item Considere la proposición: «Si un número entero es divisible por $6$, entonces es divisible por $3$».
-\begin{enumerate}
-\item Escriba su recíproca, su inversa y su contrarrecíproca.
-\item Determine el valor de verdad de cada una (justifique con un argumento o un contraejemplo).
-\item Escriba su negación.
+\item $\neg p\equiv p\uparrow p$.
+\item $p\wedge q\equiv(p\uparrow q)\uparrow(p\uparrow q)$.
+\item $p\vee q\equiv(p\uparrow p)\uparrow(q\uparrow q)$.
+\item Escriba $p\Rightarrow q$ usando únicamente el conectivo $\uparrow$.
 \end{enumerate}
 \end{enumerate}
 
 % =================================================================
-\tema{Funciones proposicionales y cuantificadores}
+\tema{Leyes lógicas}
+\textit{En esta sección no se permiten tablas de verdad. Indique la ley usada en cada paso.}
 \begin{enumerate}[resume]
-\item Con universo $\Z$, determine el valor de verdad de cada proposición y escriba su negación.
+\item Simplifique al máximo:
 \begin{enumerate}
-\item $\forall x:\ x^2\ge x$
-\item $\exists x:\ x^2=2$
-\item $\forall x\ \exists y:\ x+y=0$
-\item $\exists y\ \forall x:\ x+y=x$
-\item $\exists x\ \forall y:\ y\le x$
+\item $\neg\big[p\Rightarrow(q\wedge p)\big]$
+\item $(p\vee q)\wedge\neg(\neg p\wedge q)$
+\item $\big[(p\wedge q)\vee(p\wedge\neg q)\big]\vee(\neg p\wedge q)$
+\item $\big[p\Rightarrow(q\vee r)\big]\wedge\big[p\Rightarrow(q\vee\neg r)\big]$
+\item $\big[(p\Rightarrow q)\wedge\neg q\big]\Rightarrow\neg p$
 \end{enumerate}
 
-\item Sea $A=\{1,2,3,4\}$. Determine el valor de verdad de:
+\item Demuestre las siguientes equivalencias:
 \begin{enumerate}
-\item $\forall x\in A:\ x+3<8$
-\item $\exists x\in A:\ (x \text{ es par}) \wedge (x>3)$
-\item $\forall x\in A\ \exists y\in A:\ x+y=5$
-\item $\exists x\in A\ \forall y\in A:\ x\le y$
-\item $\forall x\in A\ \forall y\in A:\ x+y\le 7$
+\item $(p\Rightarrow r)\wedge(q\Rightarrow r)\ \equiv\ (p\vee q)\Rightarrow r$
+\item $(p\Rightarrow q)\wedge(p\Rightarrow r)\ \equiv\ p\Rightarrow(q\wedge r)$
+\item $(p\wedge q)\Rightarrow r\ \equiv\ (p\wedge\neg r)\Rightarrow\neg q$
+\item $\neg(p\Leftrightarrow q)\ \equiv\ p\veebar q$, \ donde $p\veebar q:\equiv(p\vee q)\wedge\neg(p\wedge q)$
 \end{enumerate}
 
-\item Escriba en símbolos y luego niegue:
+\item Demuestre que son tautologías:
 \begin{enumerate}
-\item «Para todo número real $x$ existe un número natural $n$ tal que $n>x$».
-\item \textit{(Conexión con Cálculo)} La definición de límite:
-\[
-\forall\varepsilon>0\ \exists\delta>0\ \forall x:\ \big(0<|x-a|<\delta\Rightarrow|f(x)-L|<\varepsilon\big).
-\]
-¿Qué significa, en palabras, que $\displaystyle\lim_{x\to a}f(x)\neq L$?
+\item $\big[(p\Rightarrow q)\Rightarrow p\big]\Rightarrow p$ \quad (ley de Peirce)
+\item $\big[(p\vee q)\wedge\neg p\big]\Rightarrow q$ \quad (silogismo disyuntivo)
+\item $(p\Rightarrow q)\vee(q\Rightarrow p)$
+\item $\big[(p\Rightarrow q)\wedge(q\Rightarrow r)\big]\Rightarrow(p\Rightarrow r)$ \quad (silogismo hipotético)
+\end{enumerate}
+
+\item Determine si cada razonamiento es válido. Si lo es, demuéstrelo; si no, dé valores de verdad que lo refuten.
+\begin{enumerate}
+\item De $p\Rightarrow q$, \ $\neg r\Rightarrow\neg q$ \ y \ $p$ \ se concluye $r$.
+\item «Si el programa compila, entonces no tiene errores de sintaxis. El programa no compila. Por lo tanto, tiene errores de sintaxis.»
+\item De $p\vee q$, \ $p\Rightarrow r$, \ $q\Rightarrow s$ \ y \ $\neg r$ \ se concluye $s$.
 \end{enumerate}
 \end{enumerate}
 
 % =================================================================
-\tema{Álgebra de conjuntos}
+\tema{Métodos de demostración}
 \begin{enumerate}[resume]
-\item Sean $A=\{x\in\Z:\ x^2-2x-8=0\}$ y $B=\{x\in\Z:\ x^2\le 5\}$. Describa $A$ y $B$ por extensión y determine $A\cup B$, $A\cap B$, $A\cap\Z^+$ y $A-\Z^-$, donde $\Z^+$ y $\Z^-$ son, respectivamente, los enteros positivos y negativos.
-
-\item Sean $U=\{1,2,\dots,10\}$, $A=\{1,2,3,4,5\}$, $B=\{2,4,6,8,10\}$ y $C=\{3,6,9\}$. Determine:
+\item \textit{(Directo)} Sean $a,b,c,n\in\Z$. Recuerde que $a\mid b$ significa que existe $k\in\Z$ tal que $b=ak$. Demuestre que:
 \begin{enumerate}
-\item $A\cup B$ \qquad (b) $A\cap C$ \qquad (c) $A-B$ \qquad (d) $B^c$ \qquad (e) $(A\cup C)\cap B^c$ \qquad (f) $A\dsim B$
+\item Si $a\mid b$ y $a\mid c$, entonces $a\mid(bx+cy)$ para todo $x,y\in\Z$.
+\item Si $n$ es impar, entonces $8\mid(n^2-1)$.
 \end{enumerate}
-donde $A\dsim B=(A-B)\cup(B-A)$ es la diferencia simétrica.
 
-\item Escriba, usando operaciones entre conjuntos, la región sombreada de cada diagrama.
+\item \textit{(Contrarrecíproco)} Demuestre que:
+\begin{enumerate}
+\item Si $n\in\Z$ y $n^2$ es par, entonces $n$ es par.
+\item Si $x,y\in\R$ y $x+y>100$, entonces $x>50$ o $y>50$.
+\end{enumerate}
+
+\item \textit{(Reducción al absurdo)} Demuestre que:
+\begin{enumerate}
+\item $\sqrt2$ es irracional.
+\item La suma de un racional y un irracional es irracional.
+\item No existen $a,b\in\Z$ tales que $18a+6b=1$.
+\end{enumerate}
+
+\item \textit{(Por casos)} Demuestre que:
+\begin{enumerate}
+\item $6\mid(n^3-n)$ para todo $n\in\Z$.
+\item $|x+y|\le|x|+|y|$ para todo $x,y\in\R$.
+\end{enumerate}
+
+\item \textit{(Bicondicional)} Sea $n\in\Z$. Demuestre que $5n+3$ es par si y solo si $n$ es impar.
+
+\item Determine si cada afirmación es verdadera o falsa. Demuestre las verdaderas y refute las falsas con un contraejemplo.
+\begin{enumerate}
+\item Para todo $n\in\N$, $n^2+n+41$ es un número primo.
+\item Si $a\mid bc$, entonces $a\mid b$ o $a\mid c$.
+\item La suma de dos irracionales es irracional.
+\item Si $a\mid b$ y $b\mid a$, con $a,b\in\Z$, entonces $a=b$.
+\item Si $a\mid b$ y $b\mid c$, entonces $a\mid c$.
+\end{enumerate}
+\end{enumerate}
+
+% =================================================================
+\tema{Cuantificadores}
+\begin{enumerate}[resume]
+\item Con universo $\R$ (y $\N=\{1,2,3,\dots\}$), determine el valor de verdad de cada proposición, justifique y escriba su negación sin usar el símbolo $\neg$.
+\begin{enumerate}
+\item $\forall x\ \exists y:\ xy=1$
+\item $\exists y\ \forall x:\ xy=y$
+\item $\forall\varepsilon>0\ \exists n\in\N:\ \frac1n<\varepsilon$
+\item $\forall x\ \forall y:\ \big(x<y\Rightarrow x^2<y^2\big)$
+\end{enumerate}
+
+\item Sea $P(x,y)$ una función proposicional.
+\begin{enumerate}
+\item Demuestre que $\big[\exists y\ \forall x:\ P(x,y)\big]\Rightarrow\big[\forall x\ \exists y:\ P(x,y)\big]$ es siempre verdadera.
+\item Muestre con un contraejemplo que la implicación recíproca puede ser falsa.
+\end{enumerate}
+\end{enumerate}
+
+% =================================================================
+\tema{Propiedades de conjuntos}
+\begin{enumerate}[resume]
+\item Sean $A,B,C$ subconjuntos de un universo $U$. Demuestre cada igualdad de dos formas: por doble inclusión y con las leyes del álgebra de conjuntos.
+\begin{enumerate}
+\item $A-(B\cap C)=(A-B)\cup(A-C)$
+\item $(A-B)-C=A-(B\cup C)$
+\item $A\cap(B-C)=(A\cap B)-(A\cap C)$
+\end{enumerate}
+
+\item Simplifique, indicando la ley usada en cada paso:
+\begin{enumerate}
+\item $\big[A\cap(A^c\cup B)\big]\cup\big[B\cap(B\cup C)\big]$
+\item $(A-B)^c\cap(A\cup B)$
+\item $\big[(A\cup B)^c\cup(A\cap B^c)\big]^c$
+\end{enumerate}
+
+\item Demuestre que las siguientes afirmaciones son equivalentes, probando la cadena (a) $\Rightarrow$ (b) $\Rightarrow$ (c) $\Rightarrow$ (d) $\Rightarrow$ (e) $\Rightarrow$ (a):
 \begin{center}
-\begin{tikzpicture}[scale=0.9]
-  \draw (-1.4,-1.4) rectangle (2.6,1.4); \node at (2.35,1.15) {$U$};
-  \fill[gray!45, even odd rule] (0,0) circle (1) (1.2,0) circle (1);
-  \draw (0,0) circle (1) (1.2,0) circle (1);
-  \node at (-0.45,0.55) {$A$}; \node at (1.65,0.55) {$B$};
-  \node at (0.6,-1.75) {(a)};
-\end{tikzpicture}
-\hspace{1.5cm}
-\begin{tikzpicture}[scale=0.9]
-  \draw (-1.4,-2.3) rectangle (2.6,1.4); \node at (2.35,1.15) {$U$};
-  \begin{scope}\clip (0,0) circle (1); \fill[gray!45] (1.2,0) circle (1);\end{scope}
-  \fill[white] (0.6,-1) circle (1);
-  \draw (0,0) circle (1) (1.2,0) circle (1) (0.6,-1) circle (1);
-  \node at (-0.45,0.55) {$A$}; \node at (1.65,0.55) {$B$}; \node at (0.6,-1.55) {$C$};
-  \node at (0.6,-2.65) {(b)};
-\end{tikzpicture}
+(a) $A\subseteq B$ \qquad (b) $A\cap B=A$ \qquad (c) $A\cup B=B$ \qquad (d) $A-B=\emptyset$ \qquad (e) $B^c\subseteq A^c$
 \end{center}
 
-\item Demostrar que
+\item Sea $A\dsim B=(A-B)\cup(B-A)$ la diferencia simétrica. Demuestre que:
 \begin{enumerate}
-\item $A\cap(B\cup C)=(A\cap B)\cup(A\cap C)$ \quad (distributividad).
-\item $(A\cup B)^c=A^c\cap B^c$ \quad (ley de De Morgan).
-\item $A-(B\cup C)=(A-B)\cap(A-C)$.
+\item $A\dsim B=(A\cup B)-(A\cap B)$.
+\item $A\dsim B=\emptyset\iff A=B$.
+\item Si $A\dsim C=B\dsim C$, entonces $A=B$.
 \end{enumerate}
-e ilustrar estas identidades a través de diagramas de Venn.
 
-\item Simplifique usando las leyes del álgebra de conjuntos:
+\item Sea $\Pot(A)$ el conjunto potencia de $A$. Demuestre que:
 \begin{enumerate}
-\item $(A\cap B)\cup(A\cap B^c)$
-\item $A\cup(A^c\cap B)$
-\item $(A-B)\cup(A\cap B)$
-\item $\big[(A\cup B)\cap A^c\big]\cup(A\cap B)$
+\item $A\subseteq B\iff\Pot(A)\subseteq\Pot(B)$.
+\item $\Pot(A\cap B)=\Pot(A)\cap\Pot(B)$.
+\item $\Pot(A)\cup\Pot(B)\subseteq\Pot(A\cup B)$, y dé un ejemplo en que la inclusión sea estricta.
 \end{enumerate}
 
-\item Determine si cada afirmación es verdadera o falsa. Si es verdadera, demuéstrela; si es falsa, dé un contraejemplo.
+\item Determine si cada afirmación es verdadera o falsa. Demuestre o dé un contraejemplo.
 \begin{enumerate}
-\item Si $A\subseteq B$, entonces $A\cup B=B$.
-\item Si $A\cup B=A\cup C$, entonces $B=C$.
-\item $A-B=A \iff A\cap B=\emptyset$.
-\item $(A-B)\cup B=A$.
+\item Si $A\cup C=B\cup C$, entonces $A=B$.
+\item Si $A\cup C=B\cup C$ y $A\cap C=B\cap C$, entonces $A=B$.
+\item Si $A\subseteq B\cup C$, entonces $A\subseteq B$ o $A\subseteq C$.
+\item $(A-B)\cup B=A$ si y solo si $B\subseteq A$.
 \end{enumerate}
 
-\item El conjunto potencia de $A$, denotado por $\Pot(A)$, es el conjunto formado por todos los subconjuntos de $A$.
+\item Sean $A,B,C,D$ conjuntos.
 \begin{enumerate}
-\item Describa $\Pot(A)$ si $A=\{a,b,c\}$. ¿Cuántos elementos tiene $\Pot(A)$ si $\#A=n$?
-\item Sea $X=\{1,\{1\},\emptyset\}$. Determine si es verdadero o falso: \ $1\in X$, \ $\{1\}\in X$, \ $\{1\}\subseteq X$, \ $\emptyset\in X$, \ $\emptyset\subseteq X$, \ $\{\{1\}\}\subseteq X$, \ $\{1,\emptyset\}\in X$.
-\end{enumerate}
+\item Demuestre que $A\times(B\cup C)=(A\times B)\cup(A\times C)$.
+\item Demuestre que $(A\times B)\cap(C\times D)=(A\cap C)\times(B\cap D)$.
+\item ¿Es cierto que $(A\times B)\cup(C\times D)=(A\cup C)\times(B\cup D)$? Demuestre o refute.
+\item Demuestre que si $A\neq\emptyset$, $B\neq\emptyset$ y $A\times B=B\times A$, entonces $A=B$.
 \end{enumerate}
 
-% =================================================================
-\tema{Producto cartesiano y conteo}
-\begin{enumerate}[resume]
-\item Sean $A=\{1,2\}$, $B=\{a,b,c\}$ y $C=\{2,3\}$. Determine:
+\item \textit{(Conteo)}
 \begin{enumerate}
-\item $A\times B$ y $B\times A$. ¿Es $A\times B=B\times A$?
-\item $(A\cap C)\times B$
-\item $(A\cup C)\times(A\cap C)$
-\item $\#(A\times B\times C)$
+\item Usando que $\#(X\cup Y)=\#X+\#Y-\#(X\cap Y)$, demuestre la fórmula para $\#(A\cup B\cup C)$.
+\item De $100$ estudiantes, $60$ cursan Álgebra, $55$ Cálculo y $40$ Física; $5$ no cursan ninguna de las tres y exactamente $32$ cursan justo dos. ¿Cuántos cursan las tres? ¿Cuántos cursan exactamente una?
 \end{enumerate}
-
-\item Represente en el plano cartesiano:
-\begin{enumerate}
-\item $[1,3]\times[0,2]$
-\item $\{1,2,3\}\times[0,2]$
-\item $\R\times\{1\}$
-\end{enumerate}
-
-\item Se denota por $\#A$ al número de elementos de un conjunto finito $A$ y se le llama la \textbf{cardinalidad} del conjunto $A$. Demostrar que
-\[
-\#(A\cup B)=\#A+\#B-\#(A\cap B).
-\]
-¿Cómo generalizaría esta identidad para el caso de tres conjuntos $A$, $B$ y $C$?
-
-\item En un curso de $40$ estudiantes, $25$ aprobaron Cálculo, $22$ aprobaron Álgebra y $5$ no aprobaron ninguna de las dos. ¿Cuántos aprobaron ambas? ¿Cuántos aprobaron solo Cálculo?
-
-\item En una encuesta a $100$ personas sobre tres aplicaciones, $45$ usan la aplicación $A$, $40$ la $B$ y $35$ la $C$; $15$ usan $A$ y $B$, $12$ usan $A$ y $C$, $10$ usan $B$ y $C$, y $5$ usan las tres. Haga un diagrama de Venn y determine cuántas personas: (a) no usan ninguna de las tres; (b) usan exactamente una; (c) usan exactamente dos.
 \end{enumerate}
 
 % =================================================================
 \clearpage
-\tema{Respuestas a ejercicios seleccionados}
+\tema{Respuestas e indicaciones}
 {\small
+\textit{Solo resultados: en las demostraciones lo que se evalúa es el desarrollo.}
 \begin{itemize}[leftmargin=*, itemsep=2pt]
-\item[1.] (a) Proposición, V. (b) No. (c) No: es una función proposicional. (d) Proposición, F. (e) No. (f) Proposición, V ($2^{10}=1024$).
-\item[2.] (a) $q\wedge\neg r$. (b) $\neg p\Rightarrow(\neg q\wedge\neg r)$. (c) $r\Rightarrow p$.
-\item[3.] (a), (b) y (d): tautologías. (c) Contradicción. (e) Contingencia.
-\item[4.] $p$ es V y $q$ es F. (a) F. (b) F. (c) V. (d) F. (e) V.
-\item[5.] (a) $p\wedge\neg q$. (b) Tautología (siempre V). (c) $p$. (d) $p$. (e) $\neg p$.
-\item[7.] Recíproca: «divisible por $3\Rightarrow$ divisible por $6$», F ($n=3$). Inversa: F ($n=3$). Contrarrecíproca: V. Negación: «existe un entero divisible por $6$ que no es divisible por $3$» (F).
-\item[8.] (a) V; $\exists x: x^2<x$. (b) F; $\forall x: x^2\neq2$. (c) V; $\exists x\,\forall y: x+y\neq0$. (d) V ($y=0$); $\forall y\,\exists x: x+y\neq x$. (e) F; $\forall x\,\exists y: y>x$.
-\item[9.] (a) V. (b) V. (c) V. (d) V. (e) F ($4+4=8$).
-\item[10.] (a) $\exists x\in\R\ \forall n\in\N: n\le x$. (b) $\exists\varepsilon>0\ \forall\delta>0\ \exists x: 0<|x-a|<\delta \wedge |f(x)-L|\ge\varepsilon$.
-\item[11.] $A=\{-2,4\}$, $B=\{-2,-1,0,1,2\}$; $A\cup B=\{-2,-1,0,1,2,4\}$, $A\cap B=\{-2\}$, $A\cap\Z^+=\{4\}$, $A-\Z^-=\{4\}$.
-\item[12.] (a) $\{1,2,3,4,5,6,8,10\}$. (b) $\{3\}$. (c) $\{1,3,5\}$. (d) $\{1,3,5,7,9\}$. (e) $\{1,3,5,9\}$. (f) $\{1,3,5,6,8,10\}$.
-\item[13.] (a) $A\dsim B=(A-B)\cup(B-A)$. (b) $(A\cap B)-C=A\cap B\cap C^c$.
-\item[15.] (a) $A$. (b) $A\cup B$. (c) $A$. (d) $B$.
-\item[16.] (a) V. (b) F: $A=B=\{1\}$, $C=\emptyset$. (c) V. (d) F: $A=\emptyset$, $B=\{1\}$ (en general vale $A\cup B$).
-\item[17.] (a) $8$ elementos; $2^n$. (b) Todas verdaderas salvo $\{1,\emptyset\}\in X$.
-\item[18.] (a) No: $(1,a)\in A\times B$ pero $(1,a)\notin B\times A$. (b) $\{(2,a),(2,b),(2,c)\}$. (c) $\{(1,2),(2,2),(3,2)\}$. (d) $12$.
-\item[19.] (a) Un rectángulo. (b) Tres segmentos verticales. (c) La recta horizontal $y=1$.
-\item[20.] $\#(A\cup B\cup C)=\#A+\#B+\#C-\#(A\cap B)-\#(A\cap C)-\#(B\cap C)+\#(A\cap B\cap C)$.
-\item[21.] Ambas: $12$. Solo Cálculo: $13$.
-\item[22.] (a) $12$. (b) $61$. (c) $22$.
+\item[1.] (a) $a\Rightarrow(d\wedge l)$; negación: $a\wedge(\neg d\vee\neg l)$. (b) $(a\Rightarrow l)\wedge\neg(l\Rightarrow a)$; su negación se reduce a $\neg l\vee a$. (c) $(a\veebar r)\wedge(\neg d\Rightarrow r)$. (d) $\neg d\Rightarrow\neg a$; negación: $\neg d\wedge a$.
+\item[2.] (a) Tautología. (b) Contingencia. (c) Contradicción. (d) Tautología.
+\item[3.] (a) $p$, $q$ y $s$ son V; $r$ es F. (b) V y V. (d) $t$ debe ser V.
+\item[4.] (I): la recíproca también es V. (II): la recíproca es F ($n=12$).
+\item[5.] (d) $p\uparrow(q\uparrow q)$.
+\item[6.] (a) $p\wedge\neg q$. (b) $p$. (c) $p\vee q$. (d) $p\Rightarrow q$. (e) V (tautología).
+\item[9.] (a) Válido. (b) No válido. (c) Válido.
+\item[10.] (b) Indicación: $n=2k+1$ y $k(k+1)$ es par.
+\item[13.] (a) Indicación: $n^3-n=(n-1)\,n\,(n+1)$.
+\item[15.] (a) F. (b) F. (c) F. (d) F. (e) V.
+\item[16.] (a) F. (b) V. (c) V. (d) F.
+\item[19.] (a) $B$. (b) $B$. (c) $B$.
+\item[21.] (c) Indicación: considere los casos $x\in C$ y $x\notin C$.
+\item[23.] (a) F. (b) V. (c) F. (d) V.
+\item[24.] (c) Falso en general.
+\item[25.] (b) Las tres: $14$. Exactamente una: $49$.
 \end{itemize}}
 
 \end{document}

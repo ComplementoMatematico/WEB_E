@@ -58,8 +58,8 @@ const DOCS = [
     etapa: "actual",
     tipo: "pdf",
     titulo: "Listado 1 · Álgebra",
-    descripcion: "Unidad 1: lógica proposicional, cuantificadores, álgebra de conjuntos, producto cartesiano y conteo. Respuestas al final.",
-    meta: "Álgebra · 22 ejercicios (PDF)",
+    descripcion: "Unidad 1 (nivel certamen): leyes lógicas, métodos de demostración, cuantificadores y propiedades de conjuntos. Respuestas e indicaciones al final.",
+    meta: "Álgebra · 25 ejercicios (PDF)",
     url: "material/LISTADOS/LISTADO_01_ALGEBRA.pdf"
   },
   {
@@ -213,6 +213,12 @@ const EXTRAS = [
     titulo: "Clase 01 de Cálculo · Límites y ε-δ",
     descripcion: "(14-DIC) Presentación de la clase: idea intuitiva, límites laterales, definición ε-δ con graficador interactivo y ejercicios resueltos.",
     url: "PRESENTACIONES/P20261214_S01.html"
+  },
+  {
+    etiqueta: "Presentación",
+    titulo: "Clase 01 de Álgebra · Tablas de verdad y leyes lógicas",
+    descripcion: "(15-DIC) Presentación de la clase: conectivos, disyunción inclusiva y exclusiva, tablas de verdad, leyes lógicas y demostraciones paso a paso.",
+    url: "PRESENTACIONES/P20261214_S02.html"
   },
   {
     etiqueta: "Práctica",
