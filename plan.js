@@ -1,7 +1,7 @@
-/* Generado por la Planificación General el 2026-12-14 23:39.
+/* Generado por la Planificación General el 2026-12-14 23:47.
    NO editar a mano: se reescribe al publicar. */
 window.PLAN_ESTUDIANTE = {
-  "generado": "2026-12-14T23:39",
+  "generado": "2026-12-14T23:47",
   "estudiante": {
     "nombre": "Fernando Ramirez",
     "asignatura": "Ingeniería en Informática"
@@ -493,7 +493,7 @@ window.PLAN_ESTUDIANTE = {
           "fecha": "2026-12-14",
           "inicio": "21:00",
           "fin": "22:00",
-          "estado": "proxima",
+          "estado": "realizada",
           "nl": 1,
           "totl": 22
         },
@@ -513,7 +513,7 @@ window.PLAN_ESTUDIANTE = {
           "fecha": "2026-12-15",
           "inicio": "21:00",
           "fin": "22:00",
-          "estado": "programada",
+          "estado": "proxima",
           "nl": 1,
           "totl": 22
         },
@@ -2258,7 +2258,7 @@ window.PLAN_ESTUDIANTE = {
       "fecha": "2026-12-14",
       "inicio": "21:00",
       "fin": "22:00",
-      "estado": "proxima",
+      "estado": "realizada",
       "nl": 1,
       "totl": 22
     },
@@ -2278,7 +2278,7 @@ window.PLAN_ESTUDIANTE = {
       "fecha": "2026-12-15",
       "inicio": "21:00",
       "fin": "22:00",
-      "estado": "programada",
+      "estado": "proxima",
       "nl": 1,
       "totl": 22
     },
