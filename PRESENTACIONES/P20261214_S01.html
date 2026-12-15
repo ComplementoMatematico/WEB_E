@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clase 01 · Límites: idea intuitiva y definición ε-δ</title>
+<link rel="stylesheet" href="motor/presentacion.css">
+<link rel="stylesheet" href="mi_estilo.css">
+<style>
+  /* Graficador ε-δ (solo para esta clase) */
+  .ed { display: grid; grid-template-columns: 600px 1fr; gap: 22px; align-items: start; }
+  .ed svg { width: 600px; height: 400px; background: #fff; border: 1px solid #d6dbe6; border-radius: 10px; }
+  .ed-panel { font-size: 21px; }
+  .ed-panel label { display: block; margin: 14px 0 4px; font-weight: 600; }
+  .ed-panel input[type=range] { width: 100%; accent-color: #1f4e9c; }
+  .ed-panel .val { font-family: monospace; color: #1f4e9c; font-weight: 700; }
+  .ed-fn { display: flex; gap: 8px; }
+  .ed-fn button, .ed-sug { font: inherit; font-size: 18px; padding: 6px 12px; border-radius: 8px; border: 1px solid #1f4e9c; background: #fff; color: #1f4e9c; cursor: pointer; }
+  .ed-fn button.on { background: #1f4e9c; color: #fff; }
+  .ed-sug { margin-top: 14px; border-color: #b8860b; color: #8a6400; }
+  .ed-estado { margin-top: 16px; padding: 10px 14px; border-radius: 10px; font-size: 19px; line-height: 1.35; }
+  .ed-estado.ok { background: #e7f5ea; border: 1px solid #5aa86b; color: #1d5e2b; }
+  .ed-estado.no { background: #fbeaea; border: 1px solid #d46a6a; color: #8a1f1f; }
+  .tres svg { width: 100%; height: auto; }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════════════════
+     CLASE 01 (P20261214_S01) · Fernando Ramirez · Lunes 14 de diciembre · 21:00–22:00
+     Cálculo Diferencial e Integral · Unidad 1: Límites por definición (ε-δ)
+     Tema: Idea intuitiva de límite, límites laterales y definición ε-δ
+     Ejercicios: Listado de Ejercicios N.º 1 (material/LISTADOS/LISTADO_01_CALCULO.pdf)
+     Portada, objetivo y agenda se llenan solos desde ../plan.js.
+     ═══════════════════════════════════════════════════════════════════ -->
+<main class="presentacion" data-subtitulo="Clase 01 · Límites: idea intuitiva y definición ε-δ">
+
+  <section class="slide portada"></section>
+  <section class="slide agenda"></section>
+  <section class="slide objetivo"></section>
+
+  <!-- ═══════════ ACTIVACIÓN ═══════════ -->
+  <section class="slide indice" data-actual="Activación"></section>
+
+  <section class="slide" data-titulo="¿Cuánto vale «cerca» de 1?" data-tiempo="5 min">
+    <div class="columnas" data-anchos="52,48">
+      <div>
+        <p>Considera $f(x)=\dfrac{x^2-1}{x-1}$.</p>
+        <div class="pyr">
+          <div class="pregunta">¿Cuánto vale $f(1)$?</div>
+          <div class="respuesta">No existe: aparece $\tfrac{0}{0}$. El punto $x=1$ <strong>no está</strong> en el dominio.</div>
+          <div class="pregunta">¿Y qué pasa con $f(x)$ cuando $x$ está muy cerca de $1$?</div>
+          <div class="respuesta">Se acerca a $2$. Para $x\neq1$: $f(x)=\dfrac{(x-1)(x+1)}{x-1}=x+1$.</div>
+        </div>
+      </div>
+      <div>
+        <table class="data">
+          <thead><tr><th>$x$</th><th>$f(x)$</th><th>$x$</th><th>$f(x)$</th></tr></thead>
+          <tbody>
+            <tr><td>$0{,}9$</td><td class="fragment">$1{,}9$</td><td>$1{,}1$</td><td class="fragment">$2{,}1$</td></tr>
+            <tr><td>$0{,}99$</td><td class="fragment">$1{,}99$</td><td>$1{,}01$</td><td class="fragment">$2{,}01$</td></tr>
+            <tr><td>$0{,}999$</td><td class="fragment">$1{,}999$</td><td>$1{,}001$</td><td class="fragment">$2{,}001$</td></tr>
+          </tbody>
+        </table>
+        <p class="fragment" style="text-align:center"><span class="resaltar">El límite habla de <strong>hacia dónde van</strong> los valores, no del valor en el punto.</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ DESARROLLO: CONCEPTUALIZACIÓN ═══════════ -->
+  <section class="slide indice" data-actual="Desarrollo"></section>
+
+  <section class="slide" data-titulo="Idea intuitiva de límite">
+    <div class="definicion" data-titulo="Límite (idea intuitiva)">
+      <p>Decimos que $\displaystyle\lim_{x\to a} f(x)=L$ si podemos hacer que $f(x)$ esté <strong>tan cerca de $L$ como queramos</strong>, tomando $x$ <strong>suficientemente cerca de $a$</strong>, con $x\neq a$.</p>
+    </div>
+    <ul>
+      <li class="fragment">$f$ debe estar definida <strong>alrededor</strong> de $a$; en $a$ mismo puede no estarlo.</li>
+      <li class="fragment">El valor $f(a)$, si existe, <strong>no influye</strong> en el límite.</li>
+      <li class="fragment">Pero «tan cerca como queramos» y «suficientemente cerca» son frases vagas: <span class="rojo">¿cuánto es suficiente?</span> Hoy lo vamos a precisar.</li>
+    </ul>
+  </section>
+
+  <section class="slide denso" data-titulo="Tres funciones, un mismo límite">
+    <div class="columnas tres" data-anchos="33,34,33">
+      <div>
+        <svg viewBox="0 0 200 170" aria-label="Gráfica de f(x)=x+1">
+          <line x1="6" y1="150" x2="196" y2="150" stroke="#555"/><line x1="30" y1="160" x2="30" y2="4" stroke="#555"/>
+          <line x1="90" y1="150" x2="90" y2="70" stroke="#999" stroke-dasharray="4 3"/><line x1="30" y1="70" x2="90" y2="70" stroke="#999" stroke-dasharray="4 3"/>
+          <line x1="6" y1="126" x2="174" y2="14" stroke="#1f4e9c" stroke-width="3"/>
+          <circle cx="90" cy="70" r="5" fill="#1f4e9c"/>
+          <text x="86" y="166" font-size="13">1</text><text x="16" y="74" font-size="13">2</text>
+        </svg>
+        <p style="text-align:center">$f(x)=x+1$<br><small>$f(1)=2$</small></p>
+      </div>
+      <div>
+        <svg viewBox="0 0 200 170" aria-label="Gráfica de g(x)=(x²-1)/(x-1)">
+          <line x1="6" y1="150" x2="196" y2="150" stroke="#555"/><line x1="30" y1="160" x2="30" y2="4" stroke="#555"/>
+          <line x1="90" y1="150" x2="90" y2="70" stroke="#999" stroke-dasharray="4 3"/><line x1="30" y1="70" x2="90" y2="70" stroke="#999" stroke-dasharray="4 3"/>
+          <line x1="6" y1="126" x2="174" y2="14" stroke="#1f4e9c" stroke-width="3"/>
+          <circle cx="90" cy="70" r="5.5" fill="#fff" stroke="#1f4e9c" stroke-width="2.5"/>
+          <text x="86" y="166" font-size="13">1</text><text x="16" y="74" font-size="13">2</text>
+        </svg>
+        <p style="text-align:center">$g(x)=\dfrac{x^2-1}{x-1}$<br><small>$g(1)$ no existe</small></p>
+      </div>
+      <div>
+        <svg viewBox="0 0 200 170" aria-label="Gráfica de h con h(1)=3">
+          <line x1="6" y1="150" x2="196" y2="150" stroke="#555"/><line x1="30" y1="160" x2="30" y2="4" stroke="#555"/>
+          <line x1="90" y1="150" x2="90" y2="70" stroke="#999" stroke-dasharray="4 3"/><line x1="30" y1="70" x2="90" y2="70" stroke="#999" stroke-dasharray="4 3"/>
+          <line x1="6" y1="126" x2="174" y2="14" stroke="#1f4e9c" stroke-width="3"/>
+          <circle cx="90" cy="70" r="5.5" fill="#fff" stroke="#1f4e9c" stroke-width="2.5"/>
+          <circle cx="90" cy="30" r="5" fill="#b5482a"/>
+          <text x="86" y="166" font-size="13">1</text><text x="16" y="74" font-size="13">2</text><text x="16" y="34" font-size="13">3</text>
+        </svg>
+        <p style="text-align:center">$h(x)=\begin{cases}x+1 &amp; x\neq1\\ 3 &amp; x=1\end{cases}$<br><small>$h(1)=3$</small></p>
+      </div>
+    </div>
+    <p class="fragment" style="text-align:center"><span class="resaltar">En los tres casos $\displaystyle\lim_{x\to1}=2$: lo que pasa <strong>en</strong> $x=1$ no importa.</span></p>
+  </section>
+
+  <section class="slide" data-titulo="Límites laterales">
+    <div class="definicion" data-titulo="Límites laterales">
+      <p>$\displaystyle\lim_{x\to a^-} f(x)=L$: $f(x)$ se acerca a $L$ cuando $x$ se acerca a $a$ <strong>por la izquierda</strong> ($x&lt;a$).</p>
+      <p>$\displaystyle\lim_{x\to a^+} f(x)=L$: lo mismo, <strong>por la derecha</strong> ($x&gt;a$).</p>
+    </div>
+    <div class="teorema fragment" data-titulo="Existencia del límite">
+      <p>$\displaystyle\lim_{x\to a} f(x)=L \iff \lim_{x\to a^-} f(x)=L \ \text{ y } \ \lim_{x\to a^+} f(x)=L.$</p>
+    </div>
+    <p class="fragment"><span class="resaltar">Si los laterales son distintos (o alguno no existe), el límite <strong>no existe</strong>.</span></p>
+  </section>
+
+  <section class="slide denso" data-titulo="Ejercicio 3(a) · f(x) = |x|/x en x = 0" data-tiempo="4 min">
+    <div class="columnas" data-anchos="48,52">
+      <div>
+        <p><strong>Evaluando directamente:</strong></p>
+        $$\lim_{x\to0^-}\frac{|x|}{x}=\frac{|0|}{0}=\frac{0}{0}\quad(\text{indeterminado})$$
+        <p class="fragment">No sirve reemplazar: hay que <strong>reescribir</strong> $f$.</p>
+        <div class="fragment">
+          <p><strong>Notar que</strong> $|x|=x$ si $x&gt;0$ y $|x|=-x$ si $x&lt;0$:</p>
+          $$f(x)=\begin{cases}\dfrac{x}{x}, &amp; \text{si } x&gt;0\\[8pt] \dfrac{-x}{x}, &amp; \text{si } x&lt;0\end{cases}$$
+        </div>
+      </div>
+      <div>
+        <div class="fragment">$$\begin{aligned}\lim_{x\to0^-}f(x)&amp;=\lim_{x\to0^-}\frac{-x}{x}\\ &amp;=\lim_{x\to0^-}(-1)=\boxed{-1}\end{aligned}$$</div>
+        <div class="fragment">$$\begin{aligned}\lim_{x\to0^+}f(x)&amp;=\lim_{x\to0^+}\frac{x}{x}\\ &amp;=\lim_{x\to0^+}(1)=\boxed{1}\end{aligned}$$</div>
+        <div class="fragment">
+          <p><strong>Notar que</strong> $\displaystyle\lim_{x\to0^-}f(x)\neq\lim_{x\to0^+}f(x)$</p>
+          <p>$\therefore\ \displaystyle\lim_{x\to0}f(x)$ <strong>No Existe</strong>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide denso" data-titulo="Ejercicio 1 · Función a trozos" data-tiempo="4 min">
+    <div class="columnas" data-anchos="45,55">
+      <div>
+        $$f(x)=\begin{cases} x^2-1, &amp; \text{si } x&lt;1\\ 3, &amp; \text{si } x=1\\ 2x-2, &amp; \text{si } x&gt;1\end{cases}$$
+        <p>¿Existe $\displaystyle\lim_{x\to1}f(x)$? ¿Coincide con $f(1)$?</p>
+        <p class="fragment"><strong>Notar que</strong> a la izquierda de $1$ se usa $x^2-1$ y a la derecha $2x-2$.</p>
+      </div>
+      <div>
+        <div class="fragment">$$\lim_{x\to1^-}f(x)=\lim_{x\to1^-}(x^2-1)=1^2-1=\boxed{0}$$</div>
+        <div class="fragment">$$\lim_{x\to1^+}f(x)=\lim_{x\to1^+}(2x-2)=2-2=\boxed{0}$$</div>
+        <div class="fragment">
+          <p><strong>Notar que</strong> $\displaystyle\lim_{x\to1^-}f(x)=\lim_{x\to1^+}f(x)=0$</p>
+          <p>$\therefore\ \displaystyle\lim_{x\to1}f(x)=0$.</p>
+        </div>
+        <p class="fragment"><span class="rojo">Pero $f(1)=3\neq0$:</span> el límite existe y <strong>no</strong> coincide con el valor de la función.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-titulo="¿Qué tan cerca es «suficientemente cerca»?">
+    <div class="columnas" data-anchos="50,50">
+      <div>
+        <p>Sabemos que $\displaystyle\lim_{x\to3}(2x-1)=5$. Pensémoslo como un <strong>desafío</strong>:</p>
+        <ol>
+          <li class="fragment">Alguien fija una <strong>tolerancia</strong> $\varepsilon$ para la salida:<br>«quiero $|f(x)-5|&lt;0{,}1$».</li>
+          <li class="fragment">Tú respondes con una <strong>distancia</strong> $\delta$ para la entrada:<br>«basta que $|x-3|&lt;\delta$».</li>
+          <li class="fragment">El límite es $5$ si <strong>siempre</strong> puedes responder, por pequeño que sea $\varepsilon$.</li>
+        </ol>
+      </div>
+      <div class="bloque fragment" data-titulo="Respondamos el desafío ε = 0,1">
+        <p>$|f(x)-5|=|2x-6|=2\,|x-3|$.</p>
+        <p class="fragment">Queremos $2\,|x-3|&lt;0{,}1 \iff |x-3|&lt;0{,}05$.</p>
+        <p class="fragment">Respuesta: $\delta=0{,}05$. Y si $\varepsilon=0{,}001$, $\delta=0{,}0005$…</p>
+        <p class="fragment"><span class="resaltar">En general: $\delta=\varepsilon/2$.</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide denso" data-titulo="Definición formal (ε-δ)">
+    <div class="definicion" data-titulo="Límite de una función">
+      <p>Sea $f$ definida en un intervalo abierto que contiene a $a$ (salvo quizás en $a$). Decimos que $\displaystyle\lim_{x\to a}f(x)=L$ si</p>
+      $$\forall\,\varepsilon&gt;0\ \ \exists\,\delta&gt;0:\quad 0&lt;|x-a|&lt;\delta\ \Longrightarrow\ |f(x)-L|&lt;\varepsilon.$$
+    </div>
+    <table class="data">
+      <thead><tr><th>Símbolo</th><th>Se lee</th><th>Significa</th></tr></thead>
+      <tbody>
+        <tr class="fragment"><td>$\forall\,\varepsilon&gt;0$</td><td>para toda tolerancia</td><td>el desafío puede ser tan exigente como se quiera</td></tr>
+        <tr class="fragment"><td>$\exists\,\delta&gt;0$</td><td>existe una distancia</td><td>$\delta$ se elige <strong>después</strong> y depende de $\varepsilon$</td></tr>
+        <tr class="fragment"><td>$0&lt;|x-a|&lt;\delta$</td><td>$x$ a menos de $\delta$ de $a$</td><td>el $0&lt;$ excluye $x=a$</td></tr>
+        <tr class="fragment"><td>$|f(x)-L|&lt;\varepsilon$</td><td>$f(x)$ a menos de $\varepsilon$ de $L$</td><td>la imagen cae dentro de la franja</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="slide" data-titulo="Desigualdades ↔ intervalos">
+    <div class="columnas" data-anchos="50,50">
+      <div class="propiedad" data-titulo="Diccionario">
+        <p>$|x-a|&lt;\delta \iff a-\delta&lt;x&lt;a+\delta$</p>
+        <p>$0&lt;|x-a|&lt;\delta \iff x\in(a-\delta,a+\delta),\ x\neq a$</p>
+        <p>$|f(x)-L|&lt;\varepsilon \iff L-\varepsilon&lt;f(x)&lt;L+\varepsilon$</p>
+      </div>
+      <div>
+        <ul>
+          <li class="fragment">$\delta$ dibuja una <strong>franja vertical</strong> alrededor de $a$.</li>
+          <li class="fragment">$\varepsilon$ dibuja una <strong>franja horizontal</strong> alrededor de $L$.</li>
+          <li class="fragment">La definición dice: la parte del gráfico que está sobre la franja vertical (sin $x=a$) debe quedar <strong>dentro</strong> de la franja horizontal.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-titulo="Interpretación geométrica: juega con ε y δ" data-tiempo="6 min">
+    <div class="ed" data-fn="lin">
+      <svg viewBox="0 0 600 400" class="ed-svg" aria-label="Gráfico interactivo de la definición epsilon-delta"></svg>
+      <div class="ed-panel">
+        <div class="ed-fn">
+          <button type="button" data-fn="lin" class="on">$2x-1$, $a=3$</button>
+          <button type="button" data-fn="cuad">$x^2$, $a=2$</button>
+        </div>
+        <label>Tolerancia $\varepsilon$ = <span class="val ed-ve"></span></label>
+        <input type="range" class="ed-eps" min="0.05" max="2" step="0.01" value="1">
+        <label>Distancia $\delta$ = <span class="val ed-vd"></span></label>
+        <input type="range" class="ed-del" min="0.005" max="1.5" step="0.005" value="0.9">
+        <button type="button" class="ed-sug">Usar el δ de la demostración</button>
+        <div class="ed-estado"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide denso" data-titulo="Cómo se escribe una demostración ε-δ">
+    <div class="bloque" data-titulo="Estructura que usaremos en todos los ejercicios">
+      <ol>
+        <li><strong>PDQ</strong> (por demostrar que): $\displaystyle\lim_{x\to a}f(x)=L$.</li>
+        <li class="fragment"><strong>Demostración:</strong> por $\varepsilon$-$\delta$, $\ \forall\varepsilon&gt;0\ \exists\delta&gt;0:\ 0&lt;|x-a|&lt;\delta\Rightarrow|f(x)-L|&lt;\varepsilon$.</li>
+        <li class="fragment"><strong>(i)</strong> Desarrollar $|f(x)-L|$ <strong>paso a paso</strong> hasta que aparezca $|x-a|$:
+          $\ |f(x)-L|=\dots=k\,|x-a|&lt;k\,\delta$. &nbsp;<small>(usar $|a\,b|=|a|\,|b|$)</small></li>
+        <li class="fragment"><strong>Notar que</strong> basta $k\,\delta\le\varepsilon \Rightarrow \delta\le\dfrac{\varepsilon}{k}$. &nbsp;<strong>Seleccionando</strong> $\delta\in\left(0,\dfrac{\varepsilon}{k}\right]$.</li>
+        <li class="fragment">$\therefore$ <strong>Si</strong> $\delta=\dfrac{\varepsilon}{k}$ <strong>se garantiza que</strong> $\displaystyle\lim_{x\to a}f(x)=L$. $\ \square$</li>
+      </ol>
+    </div>
+    <p class="fragment"><span class="rojo">Clave: el $\delta$ elegido tiene que hacer que la última cota sea $\le\varepsilon$. Siempre se puede verificar al final.</span></p>
+  </section>
+
+  <!-- ═══════════ DESARROLLO: EJERCICIOS DEL LISTADO 1 ═══════════ -->
+  <section class="slide indice" data-actual="Ejercicios"></section>
+
+  <section class="slide denso" data-titulo="Ejercicio 6 · Un ε concreto y luego uno arbitrario">
+    <div class="columnas" data-anchos="50,50">
+      <div>
+        <p><strong>PDQ</strong> $\ \displaystyle\lim_{x\to3}(2x-1)=5$.</p>
+        <p class="fragment"><strong>Demostración:</strong> por $\varepsilon$-$\delta$,<br>$\forall\varepsilon&gt;0\ \exists\delta&gt;0:\ 0&lt;|x-3|&lt;\delta\Rightarrow|f(x)-5|&lt;\varepsilon$.</p>
+        <div class="fragment">
+          <p><strong>(i)</strong></p>
+          $$\begin{aligned}|f(x)-5|&amp;=|2x-1-5|\\ &amp;=|2x-6|\\ &amp;=|2(x-3)|\\ &amp;=|2|\,|x-3|\\ &amp;=2\,|x-3|&lt;2\delta\end{aligned}$$
+        </div>
+      </div>
+      <div>
+        <div class="fragment">
+          <p><strong>(a)</strong> Si $\varepsilon=0{,}1$: basta $2\delta\le0{,}1\Rightarrow\delta\le0{,}05$.</p>
+          <p>$\therefore$ Si $\delta=0{,}05$ se garantiza $|f(x)-5|&lt;0{,}1$.</p>
+        </div>
+        <div class="fragment">
+          <p><strong>(b)</strong> <strong>Notar que</strong> basta $2\delta\le\varepsilon\Rightarrow\delta\le\dfrac{\varepsilon}{2}$.</p>
+          <p><strong>Seleccionando</strong> $\ \delta\in\left(0,\dfrac{\varepsilon}{2}\right]$.</p>
+        </div>
+        <p class="fragment">$\therefore$ <strong>Si</strong> $\delta=\dfrac{\varepsilon}{2}$ <strong>se garantiza que</strong> $|f(x)-5|&lt;2\cdot\dfrac{\varepsilon}{2}=\varepsilon$, es decir, $\displaystyle\lim_{x\to3}(2x-1)=5$. $\ \square$</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide denso" data-titulo="Ejercicio 7(a)">
+    <div class="columnas" data-anchos="50,50">
+      <div>
+        <p><strong>PDQ</strong> $\ \displaystyle\lim_{x\to-2}(3x+4)=-2$.</p>
+        <p class="fragment"><strong>Demostración:</strong> por $\varepsilon$-$\delta$,<br>$\forall\varepsilon&gt;0\ \exists\delta&gt;0:\ 0&lt;|x+2|&lt;\delta\Rightarrow|f(x)+2|&lt;\varepsilon$.</p>
+        <p class="fragment"><span class="rojo">Ojo: $a=-2$, así que $|x-a|=|x-(-2)|=|x+2|$.</span></p>
+      </div>
+      <div>
+        <div class="fragment">
+          <p><strong>(i)</strong></p>
+          $$\begin{aligned}|f(x)-(-2)|&amp;=|3x+4+2|\\ &amp;=|3x+6|\\ &amp;=|3(x+2)|\\ &amp;=|3|\,|x+2|\\ &amp;=3\,|x+2|&lt;3\delta\end{aligned}$$
+        </div>
+        <p class="fragment"><strong>Notar que</strong> basta $3\delta\le\varepsilon$. <strong>Seleccionando</strong> $\delta\in\left(0,\dfrac{\varepsilon}{3}\right]$.</p>
+        <p class="fragment">$\therefore$ <strong>Si</strong> $\delta=\dfrac{\varepsilon}{3}$ <strong>se garantiza que</strong> $\displaystyle\lim_{x\to-2}(3x+4)=-2$. $\ \square$</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide denso" data-titulo="Tu turno · Ejercicio 7(b)" data-tiempo="5 min">
+    <div class="columnas" data-anchos="50,50">
+      <div>
+        <p><strong>PDQ</strong> $\ \displaystyle\lim_{x\to1}(5-4x)=1$. <small>(Escríbelo primero en tu cuaderno.)</small></p>
+        <p class="fragment"><strong>Demostración:</strong> por $\varepsilon$-$\delta$,<br>$\forall\varepsilon&gt;0\ \exists\delta&gt;0:\ 0&lt;|x-1|&lt;\delta\Rightarrow|f(x)-1|&lt;\varepsilon$.</p>
+        <div class="fragment">
+          <p><strong>(i)</strong> <small>usando $|a\,b|=|a|\,|b|$</small></p>
+          $$\begin{aligned}|f(x)-1|&amp;=|5-4x-1|\\ &amp;=|4-4x|\\ &amp;=|-4(x-1)|\\ &amp;=|-4|\,|x-1|\\ &amp;=4\,|x-1|&lt;4\delta\end{aligned}$$
+        </div>
+      </div>
+      <div>
+        <p class="fragment"><strong>Notar que</strong> basta $4\delta\le\varepsilon\Rightarrow\delta\le\dfrac{\varepsilon}{4}$.</p>
+        <p class="fragment"><strong>Seleccionando</strong> $\ \delta\in\left(0,\dfrac{\varepsilon}{4}\right]$.</p>
+        <p class="fragment">$\therefore$ <strong>Si</strong> $\delta=\dfrac{\varepsilon}{4}$ <strong>se garantiza que</strong> $|f(x)-1|&lt;4\cdot\dfrac{\varepsilon}{4}=\varepsilon$, es decir, $\displaystyle\lim_{x\to1}(5-4x)=1$. $\ \square$</p>
+        <div class="observacion fragment" data-titulo="Cuidado">
+          <p>$\delta$ debe cumplir $\delta\le\varepsilon/4$. Por ejemplo, $\delta=2\varepsilon$ <strong>no sirve</strong>: solo daría $|f(x)-1|&lt;4\cdot2\varepsilon=8\varepsilon$.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide denso" data-titulo="Ejercicio 7(c) y 7(d) · Los dos límites básicos">
+    <div class="columnas" data-anchos="50,50">
+      <div class="ejemplo" data-titulo="7(c) · PDQ $\lim_{x\to a}c=c,\ \forall c\in\mathbb{R}$">
+        <div class="solucion fragment">
+          <p><strong>(i)</strong> $|f(x)-c|=|c-c|=|0|=0&lt;\varepsilon$.</p>
+          <p><strong>Notar que</strong> vale para <strong>todo</strong> $x$, sin importar $\delta$. <strong>Seleccionando</strong> $\delta\in(0,+\infty)$.</p>
+          <p>$\therefore$ Si $\delta=\varepsilon$ (o cualquier otro) se garantiza que $\displaystyle\lim_{x\to a}c=c$. $\square$</p>
+        </div>
+      </div>
+      <div class="ejemplo" data-titulo="7(d) · PDQ $\lim_{x\to a}x=a$">
+        <div class="solucion fragment">
+          <p><strong>(i)</strong> $|f(x)-a|=|x-a|&lt;\delta$.</p>
+          <p><strong>Notar que</strong> basta $\delta\le\varepsilon$. <strong>Seleccionando</strong> $\delta\in(0,\varepsilon]$.</p>
+          <p>$\therefore$ Si $\delta=\varepsilon$ se garantiza que $\displaystyle\lim_{x\to a}x=a$. $\square$</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide denso" data-titulo="Ejercicio 10 · Cuando el factor no es constante" data-escala="0.95">
+    <div class="columnas" data-anchos="50,50">
+      <div>
+        <p><strong>PDQ</strong> $\ \displaystyle\lim_{x\to2}\frac{1}{x}=\frac12$.</p>
+        <p class="fragment"><strong>Demostración:</strong> por $\varepsilon$-$\delta$,<br>$\forall\varepsilon&gt;0\ \exists\delta&gt;0:\ 0&lt;|x-2|&lt;\delta\Rightarrow\left|f(x)-\tfrac12\right|&lt;\varepsilon$.</p>
+        <div class="fragment">
+          <p><strong>(i)</strong></p>
+          $$\begin{aligned}\left|f(x)-\tfrac12\right|&amp;=\left|\frac1x-\frac12\right|\\ &amp;=\left|\frac{2-x}{2x}\right|\\ &amp;=\frac{|-(x-2)|}{|2x|}=\frac{|x-2|}{2\,|x|}\end{aligned}$$
+        </div>
+      </div>
+      <div>
+        <p class="fragment"><strong>Notar que</strong> el factor $\dfrac{1}{2|x|}$ <span class="rojo">no es constante</span>: hay que <strong>acotarlo</strong>.</p>
+        <div class="fragment">
+          <p><strong>(ii)</strong> Si $\delta\le1$:</p>
+          $$|x-2|&lt;1\Rightarrow 1&lt;x&lt;3\Rightarrow|x|&gt;1\Rightarrow\frac{1}{2|x|}&lt;\frac12$$
+        </div>
+        <p class="fragment">Luego $\left|f(x)-\tfrac12\right|=\dfrac{|x-2|}{2\,|x|}&lt;\dfrac{|x-2|}{2}&lt;\dfrac{\delta}{2}$.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide denso" data-titulo="Ejercicio 10 · Elegir δ y concluir">
+    <div class="solucion">
+      <p>Tenemos dos condiciones: $\ \delta\le1\ $ (para la cota) y $\ \dfrac{\delta}{2}\le\varepsilon$.</p>
+      <p class="fragment"><strong>Notar que</strong> $\dfrac{\delta}{2}\le\varepsilon\Rightarrow\delta\le2\varepsilon$.</p>
+      <p class="fragment"><strong>Seleccionando</strong> $\ \delta\in\big(0,\ \min\{1,\,2\varepsilon\}\big]$.</p>
+      <div class="fragment">$$\left|f(x)-\tfrac12\right|&lt;\frac{\delta}{2}\le\frac{2\varepsilon}{2}=\varepsilon$$</div>
+      <p class="fragment">$\therefore$ <strong>Si</strong> $\delta=\min\{1,\,2\varepsilon\}$ <strong>se garantiza que</strong> $\displaystyle\lim_{x\to2}\frac1x=\frac12$. $\ \square$</p>
+    </div>
+  </section>
+
+  <section class="slide denso" data-titulo="Lo que nos dejan estos ejercicios">
+    <div class="propiedad" data-titulo="Generalización: funciones lineales">
+      <p>Si $m\neq0$: $\ \displaystyle\lim_{x\to a}(mx+b)=ma+b$, con $\delta=\dfrac{\varepsilon}{|m|}$, porque $|(mx+b)-(ma+b)|=|m|\,|x-a|$.</p>
+      <p class="fragment">Cuanto <strong>más empinada</strong> la recta, <strong>más pequeño</strong> debe ser $\delta$.</p>
+    </div>
+    <div class="observacion fragment" data-titulo="Para el sábado">
+      <p>Esta misma idea («primero $\delta\le1$ para acotar el factor») resuelve los ejercicios <strong>8</strong> ($x^2$, $x^2+x$, $x^2-2x$) y <strong>9</strong> ($\sqrt{x}$).</p>
+    </div>
+  </section>
+
+  <!-- ── PÁGINA WEB embebida: pizarra para trabajar en vivo ── -->
+  <section class="slide sin-margen">
+    <iframe src="https://complementomatematico.github.io/pizarracomplementomatematico/"
+            data-enlace="https://complementomatematico.github.io/pizarracomplementomatematico/"
+            data-etiqueta="Abrir la pizarra"></iframe>
+  </section>
+
+  <!-- ═══════════ CIERRE ═══════════ -->
+  <section class="slide indice" data-actual="Cierre"></section>
+
+  <section class="slide centro" data-titulo="Ticket de salida" data-tiempo="5 min">
+    <div class="bloque" data-titulo="Responde en tu cuaderno">
+      <ol>
+        <li>¿Existe $\displaystyle\lim_{x\to0}\frac{|x|}{x}$? Justifica con límites laterales.</li>
+        <li>Para $\displaystyle\lim_{x\to1}(5-4x)=1$ y $\varepsilon=0{,}01$, ¿qué $\delta$ sirve?</li>
+        <li>Explica con tus palabras qué significa el «$0&lt;$» en $0&lt;|x-a|&lt;\delta$.</li>
+      </ol>
+    </div>
+    <div class="solucion fragment">
+      <p>1. No: $-1\neq1$. &nbsp;·&nbsp; 2. $\delta=0{,}01/4=0{,}0025$. &nbsp;·&nbsp; 3. Que $x\neq a$: no importa lo que pase en el punto.</p>
+    </div>
+  </section>
+
+  <section class="slide" data-titulo="Para la próxima clase">
+    <div class="columnas" data-anchos="62,38">
+      <div>
+        <div class="bloque" data-titulo="Listado de Ejercicios N.º 1">
+          <ul>
+            <li>Resolver: <strong>2, 3, 4, 5, 7(c)–(d)</strong>.</li>
+            <li>Intentar: <strong>8(a)</strong> usando la idea del ejercicio 10.</li>
+            <li>Las respuestas están en la última página del listado.</li>
+          </ul>
+        </div>
+        <p class="fragment">Sábado 19: <strong>demostraciones ε-δ y álgebra de límites</strong>.<br>Domingo 20: <strong>Evaluación 1</strong> (asincrónica, máx. 2 h).</p>
+      </div>
+      <div style="text-align:center">
+        <div class="qr" data-url="https://complementomatematico.github.io/WEB_E/material/LISTADOS/LISTADO_01_CALCULO.pdf" data-etiqueta="Listado 1 (PDF)"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide final"></section>
+
+</main>
+
+<!-- Datos de la planificación (no tocar) -->
+<script src="../plan.js"></script>
+<script src="config_presentaciones.js"></script>
+<script src="motor/contexto.js"></script>
+<script src="motor/presentacion.js"></script>
+
+<!-- Graficador ε-δ: dibuja la franja horizontal (ε) y la vertical (δ) y avisa si el δ sirve -->
+<script>
+(function () {
+  const F = {
+    lin:  { f: x => 2 * x - 1, a: 3, L: 5, xr: [1, 5],     yr: [0, 10], sug: e => e / 2,               sugTxt: 'δ = ε/2' },
+    cuad: { f: x => x * x,     a: 2, L: 4, xr: [0.5, 3.5], yr: [0, 10], sug: e => Math.min(1, e / 5), sugTxt: 'δ = mín{1, ε/5}' }
+  };
+  const NS = 'http://www.w3.org/2000/svg';
+  const fmt = v => (Math.round(v * 1000) / 1000).toString().replace('.', ',');
+  function el(svg, tag, at) { const n = document.createElementNS(NS, tag); for (const k in at) n.setAttribute(k, at[k]); svg.appendChild(n); return n; }
+  function txt(svg, x, y, s, at) { const n = el(svg, 'text', Object.assign({ x, y, 'font-size': 15, fill: '#333' }, at || {})); n.textContent = s; return n; }
+
+  function dibujar(w) {
+    const svg = w.querySelector('svg.ed-svg'); if (!svg) return;
+    const c = F[w.dataset.fn || 'lin'];
+    const eps = +w.querySelector('.ed-eps').value, del = +w.querySelector('.ed-del').value;
+    w.querySelector('.ed-ve').textContent = fmt(eps);
+    w.querySelector('.ed-vd').textContent = fmt(del);
+    w.querySelectorAll('.ed-fn button').forEach(b => b.classList.toggle('on', b.dataset.fn === (w.dataset.fn || 'lin')));
+    w.querySelector('.ed-sug').textContent = 'Usar el δ de la demostración (' + c.sugTxt + ')';
+    const X = x => 50 + (x - c.xr[0]) / (c.xr[1] - c.xr[0]) * 530;
+    const Y = y => 370 - (y - c.yr[0]) / (c.yr[1] - c.yr[0]) * 350;
+    svg.innerHTML = '';
+    // franjas
+    el(svg, 'rect', { x: 50, y: Y(c.L + eps), width: 530, height: Y(c.L - eps) - Y(c.L + eps), fill: '#f2c14e', 'fill-opacity': .28 });
+    el(svg, 'rect', { x: X(c.a - del), y: 20, width: X(c.a + del) - X(c.a - del), height: 350, fill: '#1f4e9c', 'fill-opacity': .13 });
+    // ejes y marcas enteras
+    el(svg, 'line', { x1: 50, y1: 370, x2: 585, y2: 370, stroke: '#444' });
+    el(svg, 'line', { x1: 50, y1: 15, x2: 50, y2: 370, stroke: '#444' });
+    for (let k = Math.ceil(c.xr[0]); k <= c.xr[1]; k++) { el(svg, 'line', { x1: X(k), y1: 370, x2: X(k), y2: 376, stroke: '#444' }); txt(svg, X(k) - 4, 392, String(k), { 'font-size': 13, fill: '#666' }); }
+    for (let k = c.yr[0]; k <= c.yr[1]; k += 2) { el(svg, 'line', { x1: 44, y1: Y(k), x2: 50, y2: Y(k), stroke: '#444' }); txt(svg, 24, Y(k) + 5, String(k), { 'font-size': 13, fill: '#666' }); }
+    // guías a y L
+    el(svg, 'line', { x1: X(c.a), y1: 370, x2: X(c.a), y2: 20, stroke: '#1f4e9c', 'stroke-dasharray': '5 4' });
+    el(svg, 'line', { x1: 50, y1: Y(c.L), x2: 580, y2: Y(c.L), stroke: '#b8860b', 'stroke-dasharray': '5 4' });
+    // curva completa (gris)
+    let d = '';
+    for (let i = 0; i <= 200; i++) { const x = c.xr[0] + (c.xr[1] - c.xr[0]) * i / 200, y = c.f(x); if (y < c.yr[0] - 1 || y > c.yr[1] + 1) continue; d += (d ? 'L' : 'M') + X(x).toFixed(1) + ' ' + Y(y).toFixed(1); }
+    el(svg, 'path', { d, fill: 'none', stroke: '#9aa3b2', 'stroke-width': 3 });
+    // tramo sobre (a-δ, a+δ): verde si queda dentro de la franja, rojo si sale
+    let ok = true;
+    const N = 160;
+    for (let i = 0; i < N; i++) {
+      const x1 = c.a - del + 2 * del * i / N, x2 = c.a - del + 2 * del * (i + 1) / N;
+      const xm = (x1 + x2) / 2, dentro = Math.abs(c.f(xm) - c.L) < eps;
+      if (!dentro) ok = false;
+      el(svg, 'line', { x1: X(x1), y1: Y(c.f(x1)), x2: X(x2), y2: Y(c.f(x2)), stroke: dentro ? '#2e8b45' : '#d0342c', 'stroke-width': 5, 'stroke-linecap': 'round' });
+    }
+    // (los extremos a±δ no se evalúan: el intervalo 0<|x−a|<δ es abierto)
+    el(svg, 'circle', { cx: X(c.a), cy: Y(c.L), r: 6, fill: '#fff', stroke: '#333', 'stroke-width': 2 });
+    // rótulos
+    txt(svg, 556, Y(c.L + eps) - 4, 'L+ε', { fill: '#8a6400' });
+    txt(svg, 556, Y(c.L - eps) + 16, 'L−ε', { fill: '#8a6400' });
+    txt(svg, X(c.a - del) - 34, 36, 'a−δ', { fill: '#1f4e9c' });
+    txt(svg, X(c.a + del) + 4, 36, 'a+δ', { fill: '#1f4e9c' });
+    const est = w.querySelector('.ed-estado');
+    est.className = 'ed-estado ' + (ok ? 'ok' : 'no');
+    est.textContent = ok
+      ? '✓ Este δ sirve: todo x a menos de δ de a (x ≠ a) tiene f(x) dentro de la franja de ancho ε.'
+      : '✗ Este δ no sirve: hay x cerca de a cuya imagen sale de la franja. Achica δ.';
+  }
+  function todos() { document.querySelectorAll('.ed').forEach(dibujar); }
+
+  document.addEventListener('input', e => { const w = e.target.closest('.ed'); if (w) dibujar(w); });
+  document.addEventListener('click', e => {
+    const w = e.target.closest('.ed'); if (!w) return;
+    e.stopPropagation();                                   // que un clic en el graficador no avance la diapositiva
+    const b = e.target.closest('.ed-fn button');
+    if (b) { w.dataset.fn = b.dataset.fn; w.querySelector('.ed-eps').value = 1; w.querySelector('.ed-del').value = 0.9; }
+    if (e.target.closest('.ed-sug')) { const c = F[w.dataset.fn || 'lin']; w.querySelector('.ed-del').value = Math.max(0.005, c.sug(+w.querySelector('.ed-eps').value)).toFixed(3); }
+    dibujar(w);
+  }, true);
+  document.addEventListener('keydown', e => { if (e.target.closest && e.target.closest('.ed')) e.stopPropagation(); }, true);
+  window.addEventListener('load', () => { todos(); setTimeout(todos, 600); setTimeout(todos, 1600); });
+})();
+</script>
+</body>
+</html>

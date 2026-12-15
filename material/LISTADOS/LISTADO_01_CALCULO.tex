@@ -1,0 +1,180 @@
+%% ================================================================
+%% LISTADO DE EJERCICIOS N.º 1 · CÁLCULO DIFERENCIAL E INTEGRAL
+%% Unidad 1: Límites por definición (epsilon-delta)
+%% Programa intensivo dic. 2026 – feb. 2027 · Fernando Ramirez
+%% Compilar con pdflatex (el logo está dos carpetas arriba: ../../logo_cm.png)
+%% ================================================================
+\documentclass[12pt]{article}
+\usepackage[spanish,es-nodecimaldot,es-noshorthands]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,top=2cm,bottom=2.2cm,left=2.3cm,right=2.3cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage[table]{xcolor}
+\usepackage{enumitem}
+\usepackage{array}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{../../}{./}}
+
+% ---------- estilo del listado ----------
+\setlength{\parindent}{0pt}
+\setlist[enumerate,1]{label=\arabic*., leftmargin=*, itemsep=10pt, topsep=8pt}
+\setlist[enumerate,2]{label=(\alph*), itemsep=4pt, topsep=4pt}
+\newcommand{\tema}[1]{\par\vspace{10pt}\noindent\fbox{\textsc{#1}}\par\vspace{2pt}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\R}{\mathbb{R}}
+\pagestyle{plain}
+
+\begin{document}
+
+% ---------- encabezado ----------
+\noindent\rule{\linewidth}{0.5pt}\par\vspace{6pt}
+\noindent
+\begin{minipage}[c]{0.14\textwidth}\includegraphics[width=\linewidth]{logo_cm.png}\end{minipage}%
+\hfill
+\begin{minipage}[c]{0.7\textwidth}\centering
+{\Large Complemento Matemático}\\[2pt]
+{\large Clases Particulares de Matemática}\\[2pt]
+Cálculo Diferencial e Integral --- Programa dic.\ 2026 -- feb.\ 2027\\[2pt]
+Prof.\ Bastiani Calabrano
+\end{minipage}%
+\hfill
+\begin{minipage}[c]{0.14\textwidth}\hfill\end{minipage}
+
+\vspace{8pt}
+\noindent\fcolorbox{black!70}{black!4}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{\centering\vspace{3pt}
+{\Large Listado de Ejercicios - Unidad \# 1}\\[2pt]
+{\normalsize Límites por definición ($\eps$-$\delta$)}\vspace{3pt}}}
+
+\vspace{6pt}
+{\small\textit{Estudiante:} Fernando Ramirez \hfill \textit{Evaluación:} dom.\ 20 de diciembre\\
+\textit{Clases:} lun.\ 14 y sáb.\ 19 de diciembre}
+
+% =================================================================
+\tema{Noción intuitiva y límites laterales}
+\begin{enumerate}
+\item Considere la función
+\[
+f(x)=\begin{cases} x^2-1 & \text{si } x<1,\\ 3 & \text{si } x=1,\\ 2x-2 & \text{si } x>1. \end{cases}
+\]
+Calcule $\displaystyle\lim_{x\to 1^-}f(x)$ y $\displaystyle\lim_{x\to 1^+}f(x)$. ¿Existe $\displaystyle\lim_{x\to 1}f(x)$? ¿Coincide con $f(1)$? Bosqueje la gráfica de $f$.
+
+\item Complete la tabla y conjeture el valor de $\displaystyle\lim_{x\to 0}\frac{\sqrt{x+9}-3}{x}$.
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|c|c|c|c|c|c|c|}
+\hline
+$x$ & $-0{,}1$ & $-0{,}01$ & $-0{,}001$ & $0{,}001$ & $0{,}01$ & $0{,}1$\\ \hline
+$\dfrac{\sqrt{x+9}-3}{x}$ & & & & & & \\[6pt] \hline
+\end{tabular}
+\end{center}
+
+\item Estudie los límites laterales en el punto indicado y decida si el límite existe.
+\begin{enumerate}
+\item $f(x)=\dfrac{|x|}{x}$ en $x=0$.
+\item $g(x)=\lfloor x\rfloor$ (parte entera) en $x=2$.
+\item $h(x)=\dfrac{x^2-4}{|x-2|}$ en $x=2$.
+\end{enumerate}
+
+\item Determine el valor de $a\in\R$ para que exista $\displaystyle\lim_{x\to 2}f(x)$, donde
+\[
+f(x)=\begin{cases} ax+1 & \text{si } x<2,\\ x^2-a & \text{si } x\ge 2. \end{cases}
+\]
+\end{enumerate}
+
+% =================================================================
+\tema{Definición $\varepsilon$-$\delta$}
+\begin{enumerate}[resume]
+\item Escriba la definición formal de $\displaystyle\lim_{x\to a}f(x)=L$ e interprétela gráficamente. Luego, usando cuantificadores, escriba la negación de esa definición, es decir, qué significa que $\displaystyle\lim_{x\to a}f(x)\neq L$.
+
+\item Considere $\displaystyle\lim_{x\to 3}(2x-1)=5$.
+\begin{enumerate}
+\item Si $\eps=0{,}1$, encuentre $\delta>0$ tal que $0<|x-3|<\delta \Rightarrow |(2x-1)-5|<0{,}1$.
+\item Encuentre $\delta$ en función de un $\eps>0$ arbitrario y concluya la demostración.
+\end{enumerate}
+
+\item Demuestre, usando la definición $\eps$-$\delta$:
+\begin{enumerate}
+\item $\displaystyle\lim_{x\to -2}(3x+4)=-2$.
+\item $\displaystyle\lim_{x\to 1}(5-4x)=1$.
+\item $\displaystyle\lim_{x\to a}c=c$, para toda constante $c\in\R$.
+\item $\displaystyle\lim_{x\to a}x=a$.
+\end{enumerate}
+
+\item Demuestre, usando la definición $\eps$-$\delta$. \textit{Sugerencia:} suponga primero $\delta\le 1$ para acotar el factor que acompaña a $|x-a|$.
+\begin{enumerate}
+\item $\displaystyle\lim_{x\to 2}x^2=4$.
+\item $\displaystyle\lim_{x\to 1}\left(x^2+x\right)=2$.
+\item $\displaystyle\lim_{x\to 3}\left(x^2-2x\right)=3$.
+\end{enumerate}
+
+\item Demuestre que $\displaystyle\lim_{x\to 4}\sqrt{x}=2$. \textit{Sugerencia:} $\left|\sqrt{x}-2\right|=\dfrac{|x-4|}{\sqrt{x}+2}\le\dfrac{|x-4|}{2}$.
+
+\item Demuestre que $\displaystyle\lim_{x\to 2}\frac{1}{x}=\frac12$.
+
+\item \textit{(Desafío)} Use la definición para probar que $\displaystyle\lim_{x\to 0}\frac{|x|}{x}$ no existe. \textit{Sugerencia:} suponga que el límite es $L$ y tome $\eps=\tfrac12$.
+
+\item \textit{(Desafío)} Demuestre que el límite, si existe, es único: si $\displaystyle\lim_{x\to a}f(x)=L$ y $\displaystyle\lim_{x\to a}f(x)=M$, entonces $L=M$.
+\end{enumerate}
+
+% =================================================================
+\tema{Álgebra de límites y límites notables}
+\begin{enumerate}[resume]
+\item Si $\displaystyle\lim_{x\to a}f(x)=3$ y $\displaystyle\lim_{x\to a}g(x)=-2$, calcule, indicando las propiedades usadas:
+\begin{enumerate}
+\item $\displaystyle\lim_{x\to a}\big[2f(x)-5g(x)\big]$
+\item $\displaystyle\lim_{x\to a}f(x)\,g(x)$
+\item $\displaystyle\lim_{x\to a}\frac{f(x)^2+1}{g(x)-1}$
+\item $\displaystyle\lim_{x\to a}\sqrt{f(x)-g(x)}$
+\end{enumerate}
+
+\item Calcule los siguientes límites, justificando cada propiedad:
+\begin{enumerate}
+\item $\displaystyle\lim_{x\to 2}\left(3x^3-2x+1\right)$
+\item $\displaystyle\lim_{x\to -1}\frac{x^2+3x}{x-2}$
+\item $\displaystyle\lim_{x\to 4}\frac{\sqrt{x^2+9}}{x-1}$
+\item $\displaystyle\lim_{x\to \pi}x\cos x$
+\item $\displaystyle\lim_{x\to 2}\Big[\left(x^2+1\right)(3-x)\Big]^3$
+\end{enumerate}
+
+\item Usando que $\displaystyle\lim_{x\to 0}\frac{\operatorname{sen}x}{x}=1$, calcule:
+\begin{enumerate}
+\item $\displaystyle\lim_{x\to 0}\frac{\operatorname{sen}(5x)}{x}$
+\item $\displaystyle\lim_{x\to 0}\frac{\operatorname{sen}(3x)}{\operatorname{sen}(7x)}$
+\item $\displaystyle\lim_{x\to 0}\frac{\tan x}{x}$
+\item $\displaystyle\lim_{x\to 0}\frac{1-\cos x}{x^2}$
+\item $\displaystyle\lim_{x\to 0}\frac{x}{\operatorname{sen}(4x)}$
+\item $\displaystyle\lim_{x\to 0}\frac{\operatorname{sen}^2(2x)}{x^2}$
+\end{enumerate}
+
+\item \textit{(Teorema del sándwich)}
+\begin{enumerate}
+\item Demuestre que $\displaystyle\lim_{x\to 0}x^2\operatorname{sen}\!\left(\frac1x\right)=0$.
+\item Si $1-\dfrac{x^2}{4}\le f(x)\le 1+\dfrac{x^2}{2}$ para todo $x\neq 0$ cercano a $0$, calcule $\displaystyle\lim_{x\to 0}f(x)$.
+\end{enumerate}
+
+\item \textit{(Desafío)} Usando la circunferencia unitaria, demuestre que $\operatorname{sen}x<x<\tan x$ para $0<x<\frac{\pi}{2}$ y deduzca que $\displaystyle\lim_{x\to 0}\frac{\operatorname{sen}x}{x}=1$.
+\end{enumerate}
+
+% =================================================================
+\clearpage
+\tema{Respuestas a ejercicios seleccionados}
+{\small
+\begin{itemize}[leftmargin=*, itemsep=2pt]
+\item[1.] Ambos límites laterales valen $0$; el límite existe y vale $0$, pero $f(1)=3$.
+\item[2.] El límite es $\frac16$.
+\item[3.] (a) $-1$ y $1$: no existe. (b) $1$ y $2$: no existe. (c) $-4$ y $4$: no existe.
+\item[4.] $a=1$.
+\item[6.] (a) $\delta=0{,}05$ sirve. (b) $\delta=\eps/2$.
+\item[7.] (a) $\delta=\eps/3$. (b) $\delta=\eps/4$.
+\item[8.] (a) $\delta=\min\{1,\eps/5\}$. (b) $\delta=\min\{1,\eps/4\}$. (c) $\delta=\min\{1,\eps/5\}$.
+\item[9.] $\delta=\min\{4,2\eps\}$. \qquad 10. $\delta=\min\{1,2\eps\}$.
+\item[13.] (a) $16$. (b) $-6$. (c) $-\frac{10}{3}$. (d) $\sqrt5$.
+\item[14.] (a) $21$. (b) $\frac23$. (c) $\frac53$. (d) $-\pi$. (e) $125$.
+\item[15.] (a) $5$. (b) $\frac37$. (c) $1$. (d) $\frac12$. (e) $\frac14$. (f) $4$.
+\item[16.] (b) $1$.
+\end{itemize}}
+
+\end{document}

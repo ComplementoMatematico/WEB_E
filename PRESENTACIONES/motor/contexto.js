@@ -26,7 +26,7 @@
     const ln = s && s.linea && per && (per.lineas || []).find(l => l.id === s.linea);   // asignatura de la sesión (Cálculo / Álgebra)
     const est = P.estudiante || {}, asig = (ln && ln.nombre) || est.asignatura || (per && per.programa && per.programa.titulo) || 'Clases particulares';
     if (!m.area) m.area = asig + ' · ' + (est.nombre || '').split(' ')[0];
-    if (!m.pie) m.pie = asig + ' · ' + (est.nombre || '') + (per ? ' · ' + (per.corto || per.id) : '');
+    if (!m.pie) m.pie = asig;                                  // pie: solo el nombre de la asignatura
     if (s) {
       const f = s.fecha ? s.fecha.split('-').map(Number) : null;
       const u = (per.unidades || []).find(x => x.id === s.unidad);

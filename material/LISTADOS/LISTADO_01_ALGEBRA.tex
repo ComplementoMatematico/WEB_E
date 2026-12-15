@@ -1,0 +1,276 @@
+%% ================================================================
+%% LISTADO DE EJERCICIOS N.º 1 · ÁLGEBRA
+%% Unidad 1: Lógica proposicional y teoría de conjuntos
+%% Programa intensivo dic. 2026 – feb. 2027 · Fernando Ramirez
+%% Compilar con pdflatex (el logo está dos carpetas arriba: ../../logo_cm.png)
+%% ================================================================
+\documentclass[12pt]{article}
+\usepackage[spanish,es-nodecimaldot,es-noshorthands]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,top=2cm,bottom=2.2cm,left=2.3cm,right=2.3cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage[table]{xcolor}
+\usepackage{enumitem}
+\usepackage{array}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{../../}{./}}
+
+% ---------- estilo del listado ----------
+\setlength{\parindent}{0pt}
+\setlist[enumerate,1]{label=\arabic*., leftmargin=*, itemsep=9pt, topsep=8pt}
+\setlist[enumerate,2]{label=(\alph*), itemsep=3pt, topsep=4pt}
+\newcommand{\tema}[1]{\par\vspace{10pt}\noindent\fbox{\textsc{#1}}\par\vspace{2pt}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Pot}{\mathcal{P}}
+\newcommand{\dsim}{\,\triangle\,}
+\pagestyle{plain}
+
+\begin{document}
+
+% ---------- encabezado ----------
+\noindent\rule{\linewidth}{0.5pt}\par\vspace{6pt}
+\noindent
+\begin{minipage}[c]{0.14\textwidth}\includegraphics[width=\linewidth]{logo_cm.png}\end{minipage}%
+\hfill
+\begin{minipage}[c]{0.7\textwidth}\centering
+{\Large Complemento Matemático}\\[2pt]
+{\large Clases Particulares de Matemática}\\[2pt]
+Álgebra --- Programa dic.\ 2026 -- feb.\ 2027\\[2pt]
+Prof.\ Bastiani Calabrano
+\end{minipage}%
+\hfill
+\begin{minipage}[c]{0.14\textwidth}\hfill\end{minipage}
+
+\vspace{8pt}
+\noindent\fcolorbox{black!70}{black!4}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{\centering\vspace{3pt}
+{\Large Listado de Ejercicios - Unidad \# 1}\\[2pt]
+{\normalsize Lógica proposicional y teoría de conjuntos}\vspace{3pt}}}
+
+\vspace{6pt}
+{\small\textit{Estudiante:} Fernando Ramirez \hfill \textit{Evaluaciones:} mié.\ 16 y mié.\ 23 de diciembre\\
+\textit{Clases:} mar.\ 15, sáb.\ 19, mar.\ 22 y sáb.\ 26 de diciembre}
+
+% =================================================================
+\tema{Lógica proposicional}
+\begin{enumerate}
+\item Indique cuáles de los siguientes enunciados son proposiciones y, en ese caso, su valor de verdad.
+\begin{enumerate}
+\item «$7$ es un número primo.»
+\item «¿Hay clase el sábado?»
+\item «$x+2=5$.»
+\item «$\sqrt{2}$ es un número racional.»
+\item «¡Resuelve el listado!»
+\item «$2^{10}>1000$.»
+\end{enumerate}
+
+\item Sean $p$: «Fernando estudia», $q$: «Fernando aprueba Cálculo» y $r$: «Fernando aprueba Álgebra».
+\begin{enumerate}
+\item Escriba en símbolos: «Fernando aprueba Cálculo pero no Álgebra».
+\item Escriba en símbolos: «Si Fernando no estudia, entonces no aprueba ninguna de las dos».
+\item Escriba en símbolos: «Fernando aprueba Álgebra solo si estudia».
+\item Escriba en lenguaje natural: $\neg(q\vee r)$ \ y \ $p\Rightarrow(q\wedge r)$.
+\end{enumerate}
+
+\item Construya la tabla de verdad de cada proposición y clasifíquela como tautología, contradicción o contingencia.
+\begin{enumerate}
+\item $(p\Rightarrow q)\Leftrightarrow(\neg q\Rightarrow\neg p)$
+\item $(p\wedge q)\Rightarrow p$
+\item $p\wedge\neg(p\vee q)$
+\item $\big[(p\Rightarrow q)\wedge(q\Rightarrow r)\big]\Rightarrow(p\Rightarrow r)$
+\item $(p\vee q)\Rightarrow(p\wedge q)$
+\end{enumerate}
+
+\item Si se sabe que $p\Rightarrow q$ es \textbf{falsa}, determine el valor de verdad de:
+\begin{enumerate}
+\item $p\wedge q$
+\item $\neg p\vee q$
+\item $q\Rightarrow p$
+\item $(p\vee r)\Rightarrow q$, para cualquier $r$
+\item $\neg q\Leftrightarrow p$
+\end{enumerate}
+\end{enumerate}
+
+% =================================================================
+\tema{Equivalencias y leyes lógicas}
+\begin{enumerate}[resume]
+\item Usando leyes lógicas (sin tablas de verdad), simplifique al máximo, indicando la ley usada en cada paso:
+\begin{enumerate}
+\item $\neg(p\Rightarrow q)$
+\item $\neg(\neg p\wedge q)\vee q$
+\item $(p\wedge q)\vee(p\wedge\neg q)$
+\item $p\wedge(p\vee q)$
+\item $\neg(p\vee\neg q)\vee(\neg p\wedge\neg q)$
+\end{enumerate}
+
+\item Demuestre las siguientes equivalencias usando leyes lógicas:
+\begin{enumerate}
+\item $p\Rightarrow q\ \equiv\ \neg q\Rightarrow\neg p$ \quad (contrarrecíproca).
+\item $(p\Rightarrow r)\wedge(q\Rightarrow r)\ \equiv\ (p\vee q)\Rightarrow r$.
+\item $p\Rightarrow(q\Rightarrow r)\ \equiv\ (p\wedge q)\Rightarrow r$.
+\end{enumerate}
+
+\item Considere la proposición: «Si un número entero es divisible por $6$, entonces es divisible por $3$».
+\begin{enumerate}
+\item Escriba su recíproca, su inversa y su contrarrecíproca.
+\item Determine el valor de verdad de cada una (justifique con un argumento o un contraejemplo).
+\item Escriba su negación.
+\end{enumerate}
+\end{enumerate}
+
+% =================================================================
+\tema{Funciones proposicionales y cuantificadores}
+\begin{enumerate}[resume]
+\item Con universo $\Z$, determine el valor de verdad de cada proposición y escriba su negación.
+\begin{enumerate}
+\item $\forall x:\ x^2\ge x$
+\item $\exists x:\ x^2=2$
+\item $\forall x\ \exists y:\ x+y=0$
+\item $\exists y\ \forall x:\ x+y=x$
+\item $\exists x\ \forall y:\ y\le x$
+\end{enumerate}
+
+\item Sea $A=\{1,2,3,4\}$. Determine el valor de verdad de:
+\begin{enumerate}
+\item $\forall x\in A:\ x+3<8$
+\item $\exists x\in A:\ (x \text{ es par}) \wedge (x>3)$
+\item $\forall x\in A\ \exists y\in A:\ x+y=5$
+\item $\exists x\in A\ \forall y\in A:\ x\le y$
+\item $\forall x\in A\ \forall y\in A:\ x+y\le 7$
+\end{enumerate}
+
+\item Escriba en símbolos y luego niegue:
+\begin{enumerate}
+\item «Para todo número real $x$ existe un número natural $n$ tal que $n>x$».
+\item \textit{(Conexión con Cálculo)} La definición de límite:
+\[
+\forall\varepsilon>0\ \exists\delta>0\ \forall x:\ \big(0<|x-a|<\delta\Rightarrow|f(x)-L|<\varepsilon\big).
+\]
+¿Qué significa, en palabras, que $\displaystyle\lim_{x\to a}f(x)\neq L$?
+\end{enumerate}
+\end{enumerate}
+
+% =================================================================
+\tema{Álgebra de conjuntos}
+\begin{enumerate}[resume]
+\item Sean $A=\{x\in\Z:\ x^2-2x-8=0\}$ y $B=\{x\in\Z:\ x^2\le 5\}$. Describa $A$ y $B$ por extensión y determine $A\cup B$, $A\cap B$, $A\cap\Z^+$ y $A-\Z^-$, donde $\Z^+$ y $\Z^-$ son, respectivamente, los enteros positivos y negativos.
+
+\item Sean $U=\{1,2,\dots,10\}$, $A=\{1,2,3,4,5\}$, $B=\{2,4,6,8,10\}$ y $C=\{3,6,9\}$. Determine:
+\begin{enumerate}
+\item $A\cup B$ \qquad (b) $A\cap C$ \qquad (c) $A-B$ \qquad (d) $B^c$ \qquad (e) $(A\cup C)\cap B^c$ \qquad (f) $A\dsim B$
+\end{enumerate}
+donde $A\dsim B=(A-B)\cup(B-A)$ es la diferencia simétrica.
+
+\item Escriba, usando operaciones entre conjuntos, la región sombreada de cada diagrama.
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+  \draw (-1.4,-1.4) rectangle (2.6,1.4); \node at (2.35,1.15) {$U$};
+  \fill[gray!45, even odd rule] (0,0) circle (1) (1.2,0) circle (1);
+  \draw (0,0) circle (1) (1.2,0) circle (1);
+  \node at (-0.45,0.55) {$A$}; \node at (1.65,0.55) {$B$};
+  \node at (0.6,-1.75) {(a)};
+\end{tikzpicture}
+\hspace{1.5cm}
+\begin{tikzpicture}[scale=0.9]
+  \draw (-1.4,-2.3) rectangle (2.6,1.4); \node at (2.35,1.15) {$U$};
+  \begin{scope}\clip (0,0) circle (1); \fill[gray!45] (1.2,0) circle (1);\end{scope}
+  \fill[white] (0.6,-1) circle (1);
+  \draw (0,0) circle (1) (1.2,0) circle (1) (0.6,-1) circle (1);
+  \node at (-0.45,0.55) {$A$}; \node at (1.65,0.55) {$B$}; \node at (0.6,-1.55) {$C$};
+  \node at (0.6,-2.65) {(b)};
+\end{tikzpicture}
+\end{center}
+
+\item Demostrar que
+\begin{enumerate}
+\item $A\cap(B\cup C)=(A\cap B)\cup(A\cap C)$ \quad (distributividad).
+\item $(A\cup B)^c=A^c\cap B^c$ \quad (ley de De Morgan).
+\item $A-(B\cup C)=(A-B)\cap(A-C)$.
+\end{enumerate}
+e ilustrar estas identidades a través de diagramas de Venn.
+
+\item Simplifique usando las leyes del álgebra de conjuntos:
+\begin{enumerate}
+\item $(A\cap B)\cup(A\cap B^c)$
+\item $A\cup(A^c\cap B)$
+\item $(A-B)\cup(A\cap B)$
+\item $\big[(A\cup B)\cap A^c\big]\cup(A\cap B)$
+\end{enumerate}
+
+\item Determine si cada afirmación es verdadera o falsa. Si es verdadera, demuéstrela; si es falsa, dé un contraejemplo.
+\begin{enumerate}
+\item Si $A\subseteq B$, entonces $A\cup B=B$.
+\item Si $A\cup B=A\cup C$, entonces $B=C$.
+\item $A-B=A \iff A\cap B=\emptyset$.
+\item $(A-B)\cup B=A$.
+\end{enumerate}
+
+\item El conjunto potencia de $A$, denotado por $\Pot(A)$, es el conjunto formado por todos los subconjuntos de $A$.
+\begin{enumerate}
+\item Describa $\Pot(A)$ si $A=\{a,b,c\}$. ¿Cuántos elementos tiene $\Pot(A)$ si $\#A=n$?
+\item Sea $X=\{1,\{1\},\emptyset\}$. Determine si es verdadero o falso: \ $1\in X$, \ $\{1\}\in X$, \ $\{1\}\subseteq X$, \ $\emptyset\in X$, \ $\emptyset\subseteq X$, \ $\{\{1\}\}\subseteq X$, \ $\{1,\emptyset\}\in X$.
+\end{enumerate}
+\end{enumerate}
+
+% =================================================================
+\tema{Producto cartesiano y conteo}
+\begin{enumerate}[resume]
+\item Sean $A=\{1,2\}$, $B=\{a,b,c\}$ y $C=\{2,3\}$. Determine:
+\begin{enumerate}
+\item $A\times B$ y $B\times A$. ¿Es $A\times B=B\times A$?
+\item $(A\cap C)\times B$
+\item $(A\cup C)\times(A\cap C)$
+\item $\#(A\times B\times C)$
+\end{enumerate}
+
+\item Represente en el plano cartesiano:
+\begin{enumerate}
+\item $[1,3]\times[0,2]$
+\item $\{1,2,3\}\times[0,2]$
+\item $\R\times\{1\}$
+\end{enumerate}
+
+\item Se denota por $\#A$ al número de elementos de un conjunto finito $A$ y se le llama la \textbf{cardinalidad} del conjunto $A$. Demostrar que
+\[
+\#(A\cup B)=\#A+\#B-\#(A\cap B).
+\]
+¿Cómo generalizaría esta identidad para el caso de tres conjuntos $A$, $B$ y $C$?
+
+\item En un curso de $40$ estudiantes, $25$ aprobaron Cálculo, $22$ aprobaron Álgebra y $5$ no aprobaron ninguna de las dos. ¿Cuántos aprobaron ambas? ¿Cuántos aprobaron solo Cálculo?
+
+\item En una encuesta a $100$ personas sobre tres aplicaciones, $45$ usan la aplicación $A$, $40$ la $B$ y $35$ la $C$; $15$ usan $A$ y $B$, $12$ usan $A$ y $C$, $10$ usan $B$ y $C$, y $5$ usan las tres. Haga un diagrama de Venn y determine cuántas personas: (a) no usan ninguna de las tres; (b) usan exactamente una; (c) usan exactamente dos.
+\end{enumerate}
+
+% =================================================================
+\clearpage
+\tema{Respuestas a ejercicios seleccionados}
+{\small
+\begin{itemize}[leftmargin=*, itemsep=2pt]
+\item[1.] (a) Proposición, V. (b) No. (c) No: es una función proposicional. (d) Proposición, F. (e) No. (f) Proposición, V ($2^{10}=1024$).
+\item[2.] (a) $q\wedge\neg r$. (b) $\neg p\Rightarrow(\neg q\wedge\neg r)$. (c) $r\Rightarrow p$.
+\item[3.] (a), (b) y (d): tautologías. (c) Contradicción. (e) Contingencia.
+\item[4.] $p$ es V y $q$ es F. (a) F. (b) F. (c) V. (d) F. (e) V.
+\item[5.] (a) $p\wedge\neg q$. (b) Tautología (siempre V). (c) $p$. (d) $p$. (e) $\neg p$.
+\item[7.] Recíproca: «divisible por $3\Rightarrow$ divisible por $6$», F ($n=3$). Inversa: F ($n=3$). Contrarrecíproca: V. Negación: «existe un entero divisible por $6$ que no es divisible por $3$» (F).
+\item[8.] (a) V; $\exists x: x^2<x$. (b) F; $\forall x: x^2\neq2$. (c) V; $\exists x\,\forall y: x+y\neq0$. (d) V ($y=0$); $\forall y\,\exists x: x+y\neq x$. (e) F; $\forall x\,\exists y: y>x$.
+\item[9.] (a) V. (b) V. (c) V. (d) V. (e) F ($4+4=8$).
+\item[10.] (a) $\exists x\in\R\ \forall n\in\N: n\le x$. (b) $\exists\varepsilon>0\ \forall\delta>0\ \exists x: 0<|x-a|<\delta \wedge |f(x)-L|\ge\varepsilon$.
+\item[11.] $A=\{-2,4\}$, $B=\{-2,-1,0,1,2\}$; $A\cup B=\{-2,-1,0,1,2,4\}$, $A\cap B=\{-2\}$, $A\cap\Z^+=\{4\}$, $A-\Z^-=\{4\}$.
+\item[12.] (a) $\{1,2,3,4,5,6,8,10\}$. (b) $\{3\}$. (c) $\{1,3,5\}$. (d) $\{1,3,5,7,9\}$. (e) $\{1,3,5,9\}$. (f) $\{1,3,5,6,8,10\}$.
+\item[13.] (a) $A\dsim B=(A-B)\cup(B-A)$. (b) $(A\cap B)-C=A\cap B\cap C^c$.
+\item[15.] (a) $A$. (b) $A\cup B$. (c) $A$. (d) $B$.
+\item[16.] (a) V. (b) F: $A=B=\{1\}$, $C=\emptyset$. (c) V. (d) F: $A=\emptyset$, $B=\{1\}$ (en general vale $A\cup B$).
+\item[17.] (a) $8$ elementos; $2^n$. (b) Todas verdaderas salvo $\{1,\emptyset\}\in X$.
+\item[18.] (a) No: $(1,a)\in A\times B$ pero $(1,a)\notin B\times A$. (b) $\{(2,a),(2,b),(2,c)\}$. (c) $\{(1,2),(2,2),(3,2)\}$. (d) $12$.
+\item[19.] (a) Un rectángulo. (b) Tres segmentos verticales. (c) La recta horizontal $y=1$.
+\item[20.] $\#(A\cup B\cup C)=\#A+\#B+\#C-\#(A\cap B)-\#(A\cap C)-\#(B\cap C)+\#(A\cap B\cap C)$.
+\item[21.] Ambas: $12$. Solo Cálculo: $13$.
+\item[22.] (a) $12$. (b) $61$. (c) $22$.
+\end{itemize}}
+
+\end{document}

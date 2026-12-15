@@ -1,7 +1,7 @@
-/* Generado por la Planificación General el 2026-12-13 16:30.
+/* Generado por la Planificación General el 2026-12-14 23:39.
    NO editar a mano: se reescribe al publicar. */
 window.PLAN_ESTUDIANTE = {
-  "generado": "2026-12-13T16:30",
+  "generado": "2026-12-14T23:39",
   "estudiante": {
     "nombre": "Fernando Ramirez",
     "asignatura": "Ingeniería en Informática"
@@ -453,11 +453,41 @@ window.PLAN_ESTUDIANTE = {
           "tipo": "T",
           "tema": "Idea intuitiva de límite, límites laterales y definición ε-δ",
           "objetivo": "Interpretar geométricamente la definición ε-δ y relacionar ε con δ en funciones lineales.",
-          "material": [],
-          "agenda": [],
-          "archivo": "",
+          "material": [
+            {
+              "titulo": "Clase grabada",
+              "url": "https://www.dropbox.com/scl/fi/yefd5ih69nx3lwj0253ef/video1171551891.mp4?rlkey=bvyny0njbg6ul06czxfhuyet5&st=zlph9srv&dl=0"
+            },
+            {
+              "titulo": "Apuntes de la clase",
+              "url": "material/APUNTES/APUNTES_CAL_01_2026-12-14.pdf"
+            }
+          ],
+          "agenda": [
+            {
+              "texto": "Activación: ¿qué significa que f(x) se acerque a L?",
+              "min": 5
+            },
+            {
+              "texto": "Idea intuitiva de límite y límites laterales",
+              "min": 12
+            },
+            {
+              "texto": "Definición ε-δ: lectura e interpretación geométrica",
+              "min": 13
+            },
+            {
+              "texto": "Ejercicios resueltos ε-δ del Listado 1 (6, 7 y 10)",
+              "min": 25
+            },
+            {
+              "texto": "Cierre y ticket de salida",
+              "min": 5
+            }
+          ],
+          "archivo": "P20261214_S01",
           "guia": false,
-          "pres": false,
+          "pres": true,
           "linea": "CAL",
           "asinc": false,
           "fecha": "2026-12-14",
@@ -2188,11 +2218,41 @@ window.PLAN_ESTUDIANTE = {
       "tipo": "T",
       "tema": "Idea intuitiva de límite, límites laterales y definición ε-δ",
       "objetivo": "Interpretar geométricamente la definición ε-δ y relacionar ε con δ en funciones lineales.",
-      "material": [],
-      "agenda": [],
-      "archivo": "",
+      "material": [
+        {
+          "titulo": "Clase grabada",
+          "url": "https://www.dropbox.com/scl/fi/yefd5ih69nx3lwj0253ef/video1171551891.mp4?rlkey=bvyny0njbg6ul06czxfhuyet5&st=zlph9srv&dl=0"
+        },
+        {
+          "titulo": "Apuntes de la clase",
+          "url": "material/APUNTES/APUNTES_CAL_01_2026-12-14.pdf"
+        }
+      ],
+      "agenda": [
+        {
+          "texto": "Activación: ¿qué significa que f(x) se acerque a L?",
+          "min": 5
+        },
+        {
+          "texto": "Idea intuitiva de límite y límites laterales",
+          "min": 12
+        },
+        {
+          "texto": "Definición ε-δ: lectura e interpretación geométrica",
+          "min": 13
+        },
+        {
+          "texto": "Ejercicios resueltos ε-δ del Listado 1 (6, 7 y 10)",
+          "min": 25
+        },
+        {
+          "texto": "Cierre y ticket de salida",
+          "min": 5
+        }
+      ],
+      "archivo": "P20261214_S01",
       "guia": false,
-      "pres": false,
+      "pres": true,
       "linea": "CAL",
       "asinc": false,
       "fecha": "2026-12-14",

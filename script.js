@@ -47,6 +47,30 @@ const DOCS = [
     url: "material/PROGRAMA/PROGRAMA_FERNANDO_RAMIREZ.pdf"
   },
   {
+    etapa: "actual",
+    tipo: "pdf",
+    titulo: "Listado 1 · Cálculo",
+    descripcion: "Unidad 1: límites por definición (ε-δ), límites laterales, álgebra de límites y límites notables. Respuestas al final.",
+    meta: "Cálculo Diferencial e Integral · 17 ejercicios (PDF)",
+    url: "material/LISTADOS/LISTADO_01_CALCULO.pdf"
+  },
+  {
+    etapa: "actual",
+    tipo: "pdf",
+    titulo: "Listado 1 · Álgebra",
+    descripcion: "Unidad 1: lógica proposicional, cuantificadores, álgebra de conjuntos, producto cartesiano y conteo. Respuestas al final.",
+    meta: "Álgebra · 22 ejercicios (PDF)",
+    url: "material/LISTADOS/LISTADO_01_ALGEBRA.pdf"
+  },
+  {
+    etapa: "actual",
+    tipo: "pdf",
+    titulo: "Apuntes · Clase 01 de Cálculo",
+    descripcion: "(14-DIC) Desarrollo en clase de los ejercicios 3(a), 7(b) y 7(c) del Listado 1: límites laterales y demostraciones ε-δ.",
+    meta: "Cálculo · Apuntes de la clase (PDF)",
+    url: "material/APUNTES/APUNTES_CAL_01_2026-12-14.pdf"
+  },
+  {
     etapa: "anterior",
     tipo: "pdf",
     titulo: "UNIDAD01_ALG",
@@ -139,6 +163,14 @@ const DOCS = [
 /* ---------- 2. CLASES GRABADAS (estilo Udemy) ---------- */
 const LESSONS = [
   {
+    etapa: "actual",
+    modulo: "Cálculo",
+    titulo: "Clase 01 de Cálculo · Límites y definición ε-δ",
+    duracion: "00:40:25",
+    descripcion: "(14-DIC) Idea intuitiva de límite, límites laterales y definición ε-δ. Ejercicios 3(a), 7(b) y 7(c) del Listado 1.",
+    url: "https://www.dropbox.com/scl/fi/yefd5ih69nx3lwj0253ef/video1171551891.mp4?rlkey=bvyny0njbg6ul06czxfhuyet5&st=zlph9srv&dl=0"
+  },
+  {
     etapa: "anterior",
     modulo: "Cálculo",
     titulo: "Clase 01 de Cálculo / Parte I",
@@ -176,6 +208,12 @@ const LESSONS = [
    nueva.
 ---------------------------------------------------------------- */
 const EXTRAS = [
+  {
+    etiqueta: "Presentación",
+    titulo: "Clase 01 de Cálculo · Límites y ε-δ",
+    descripcion: "(14-DIC) Presentación de la clase: idea intuitiva, límites laterales, definición ε-δ con graficador interactivo y ejercicios resueltos.",
+    url: "PRESENTACIONES/P20261214_S01.html"
+  },
   {
     etiqueta: "Práctica",
     titulo: "Ejercicios interactivos",
