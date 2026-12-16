@@ -1,7 +1,7 @@
-/* Generado por la Planificación General el 2026-12-15 20:52.
+/* Generado por la Planificación General el 2026-12-15 22:57.
    NO editar a mano: se reescribe al publicar. */
 window.PLAN_ESTUDIANTE = {
-  "generado": "2026-12-15T20:52",
+  "generado": "2026-12-15T22:57",
   "estudiante": {
     "nombre": "Fernando Ramirez",
     "asignatura": "2° año Ingeniería en Informática"
@@ -504,7 +504,16 @@ window.PLAN_ESTUDIANTE = {
           "tipo": "T",
           "tema": "Conectivos, tablas de verdad y leyes lógicas",
           "objetivo": "Clasificar proposiciones con tablas de verdad y demostrar equivalencias con leyes lógicas, justificando cada paso.",
-          "material": [],
+          "material": [
+            {
+              "titulo": "Clase grabada",
+              "url": "https://www.dropbox.com/scl/fi/n5uc07sjmyuv869807zrk/video1758835874.mp4?rlkey=5cy3s83i2y9hmfaqkv8x8kwk3&st=xixgbqpr&dl=0"
+            },
+            {
+              "titulo": "Apuntes de la clase",
+              "url": "material/APUNTES/APUNTES_ALG_01_2026-12-15.pdf"
+            }
+          ],
           "agenda": [
             {
               "texto": "Activación: diagnóstico de lógica",
@@ -557,10 +566,10 @@ window.PLAN_ESTUDIANTE = {
           "linea": "ALG",
           "asinc": true,
           "fecha": "2026-12-16",
-          "inicio": "09:00",
-          "fin": "11:00",
+          "inicio": "20:00",
+          "fin": "22:00",
           "estado": "programada",
-          "ventana": "en la mañana · máx. 2 h",
+          "ventana": "20:00 hrs · máx. 2 h",
           "proximaEval": true,
           "nl": 1,
           "totl": 11
@@ -2295,7 +2304,16 @@ window.PLAN_ESTUDIANTE = {
       "tipo": "T",
       "tema": "Conectivos, tablas de verdad y leyes lógicas",
       "objetivo": "Clasificar proposiciones con tablas de verdad y demostrar equivalencias con leyes lógicas, justificando cada paso.",
-      "material": [],
+      "material": [
+        {
+          "titulo": "Clase grabada",
+          "url": "https://www.dropbox.com/scl/fi/n5uc07sjmyuv869807zrk/video1758835874.mp4?rlkey=5cy3s83i2y9hmfaqkv8x8kwk3&st=xixgbqpr&dl=0"
+        },
+        {
+          "titulo": "Apuntes de la clase",
+          "url": "material/APUNTES/APUNTES_ALG_01_2026-12-15.pdf"
+        }
+      ],
       "agenda": [
         {
           "texto": "Activación: diagnóstico de lógica",
@@ -2348,10 +2366,10 @@ window.PLAN_ESTUDIANTE = {
       "linea": "ALG",
       "asinc": true,
       "fecha": "2026-12-16",
-      "inicio": "09:00",
-      "fin": "11:00",
+      "inicio": "20:00",
+      "fin": "22:00",
       "estado": "programada",
-      "ventana": "en la mañana · máx. 2 h",
+      "ventana": "20:00 hrs · máx. 2 h",
       "proximaEval": true,
       "nl": 1,
       "totl": 11
