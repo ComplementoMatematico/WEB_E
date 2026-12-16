@@ -71,6 +71,14 @@ const DOCS = [
     url: "material/APUNTES/APUNTES_CAL_01_2026-12-14.pdf"
   },
   {
+    etapa: "actual",
+    tipo: "pdf",
+    titulo: "Apuntes · Clase 01 de Álgebra",
+    descripcion: "(15-DIC) Desarrollo en clase del ejercicio 10 del Listado 1: demostraciones por método directo con divisibilidad.",
+    meta: "Álgebra · Apuntes de la clase (PDF)",
+    url: "material/APUNTES/APUNTES_ALG_01_2026-12-15.pdf"
+  },
+  {
     etapa: "anterior",
     tipo: "pdf",
     titulo: "UNIDAD01_ALG",
@@ -162,6 +170,14 @@ const DOCS = [
 
 /* ---------- 2. CLASES GRABADAS (estilo Udemy) ---------- */
 const LESSONS = [
+  {
+    etapa: "actual",
+    modulo: "Álgebra",
+    titulo: "Clase 01 de Álgebra · Leyes lógicas y método directo",
+    duracion: "00:58:52",
+    descripcion: "(15-DIC) Proposiciones, conectivos y leyes lógicas. Ejercicios 6(b), 10(a) y 10(b) del Listado 1.",
+    url: "https://www.dropbox.com/scl/fi/n5uc07sjmyuv869807zrk/video1758835874.mp4?rlkey=5cy3s83i2y9hmfaqkv8x8kwk3&st=xixgbqpr&dl=0"
+  },
   {
     etapa: "actual",
     modulo: "Cálculo",
