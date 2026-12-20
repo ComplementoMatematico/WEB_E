@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clase 02 · Métodos de demostración y cuantificadores</title>
+<link rel="stylesheet" href="motor/presentacion.css">
+<link rel="stylesheet" href="mi_estilo.css">
+<style>
+  table.data.pasos td:first-child { white-space: nowrap; }
+  .op { color: #001641; font-weight: 700; }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════════════════
+     CLASE 02 DE ÁLGEBRA (P20261214_S05) · Fernando Ramirez · Domingo 20 de diciembre · 22:00–23:00
+     (movida desde el sábado 19)
+     Álgebra · Unidad 1: Lógica y teoría de conjuntos
+     Tema: Métodos de demostración; cuantificadores y su negación
+     Ejercicios: Listado de Ejercicios N.º 1 (11, 12, 15, 16 y 17)
+     Portada, objetivo y agenda se llenan solos desde ../plan.js.
+     ═══════════════════════════════════════════════════════════════════ -->
+<main class="presentacion" data-subtitulo="Clase 02 · Métodos de demostración y cuantificadores">
+
+  <section class="slide portada"></section>
+  <section class="slide agenda"></section>
+  <section class="slide objetivo"></section>
+
+  <!-- ═══════════ ACTIVACIÓN ═══════════ -->
+  <section class="slide indice" data-actual="Activación"></section>
+
+  <section class="slide denso" data-titulo="¿Qué método usarías?" data-tiempo="5 min">
+    <p>Antes de demostrar hay que <strong>elegir el camino</strong>. Para cada afirmación, ¿por dónde partirías?</p>
+    <table class="data">
+      <thead><tr><th>Afirmación</th><th>Método</th></tr></thead>
+      <tbody>
+        <tr><td>Si $n$ es impar, entonces $8\mid(n^2-1)$.</td><td class="fragment"><strong>Directo:</strong> la hipótesis da una fórmula para $n$.</td></tr>
+        <tr><td>Si $n^2$ es par, entonces $n$ es par.</td><td class="fragment"><strong>Contrarrecíproco:</strong> de «$n^2$ par» no sale una fórmula para $n$.</td></tr>
+        <tr><td>$\sqrt2$ es irracional.</td><td class="fragment"><strong>Absurdo:</strong> «irracional» es una negación; suponemos lo contrario.</td></tr>
+        <tr><td>Para todo $n\in\mathbb N$, $n^2+n+41$ es primo.</td><td class="fragment"><strong>Contraejemplo:</strong> es falsa, basta un $n$ que falle.</td></tr>
+      </tbody>
+    </table>
+    <p class="fragment"><span class="rojo">Pista: si la hipótesis no te entrega una fórmula, prueba con la contrarrecíproca o con el absurdo.</span></p>
+  </section>
+
+  <!-- ═══════════ DESARROLLO ═══════════ -->
+  <section class="slide indice" data-actual="Desarrollo"></section>
+
+  <section class="slide denso" data-titulo="Mapa de los métodos de demostración">
+    <table class="data">
+      <thead><tr><th>Método</th><th>Qué se hace</th><th>Por qué es válido</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Directo</strong></td><td>Se supone $p$ y se llega a $q$.</td><td>Es la definición de $p\Rightarrow q$.</td></tr>
+        <tr class="fragment"><td><strong>Contrarrecíproco</strong></td><td>Se supone $\neg q$ y se llega a $\neg p$.</td><td>$p\Rightarrow q\ \equiv\ \neg q\Rightarrow\neg p$</td></tr>
+        <tr class="fragment"><td><strong>Absurdo</strong></td><td>Se supone $\neg t$ y se llega a una contradicción ($\rightarrow\!\leftarrow$).</td><td>$(\neg t\Rightarrow\text{F})\ \equiv\ t$</td></tr>
+        <tr class="fragment"><td><strong>Por casos</strong></td><td>Se prueba $r$ en cada caso que cubre todo.</td><td>$[(p\vee q)\wedge(p\Rightarrow r)\wedge(q\Rightarrow r)]\Rightarrow r$ es tautología (ej. 2(a)).</td></tr>
+        <tr class="fragment"><td><strong>Bicondicional</strong></td><td>Se prueban las dos implicaciones.</td><td>$p\Leftrightarrow q\equiv(p\Rightarrow q)\wedge(q\Rightarrow p)$</td></tr>
+        <tr class="fragment"><td><strong>Contraejemplo</strong></td><td>Se muestra un caso que falla.</td><td>$\neg\,\forall x\,P(x)\ \equiv\ \exists x\,\neg P(x)$</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="slide denso" data-titulo="Definiciones que se usan en todas las demostraciones">
+    <div class="propiedad" data-titulo="Escríbelas siempre en la línea «Hip:»">
+      <ul>
+        <li>$n$ es <strong>par</strong> $\iff\exists k\in\mathbb Z\ \text{tq}\ n=2k$.</li>
+        <li class="fragment">$n$ es <strong>impar</strong> $\iff\exists k\in\mathbb Z\ \text{tq}\ n=2k-1$.</li>
+        <li class="fragment">$a\mid b\iff\exists k\in\mathbb Z\ \text{tq}\ b=ak$ &nbsp;<small>(«$a$ divide a $b$»)</small>.</li>
+        <li class="fragment">$x\in\mathbb Q\iff\exists a,b\in\mathbb Z,\ b\neq0,\ \text{tq}\ x=\dfrac ab$.</li>
+      </ul>
+    </div>
+    <div class="observacion fragment" data-titulo="Lo que vimos en la Evaluación 1">
+      <p>Cada entero nuevo lleva <strong>su propio nombre</strong> ($k_1$, $k_2$, …) y se declara que está en $\mathbb Z$. Usar la misma $k$ para dos números distintos los obliga a ser iguales.</p>
+    </div>
+  </section>
+
+  <section class="slide denso" data-titulo="Ejercicio 11(a) · Contrarrecíproco" data-tiempo="7 min">
+    <div class="columnas" data-anchos="52,48">
+      <div>
+        <p><strong>PDQ</strong> si $n^2$ es par, entonces $n$ es par.</p>
+        <p class="fragment"><strong>Notar que</strong> «$n^2=2k$» no da una fórmula para $n$. Por <strong>contrarrecíproco</strong>, basta probar:</p>
+        <p class="fragment" style="text-align:center"><strong>si $n$ es impar, entonces $n^2$ es impar.</strong></p>
+        <p class="fragment"><strong>Demostración.</strong> <strong>Hip:</strong> $n$ impar $\iff\exists k\in\mathbb Z\ \text{tq}\ n=2k-1$.</p>
+      </div>
+      <div>
+        <table class="data pasos">
+          <tbody>
+            <tr class="fragment"><td>$n=2k-1$</td><td><span class="op">$/\,(\ )^2$</span></td></tr>
+            <tr class="fragment"><td>$\Longrightarrow\ n^2=(2k-1)^2$</td><td>cuadrado de binomio</td></tr>
+            <tr class="fragment"><td>$\Longleftrightarrow\ n^2=4k^2-4k+1$</td><td>escribir $1=2-1$</td></tr>
+            <tr class="fragment"><td>$\Longleftrightarrow\ n^2=4k^2-4k+2-1$</td><td>factor común $2$</td></tr>
+            <tr class="fragment"><td>$\Longleftrightarrow\ n^2=2\underbrace{(2k^2-2k+1)}_{k_1\,\in\,\mathbb Z}-1$</td><td>forma $2k_1-1$</td></tr>
+          </tbody>
+        </table>
+        <p class="fragment">Así $n^2$ es impar. $\ \therefore$ si $n^2$ es par, entonces $n$ es par. $\ \square$</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide denso" data-titulo="Tu turno · Ejercicio 11(b)" data-tiempo="5 min">
+    <p><strong>PDQ</strong> si $x,y\in\mathbb R$ y $x+y&gt;100$, entonces $x&gt;50$ o $y&gt;50$.</p>
+    <div class="columnas" data-anchos="50,50">
+      <div>
+        <p class="fragment"><strong>Notar que</strong> la negación de la tesis es</p>
+        <div class="fragment">$$\neg(x&gt;50\ \vee\ y&gt;50)\equiv x\le50\ \wedge\ y\le50$$</div>
+        <p class="fragment">y la negación de la hipótesis es $\ x+y\le100$.</p>
+      </div>
+      <div>
+        <p class="fragment"><strong>Demostración.</strong> <strong>Hip</strong> (contrarrecíproco):</p>
+        <div class="fragment">$$\begin{aligned}\text{(i)}\quad x&amp;\le50\\ \text{(ii)}\quad y&amp;\le50\end{aligned}$$</div>
+        <p class="fragment">Sumando (i) y (ii): $\ x+y\le100$.</p>
+        <p class="fragment">$\therefore$ si $x+y&gt;100$, entonces $x&gt;50$ o $y&gt;50$. $\ \square$</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide denso" data-titulo="Ejercicio 12(a) · √2 es irracional (planteamiento)" data-tiempo="8 min">
+    <p><strong>PDQ</strong> $\sqrt2\notin\mathbb Q$.</p>
+    <p class="fragment"><strong>Demostración.</strong> Supongamos, <strong>por contradicción</strong>, que $\sqrt2\in\mathbb Q$. Entonces existen $a,b\in\mathbb Z$, $b\neq0$, con</p>
+    <div class="fragment">$$\sqrt2=\frac ab,\qquad\text{con }\frac ab\text{ \textbf{irreducible} (}a\text{ y }b\text{ sin divisores comunes salvo }\pm1\text{).}$$</div>
+    <div class="columnas" data-anchos="50,50">
+      <div>
+        <table class="data pasos">
+          <tbody>
+            <tr class="fragment"><td>$\sqrt2=\dfrac ab$</td><td><span class="op">$/\cdot b$</span></td></tr>
+            <tr class="fragment"><td>$\Longleftrightarrow\ \sqrt2\,b=a$</td><td><span class="op">$/\,(\ )^2$</span></td></tr>
+            <tr class="fragment"><td>$\Longrightarrow\ 2b^2=a^2$</td><td>(i)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <p class="fragment"><strong>Notar que</strong> (i) dice que $a^2$ es <strong>par</strong>.</p>
+        <p class="fragment">Por el ejercicio 11(a), $a$ es par:</p>
+        <div class="fragment">$$\exists k_1\in\mathbb Z\ \text{tq}\ a=2k_1\qquad\text{(ii)}$$</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide denso" data-titulo="Ejercicio 12(a) · √2 es irracional (contradicción)">
+    <div class="columnas" data-anchos="50,50">
+      <div>
+        <p>Reemplazando (ii) en (i):</p>
+        <table class="data pasos">
+          <tbody>
+            <tr class="fragment"><td>$2b^2=(2k_1)^2$</td><td></td></tr>
+            <tr class="fragment"><td>$\Longleftrightarrow\ 2b^2=4k_1^2$</td><td><span class="op">$/:2$</span></td></tr>
+            <tr class="fragment"><td>$\Longleftrightarrow\ b^2=2k_1^2$</td><td>$b^2$ es par</td></tr>
+          </tbody>
+        </table>
+        <p class="fragment">Por el ejercicio 11(a), $b$ es par: $\ \exists k_2\in\mathbb Z\ \text{tq}\ b=2k_2$.</p>
+      </div>
+      <div>
+        <p class="fragment">Luego $2\mid a$ y $2\mid b$: <strong>ambos</strong> tienen el divisor común $2$.</p>
+        <p class="fragment">Pero supusimos que $\dfrac ab$ era irreducible. $\ \rightarrow\!\leftarrow$</p>
+        <p class="fragment">$\therefore\ \sqrt2$ es irracional. $\ \square$</p>
+        <div class="observacion fragment" data-titulo="Lo esencial del absurdo">
+          <p>La contradicción aparece con algo que <strong>nosotros mismos</strong> supusimos al inicio (la fracción irreducible). Por eso hay que escribir con cuidado la suposición.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide denso" data-titulo="Ejercicio 12(c) · Absurdo con divisibilidad" data-tiempo="4 min">
+    <p><strong>PDQ</strong> no existen $a,b\in\mathbb Z$ tales que $18a+6b=1$.</p>
+    <p class="fragment"><strong>Demostración.</strong> Supongamos, por contradicción, que existen $a,b\in\mathbb Z$ tales que $18a+6b=1$.</p>
+    <table class="data pasos">
+      <tbody>
+        <tr class="fragment"><td>$18a+6b=1$</td><td>suposición</td></tr>
+        <tr class="fragment"><td>$\Longleftrightarrow\ 6\underbrace{(3a+b)}_{k_1\,\in\,\mathbb Z}=1$</td><td>factor común $6$</td></tr>
+        <tr class="fragment"><td>$\Longrightarrow\ 6\mid1$</td><td>definición de divide</td></tr>
+      </tbody>
+    </table>
+    <p class="fragment">Pero $6\nmid1$, pues $6k_1=1\iff k_1=\frac16\notin\mathbb Z$. $\ \rightarrow\!\leftarrow$ $\quad\therefore$ no existen tales enteros. $\ \square$</p>
+  </section>
+
+  <section class="slide denso" data-titulo="Ejercicio 15 · Refutar con un contraejemplo" data-tiempo="6 min">
+    <p>Para refutar un «para todo» basta <strong>un</strong> caso que falle. Para demostrarlo no basta ningún número de ejemplos.</p>
+    <table class="data">
+      <thead><tr><th>Afirmación</th><th>Contraejemplo</th></tr></thead>
+      <tbody>
+        <tr class="fragment"><td>(a) $\forall n\in\mathbb N$: $n^2+n+41$ es primo.</td><td>$n=40$: $\ 40\cdot41+41=41^2$, no es primo. <small>(Vale para $n=1,\dots,39$.)</small></td></tr>
+        <tr class="fragment"><td>(b) Si $a\mid bc$, entonces $a\mid b$ o $a\mid c$.</td><td>$a=4$, $b=c=2$: $\ 4\mid4$, pero $4\nmid2$.</td></tr>
+        <tr class="fragment"><td>(c) La suma de dos irracionales es irracional.</td><td>$\sqrt2+(-\sqrt2)=0\in\mathbb Q$.</td></tr>
+        <tr class="fragment"><td>(d) Si $a\mid b$ y $b\mid a$, entonces $a=b$.</td><td>$a=1$, $b=-1$. <small>(Lo correcto: $|a|=|b|$.)</small></td></tr>
+      </tbody>
+    </table>
+    <p class="fragment"><strong>(e)</strong> es <strong>verdadera</strong> y se demuestra: si $b=ak_1$ y $c=bk_2$, entonces $c=a\underbrace{(k_1k_2)}_{k_3\,\in\,\mathbb Z}$, $\ \therefore\ a\mid c$. $\ \square$</p>
+  </section>
+
+  <section class="slide denso" data-titulo="Cuantificadores y su negación">
+    <div class="columnas" data-anchos="50,50">
+      <div>
+        <div class="bloque" data-titulo="Lectura">
+          <p>$\forall x\ P(x)$: «para todo $x$ se cumple $P(x)$».</p>
+          <p>$\exists x\ P(x)$: «existe al menos un $x$ que cumple $P(x)$».</p>
+        </div>
+        <div class="propiedad fragment" data-titulo="Leyes de negación">
+          $$\neg\,\forall x\ P(x)\ \equiv\ \exists x\ \neg P(x)$$
+          $$\neg\,\exists x\ P(x)\ \equiv\ \forall x\ \neg P(x)$$
+        </div>
+      </div>
+      <div>
+        <p class="fragment"><strong>Regla práctica:</strong> la negación «atraviesa» los cuantificadores de izquierda a derecha, cambiando cada uno, hasta llegar a la proposición.</p>
+        <div class="fragment">$$\neg\big(\forall x\ \exists y:\ P(x,y)\big)\equiv\exists x\ \forall y:\ \neg P(x,y)$$</div>
+        <p class="fragment">Y dentro se aplican las leyes de la clase anterior, por ejemplo:</p>
+        <div class="fragment">$$\neg(p\Rightarrow q)\equiv p\wedge\neg q,\qquad\neg(x&lt;y)\equiv x\ge y$$</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide denso" data-titulo="Ejercicio 16 · Valor de verdad y negación (universo ℝ)" data-tiempo="8 min">
+    <table class="data">
+      <thead><tr><th>Proposición</th><th>Valor y justificación</th><th>Negación</th></tr></thead>
+      <tbody>
+        <tr class="fragment"><td>(a) $\forall x\ \exists y:\ xy=1$</td><td><strong>F.</strong> Con $x=0$: $\ 0\cdot y=0\neq1$ para todo $y$.</td><td>$\exists x\ \forall y:\ xy\neq1$</td></tr>
+        <tr class="fragment"><td>(b) $\exists y\ \forall x:\ xy=y$</td><td><strong>V.</strong> Seleccionando $y=0$: $\ x\cdot0=0$ para todo $x$.</td><td>$\forall y\ \exists x:\ xy\neq y$</td></tr>
+        <tr class="fragment"><td>(c) $\forall\varepsilon&gt;0\ \exists n\in\mathbb N:\ \frac1n&lt;\varepsilon$</td><td><strong>V.</strong> Seleccionando $n&gt;\frac1\varepsilon$ (existe, $\mathbb N$ no es acotado).</td><td>$\exists\varepsilon&gt;0\ \forall n\in\mathbb N:\ \frac1n\ge\varepsilon$</td></tr>
+        <tr class="fragment"><td>(d) $\forall x\ \forall y:\ (x&lt;y\Rightarrow x^2&lt;y^2)$</td><td><strong>F.</strong> $x=-2$, $y=1$: $\ -2&lt;1$, pero $4\ge1$.</td><td>$\exists x\ \exists y:\ x&lt;y\ \wedge\ x^2\ge y^2$</td></tr>
+      </tbody>
+    </table>
+    <p class="fragment"><strong>Notar que</strong> en (d) la negación del condicional da un <strong>«y»</strong>, no otro condicional.</p>
+  </section>
+
+  <section class="slide denso" data-titulo="Ejercicio 17 · El orden de los cuantificadores importa" data-tiempo="5 min">
+    <p>Sea $P(x,y):\ x&lt;y$ en $\mathbb R$.</p>
+    <div class="columnas" data-anchos="50,50">
+      <div class="fragment">
+        <div class="bloque" data-titulo="∀x ∃y: x < y · Verdadera">
+          <p>Dado $x$, seleccionando $y=x+1$ se cumple $x&lt;x+1$.</p>
+          <p>El $y$ <strong>puede depender</strong> de $x$.</p>
+        </div>
+      </div>
+      <div class="fragment">
+        <div class="bloque" data-titulo="∃y ∀x: x < y · Falsa">
+          <p>Para cualquier $y$, tomando $x=y$ se tendría $y&lt;y$. $\ \rightarrow\!\leftarrow$</p>
+          <p>Debe servir <strong>el mismo</strong> $y$ para todos los $x$.</p>
+        </div>
+      </div>
+    </div>
+    <div class="observacion fragment" data-titulo="Conexión con Cálculo">
+      <p>En la definición de límite, $\ \forall\varepsilon&gt;0\ \exists\delta&gt;0$, el $\delta$ depende de $\varepsilon$: por eso escribimos $\delta=\min\{1,\varepsilon/5\}$. Su negación es $\ \exists\varepsilon&gt;0\ \forall\delta&gt;0\ \exists x:\ 0&lt;|x-a|&lt;\delta\ \wedge\ |f(x)-L|\ge\varepsilon$.</p>
+    </div>
+  </section>
+
+  <section class="slide denso" data-titulo="Errores típicos de certamen">
+    <table class="data">
+      <thead><tr><th>Error</th><th>Corrección</th></tr></thead>
+      <tbody>
+        <tr><td>«Probé con $n=1,2,3$ y funciona, entonces es verdad».</td><td class="fragment">Los ejemplos <strong>no demuestran</strong> un «para todo»; solo sirven para refutar.</td></tr>
+        <tr><td>Demostrar la <strong>recíproca</strong> ($q\Rightarrow p$) en vez de la contrarrecíproca.</td><td class="fragment">La que equivale a $p\Rightarrow q$ es $\neg q\Rightarrow\neg p$.</td></tr>
+        <tr><td>Negar $\forall x\ P(x)$ como $\forall x\ \neg P(x)$.</td><td class="fragment">Lo correcto es $\exists x\ \neg P(x)$.</td></tr>
+        <tr><td>Usar la misma $k$ para dos números distintos.</td><td class="fragment">Cada entero nuevo con su propio nombre: $k_1$, $k_2$, …</td></tr>
+        <tr><td>En el absurdo, no decir qué se contradice.</td><td class="fragment">Señalar la suposición que falla y cerrar con $\rightarrow\!\leftarrow$.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ── PÁGINA WEB embebida: pizarra para trabajar en vivo ── -->
+  <section class="slide sin-margen">
+    <iframe src="https://complementomatematico.github.io/pizarracomplementomatematico/"
+            data-enlace="https://complementomatematico.github.io/pizarracomplementomatematico/"
+            data-etiqueta="Abrir la pizarra"></iframe>
+  </section>
+
+  <!-- ═══════════ CIERRE ═══════════ -->
+  <section class="slide indice" data-actual="Cierre"></section>
+
+  <section class="slide centro" data-titulo="Ticket de salida" data-tiempo="5 min">
+    <div class="bloque" data-titulo="Responde en tu cuaderno">
+      <ol>
+        <li>Escribe la contrarrecíproca de: «si $3n+1$ es par, entonces $n$ es impar».</li>
+        <li>Niega sin usar $\neg$: $\ \forall x\in\mathbb R\ \exists y\in\mathbb R:\ x+y=0$. ¿Cuál es verdadera, la original o la negación?</li>
+        <li>¿Qué se supone al iniciar una demostración por absurdo de «$\sqrt3\notin\mathbb Q$»?</li>
+      </ol>
+    </div>
+    <div class="solucion fragment">
+      <p>1. Si $n$ es par, entonces $3n+1$ es impar. &nbsp;·&nbsp; 2. $\exists x\ \forall y:\ x+y\neq0$; es verdadera la original ($y=-x$). &nbsp;·&nbsp; 3. Que $\sqrt3=\frac ab$ con la fracción irreducible.</p>
+    </div>
+  </section>
+
+  <section class="slide" data-titulo="Para la próxima clase">
+    <div class="columnas" data-anchos="62,38">
+      <div>
+        <div class="bloque" data-titulo="Listado de Ejercicios N.º 1">
+          <ul>
+            <li>Resolver: <strong>12(b), 13 (por casos), 14 (bicondicional) y 17(a)</strong>.</li>
+            <li>Repasar las demostraciones de hoy escribiéndolas <strong>sin mirar</strong>.</li>
+            <li>Las indicaciones están en la última página del listado.</li>
+          </ul>
+        </div>
+        <p class="fragment">Martes 22: <strong>conjuntos: inclusión, igualdad y demostración de propiedades</strong>.<br>Miércoles 23: <strong>Evaluación 2 de Álgebra</strong> (global; énfasis en métodos de demostración, cuantificadores y conjuntos).</p>
+      </div>
+      <div style="text-align:center">
+        <div class="qr" data-url="https://complementomatematico.github.io/WEB_E/material/LISTADOS/LISTADO_01_ALGEBRA.pdf" data-etiqueta="Listado 1 (PDF)"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide final"></section>
+
+</main>
+
+<!-- Datos de la planificación (no tocar) -->
+<script src="../plan.js"></script>
+<script src="config_presentaciones.js"></script>
+<script src="motor/contexto.js"></script>
+<script src="motor/presentacion.js"></script>
+</body>
+</html>

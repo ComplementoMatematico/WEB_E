@@ -237,6 +237,18 @@ const EXTRAS = [
     url: "PRESENTACIONES/P20261214_S02.html"
   },
   {
+    etiqueta: "Presentación",
+    titulo: "Clase 02 de Cálculo · Demostraciones ε-δ y álgebra de límites",
+    descripcion: "(20-DIC) Límites no lineales acotando con δ ≤ 1, álgebra de límites y el límite notable sen x / x. Ejercicios 8, 9, 13, 14 y 15 del Listado 1.",
+    url: "PRESENTACIONES/P20261214_S04.html"
+  },
+  {
+    etiqueta: "Presentación",
+    titulo: "Clase 02 de Álgebra · Métodos de demostración y cuantificadores",
+    descripcion: "(20-DIC) Contrarrecíproco, absurdo, contraejemplos y negación de cuantificadores. Ejercicios 11, 12, 15, 16 y 17 del Listado 1.",
+    url: "PRESENTACIONES/P20261214_S05.html"
+  },
+  {
     etiqueta: "Práctica",
     titulo: "Ejercicios interactivos",
     descripcion: "Ejercitación interactiva (Pronto).",

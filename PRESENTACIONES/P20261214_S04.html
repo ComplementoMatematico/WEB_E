@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clase 02 · Demostraciones ε-δ y álgebra de límites</title>
+<link rel="stylesheet" href="motor/presentacion.css">
+<link rel="stylesheet" href="mi_estilo.css">
+<style>
+  .acota { font-size: 21px; }
+  table.num { border-collapse: collapse; margin: 6px auto; font-size: 19px; }
+  table.num td, table.num th { border: 1px solid #c9cfdc; padding: 4px 12px; text-align: center; }
+  table.num th { background: #001641; color: #fff; font-weight: 600; }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════════════════
+     CLASE 02 DE CÁLCULO (P20261214_S04) · Fernando Ramirez · Domingo 20 de diciembre · 21:00–22:00
+     (movida desde el sábado 19)
+     Cálculo Diferencial e Integral · Unidad 1: Límites por definición (ε-δ)
+     Tema: Demostraciones ε-δ y álgebra de límites
+     Ejercicios: Listado de Ejercicios N.º 1 (8, 9, 13, 14 y 15)
+     Portada, objetivo y agenda se llenan solos desde ../plan.js.
+     ═══════════════════════════════════════════════════════════════════ -->
+<main class="presentacion" data-subtitulo="Clase 02 · Demostraciones ε-δ y álgebra de límites">
+
+  <section class="slide portada"></section>
+  <section class="slide agenda"></section>
+  <section class="slide objetivo"></section>
+
+  <!-- ═══════════ ACTIVACIÓN ═══════════ -->
+  <section class="slide indice" data-actual="Activación"></section>
+
+  <section class="slide denso" data-titulo="Recordemos · Ejercicio 7(b)" data-tiempo="5 min">
+    <div class="columnas" data-anchos="50,50">
+      <div>
+        <p><strong>PDQ</strong> $\ \displaystyle\lim_{x\to1}(5-4x)=1$.</p>
+        <p class="fragment"><strong>Demostración:</strong> por $\varepsilon$-$\delta$,<br>$\forall\varepsilon&gt;0\ \exists\delta&gt;0:\ 0&lt;|x-1|&lt;\delta\Rightarrow|f(x)-1|&lt;\varepsilon$.</p>
+        <div class="fragment">
+          <p><strong>(i)</strong></p>
+          $$\begin{aligned}|f(x)-1|&amp;=|5-4x-1|\\ &amp;=|4-4x|\\ &amp;=|-4(x-1)|\\ &amp;=|-4|\,|x-1|\\ &amp;=4\,|x-1|&lt;4\delta\end{aligned}$$
+        </div>
+      </div>
+      <div>
+        <p class="fragment"><strong>Notar que</strong> basta $4\delta\le\varepsilon\Rightarrow\delta\le\dfrac{\varepsilon}{4}$.</p>
+        <p class="fragment"><strong>Seleccionando</strong> $\ \delta\in\left(0,\dfrac{\varepsilon}{4}\right]$.</p>
+        <p class="fragment">$\therefore$ <strong>Si</strong> $\delta=\dfrac{\varepsilon}{4}$ <strong>se garantiza que</strong> $\displaystyle\lim_{x\to1}(5-4x)=1$. $\ \square$</p>
+        <div class="observacion fragment" data-titulo="Ojo">
+          <p>$\delta$ debe <strong>achicar</strong> el error: con $\delta=2\varepsilon$ quedaría $|f(x)-1|&lt;4\cdot2\varepsilon=8\varepsilon$, que <span class="rojo">no es</span> $&lt;\varepsilon$.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-titulo="¿Y si la función no es lineal?">
+    <p>En $\displaystyle\lim_{x\to2}x^2=4$:</p>
+    <div class="fragment">$$|x^2-4|=|x-2|\,\underbrace{|x+2|}_{\text{depende de }x}$$</div>
+    <p class="fragment">El factor que acompaña a $|x-a|$ <span class="rojo">ya no es una constante</span>. No podemos escribir «$=k\,|x-2|$».</p>
+    <div class="propiedad fragment" data-titulo="Idea clave: acotar ese factor">
+      <p>Como $x$ está cerca de $2$, primero pedimos $\delta\le1$. Así $x$ vive en un intervalo fijo y el factor queda <strong>acotado por una constante</strong> $M$:</p>
+      <p style="text-align:center">$|x+2|&lt;M\quad\Longrightarrow\quad|f(x)-L|&lt;M\,|x-a|&lt;M\delta$</p>
+    </div>
+  </section>
+
+  <!-- ═══════════ DESARROLLO ═══════════ -->
+  <section class="slide indice" data-actual="Desarrollo"></section>
+
+  <section class="slide denso" data-titulo="Método para límites no lineales">
+    <div class="bloque" data-titulo="Los pasos que usaremos en los ejercicios 8 y 9">
+      <ol>
+        <li><strong>PDQ</strong> y la definición: $\ \forall\varepsilon&gt;0\ \exists\delta&gt;0:\ 0&lt;|x-a|&lt;\delta\Rightarrow|f(x)-L|&lt;\varepsilon$.</li>
+        <li class="fragment"><strong>(i)</strong> Factorizar: $\ |f(x)-L|=|x-a|\,|g(x)|$.</li>
+        <li class="fragment"><strong>(ii)</strong> <strong>Notar que</strong> si $\delta\le1$, entonces $a-1&lt;x&lt;a+1$ y se obtiene una cota $|g(x)|&lt;M$.</li>
+        <li class="fragment">Juntar: $\ |f(x)-L|&lt;M\,|x-a|&lt;M\delta\le\varepsilon\ $ si $\ \delta\le\dfrac{\varepsilon}{M}$.</li>
+        <li class="fragment"><strong>Seleccionando</strong> $\ \delta\in\left(0,\ \min\left\{1,\dfrac{\varepsilon}{M}\right\}\right]$ se cumplen <strong>las dos</strong> condiciones.</li>
+        <li class="fragment">$\therefore$ <strong>Si</strong> $\delta=\min\left\{1,\dfrac{\varepsilon}{M}\right\}$ <strong>se garantiza que</strong> $\displaystyle\lim_{x\to a}f(x)=L$. $\ \square$</li>
+      </ol>
+    </div>
+    <p class="fragment"><span class="rojo">¿Por qué el mínimo? Porque $\delta$ debe ser $\le1$ (para que valga la cota) y $\le\varepsilon/M$ (para cerrar la desigualdad) al mismo tiempo.</span></p>
+  </section>
+
+  <section class="slide denso" data-titulo="Ejercicio 8(a) · lím x² = 4 cuando x → 2" data-tiempo="7 min">
+    <div class="columnas" data-anchos="50,50">
+      <div>
+        <p><strong>PDQ</strong> $\ \displaystyle\lim_{x\to2}x^2=4$.</p>
+        <p class="fragment"><strong>Demostración:</strong> por $\varepsilon$-$\delta$,<br>$\forall\varepsilon&gt;0\ \exists\delta&gt;0:\ 0&lt;|x-2|&lt;\delta\Rightarrow|x^2-4|&lt;\varepsilon$.</p>
+        <div class="fragment">
+          <p><strong>(i)</strong></p>
+          $$\begin{aligned}|f(x)-4|&amp;=|x^2-4|\\ &amp;=|(x-2)(x+2)|\\ &amp;=|x-2|\,|x+2|\end{aligned}$$
+        </div>
+        <div class="fragment">
+          <p><strong>(ii)</strong> <strong>Notar que</strong> si $\delta\le1$:</p>
+          $$\begin{aligned}|x-2|&lt;1&amp;\Longleftrightarrow\ 1&lt;x&lt;3\quad /+2\\ &amp;\Longleftrightarrow\ 3&lt;x+2&lt;5\\ &amp;\Longrightarrow\ |x+2|&lt;5\end{aligned}$$
+        </div>
+      </div>
+      <div>
+        <div class="fragment">
+          <p>Reemplazando (ii) en (i):</p>
+          $$|f(x)-4|=|x-2|\,|x+2|&lt;5\,|x-2|&lt;5\delta$$
+        </div>
+        <p class="fragment"><strong>Notar que</strong> basta $5\delta\le\varepsilon\Rightarrow\delta\le\dfrac{\varepsilon}{5}$.</p>
+        <p class="fragment"><strong>Seleccionando</strong> $\ \delta\in\left(0,\ \min\left\{1,\dfrac{\varepsilon}{5}\right\}\right]$:</p>
+        <div class="fragment">$$|f(x)-4|&lt;5\delta\le5\cdot\frac{\varepsilon}{5}=\varepsilon$$</div>
+        <p class="fragment">$\therefore$ <strong>Si</strong> $\delta=\min\left\{1,\dfrac{\varepsilon}{5}\right\}$ <strong>se garantiza que</strong> $\displaystyle\lim_{x\to2}x^2=4$. $\ \square$</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide denso" data-titulo="Ejercicio 8(b) · lím (x² + x) = 2 cuando x → 1" data-tiempo="6 min">
+    <div class="columnas" data-anchos="50,50">
+      <div>
+        <p><strong>PDQ</strong> $\ \displaystyle\lim_{x\to1}\left(x^2+x\right)=2$.</p>
+        <p class="fragment"><strong>Demostración:</strong> por $\varepsilon$-$\delta$,<br>$\forall\varepsilon&gt;0\ \exists\delta&gt;0:\ 0&lt;|x-1|&lt;\delta\Rightarrow|x^2+x-2|&lt;\varepsilon$.</p>
+        <div class="fragment">
+          <p><strong>(i)</strong></p>
+          $$\begin{aligned}|f(x)-2|&amp;=|x^2+x-2|\\ &amp;=|(x-1)(x+2)|\\ &amp;=|x-1|\,|x+2|\end{aligned}$$
+        </div>
+        <p class="fragment"><small>Para factorizar: $x=1$ es raíz de $x^2+x-2$, así que $(x-1)$ es factor.</small></p>
+      </div>
+      <div>
+        <div class="fragment">
+          <p><strong>(ii)</strong> <strong>Notar que</strong> si $\delta\le1$:</p>
+          $$\begin{aligned}|x-1|&lt;1&amp;\Longleftrightarrow\ 0&lt;x&lt;2\quad /+2\\ &amp;\Longleftrightarrow\ 2&lt;x+2&lt;4\\ &amp;\Longrightarrow\ |x+2|&lt;4\end{aligned}$$
+        </div>
+        <div class="fragment">$$|f(x)-2|&lt;4\,|x-1|&lt;4\delta$$</div>
+        <p class="fragment"><strong>Seleccionando</strong> $\ \delta\in\left(0,\ \min\left\{1,\dfrac{\varepsilon}{4}\right\}\right]$, se tiene $|f(x)-2|&lt;4\cdot\dfrac{\varepsilon}{4}=\varepsilon$.</p>
+        <p class="fragment">$\therefore$ <strong>Si</strong> $\delta=\min\left\{1,\dfrac{\varepsilon}{4}\right\}$ <strong>se garantiza que</strong> $\displaystyle\lim_{x\to1}\left(x^2+x\right)=2$. $\ \square$</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide denso" data-titulo="Tu turno · Ejercicio 8(c)" data-tiempo="6 min">
+    <p><strong>PDQ</strong> $\ \displaystyle\lim_{x\to3}\left(x^2-2x\right)=3$. &nbsp;Completa los pasos en tu cuaderno antes de mirar.</p>
+    <div class="columnas" data-anchos="50,50">
+      <div>
+        <div class="fragment">
+          <p><strong>(i)</strong></p>
+          $$\begin{aligned}|f(x)-3|&amp;=|x^2-2x-3|\\ &amp;=|(x-3)(x+1)|\\ &amp;=|x-3|\,|x+1|\end{aligned}$$
+        </div>
+        <div class="fragment">
+          <p><strong>(ii)</strong> <strong>Notar que</strong> si $\delta\le1$:</p>
+          $$\begin{aligned}|x-3|&lt;1&amp;\Longleftrightarrow\ 2&lt;x&lt;4\quad /+1\\ &amp;\Longleftrightarrow\ 3&lt;x+1&lt;5\\ &amp;\Longrightarrow\ |x+1|&lt;5\end{aligned}$$
+        </div>
+      </div>
+      <div>
+        <div class="fragment">$$|f(x)-3|&lt;5\,|x-3|&lt;5\delta$$</div>
+        <p class="fragment"><strong>Seleccionando</strong> $\ \delta\in\left(0,\ \min\left\{1,\dfrac{\varepsilon}{5}\right\}\right]$.</p>
+        <p class="fragment">$\therefore$ <strong>Si</strong> $\delta=\min\left\{1,\dfrac{\varepsilon}{5}\right\}$ <strong>se garantiza que</strong> $\displaystyle\lim_{x\to3}\left(x^2-2x\right)=3$. $\ \square$</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide denso" data-titulo="Ejercicio 9 · lím √x = 2 cuando x → 4" data-tiempo="6 min">
+    <div class="columnas" data-anchos="50,50">
+      <div>
+        <p><strong>PDQ</strong> $\ \displaystyle\lim_{x\to4}\sqrt{x}=2$.</p>
+        <p class="fragment"><strong>Demostración:</strong> por $\varepsilon$-$\delta$,<br>$\forall\varepsilon&gt;0\ \exists\delta&gt;0:\ 0&lt;|x-4|&lt;\delta\Rightarrow|\sqrt x-2|&lt;\varepsilon$.</p>
+        <div class="fragment">
+          <p><strong>(i)</strong> Racionalizando:</p>
+          $$\begin{aligned}|\sqrt x-2|&amp;=\left|\frac{(\sqrt x-2)(\sqrt x+2)}{\sqrt x+2}\right|\\ &amp;=\frac{|x-4|}{\sqrt x+2}\end{aligned}$$
+        </div>
+      </div>
+      <div>
+        <div class="fragment">
+          <p><strong>(ii)</strong> <strong>Notar que</strong> $\sqrt x\ge0$, luego $\sqrt x+2\ge2$ y</p>
+          $$\frac{1}{\sqrt x+2}\le\frac12\ \Longrightarrow\ |\sqrt x-2|\le\frac{|x-4|}{2}&lt;\frac{\delta}{2}$$
+        </div>
+        <p class="fragment"><strong>Notar que</strong> además necesitamos $x\ge0$: si $\delta\le4$, entonces $0&lt;x&lt;8$.</p>
+        <p class="fragment"><strong>Seleccionando</strong> $\ \delta\in\big(0,\ \min\{4,\ 2\varepsilon\}\big]$, se tiene $|\sqrt x-2|&lt;\dfrac{2\varepsilon}{2}=\varepsilon$.</p>
+        <p class="fragment">$\therefore$ <strong>Si</strong> $\delta=\min\{4,\,2\varepsilon\}$ <strong>se garantiza que</strong> $\displaystyle\lim_{x\to4}\sqrt x=2$. $\ \square$</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide denso" data-titulo="Álgebra de límites">
+    <p>Si $\displaystyle\lim_{x\to a}f(x)=L$ y $\displaystyle\lim_{x\to a}g(x)=M$, entonces:</p>
+    <table class="data">
+      <thead><tr><th>Propiedad</th><th>Enunciado</th></tr></thead>
+      <tbody>
+        <tr><td>Constante y múltiplo</td><td>$\displaystyle\lim_{x\to a}c=c$, $\quad\displaystyle\lim_{x\to a}c\,f(x)=c\,L$</td></tr>
+        <tr class="fragment"><td>Suma y resta</td><td>$\displaystyle\lim_{x\to a}\big[f(x)\pm g(x)\big]=L\pm M$</td></tr>
+        <tr class="fragment"><td>Producto</td><td>$\displaystyle\lim_{x\to a}f(x)\,g(x)=L\,M$</td></tr>
+        <tr class="fragment"><td>Cociente</td><td>$\displaystyle\lim_{x\to a}\frac{f(x)}{g(x)}=\frac{L}{M}$, <span class="rojo">si $M\neq0$</span></td></tr>
+        <tr class="fragment"><td>Potencia y raíz</td><td>$\displaystyle\lim_{x\to a}f(x)^n=L^n$, $\quad\displaystyle\lim_{x\to a}\sqrt[n]{f(x)}=\sqrt[n]{L}$ <span class="rojo">(si $n$ es par, $L\ge0$)</span></td></tr>
+      </tbody>
+    </table>
+    <p class="fragment"><strong>Consecuencia:</strong> si $p$ es un polinomio, $\displaystyle\lim_{x\to a}p(x)=p(a)$. Se puede <strong>sustituir</strong>, pero siempre <strong>nombrando la propiedad</strong>.</p>
+  </section>
+
+  <section class="slide denso" data-titulo="Ejercicio 13 · Si lím f = 3 y lím g = −2" data-tiempo="5 min">
+    <div class="columnas" data-anchos="50,50">
+      <div>
+        <p><strong>(a)</strong></p>
+        <div class="fragment">$$\begin{aligned}\lim_{x\to a}\big[2f(x)-5g(x)\big]&amp;=2\lim_{x\to a}f(x)-5\lim_{x\to a}g(x)\\ &amp;=2(3)-5(-2)=16\end{aligned}$$</div>
+        <p class="fragment"><small>[resta y múltiplo]</small></p>
+        <p class="fragment"><strong>(b)</strong> $\ \displaystyle\lim_{x\to a}f(x)\,g(x)=3\cdot(-2)=-6$ <small>[producto]</small></p>
+      </div>
+      <div>
+        <p class="fragment"><strong>(c)</strong> <strong>Notar que</strong> $\displaystyle\lim_{x\to a}\big(g(x)-1\big)=-3\neq0$, así que vale el cociente:</p>
+        <div class="fragment">$$\lim_{x\to a}\frac{f(x)^2+1}{g(x)-1}=\frac{3^2+1}{-2-1}=-\frac{10}{3}$$</div>
+        <p class="fragment"><strong>(d)</strong> <strong>Notar que</strong> $\displaystyle\lim_{x\to a}\big(f(x)-g(x)\big)=5\ge0$:</p>
+        <div class="fragment">$$\lim_{x\to a}\sqrt{f(x)-g(x)}=\sqrt{3-(-2)}=\sqrt5$$</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide denso" data-titulo="Ejercicio 14 · Calcular justificando" data-tiempo="5 min">
+    <div class="columnas" data-anchos="50,50">
+      <div>
+        <p><strong>(a)</strong> $\ \displaystyle\lim_{x\to2}\left(3x^3-2x+1\right)=3(8)-4+1=21$ <small>[polinomio]</small></p>
+        <p class="fragment"><strong>(b)</strong> El denominador tiende a $-1-2=-3\neq0$:</p>
+        <div class="fragment">$$\lim_{x\to-1}\frac{x^2+3x}{x-2}=\frac{1-3}{-3}=\frac23$$</div>
+        <p class="fragment"><strong>(c)</strong> $x^2+9\to25\ge0$ y $x-1\to3\neq0$:</p>
+        <div class="fragment">$$\lim_{x\to4}\frac{\sqrt{x^2+9}}{x-1}=\frac{\sqrt{25}}{3}=\frac53$$</div>
+      </div>
+      <div>
+        <p class="fragment"><strong>(d)</strong> $\ \displaystyle\lim_{x\to\pi}x\cos x=\pi\cdot\cos\pi=-\pi$ <small>[producto; $\cos$ es continua]</small></p>
+        <p class="fragment"><strong>(e)</strong> Primero el interior, luego la potencia:</p>
+        <div class="fragment">$$\lim_{x\to2}\Big[\left(x^2+1\right)(3-x)\Big]^3=\big[(5)(1)\big]^3=125$$</div>
+        <div class="observacion fragment" data-titulo="Redacción">
+          <p>Sustituir está bien, pero escribe <strong>qué propiedad</strong> lo permite y <strong>verifica</strong> que el denominador no tienda a $0$.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide denso" data-titulo="El límite notable sen x / x">
+    <div class="columnas" data-anchos="48,52">
+      <div>
+        <p>Al sustituir $x=0$ queda $\dfrac00$: <span class="rojo">indeterminado</span>. Miremos valores cercanos (en radianes):</p>
+        <table class="num">
+          <tr><th>$x$</th><th>$\dfrac{\operatorname{sen}x}{x}$</th></tr>
+          <tr><td>$\pm0{,}5$</td><td>$0{,}95885$</td></tr>
+          <tr><td>$\pm0{,}1$</td><td>$0{,}99833$</td></tr>
+          <tr><td>$\pm0{,}01$</td><td>$0{,}99998$</td></tr>
+        </table>
+      </div>
+      <div>
+        <div class="propiedad fragment" data-titulo="Límite notable">
+          $$\lim_{x\to0}\frac{\operatorname{sen}x}{x}=1$$
+          <p>Se demuestra con el teorema del sándwich (ejercicio 17).</p>
+        </div>
+        <div class="bloque fragment" data-titulo="Cómo se usa">
+          <p>Si $u\to0$, entonces $\displaystyle\lim\frac{\operatorname{sen}u}{u}=1$. Hay que <strong>fabricar</strong> el mismo argumento arriba y abajo:</p>
+          $$\frac{\operatorname{sen}(5x)}{x}=5\cdot\frac{\operatorname{sen}(5x)}{5x}$$
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide denso" data-titulo="Ejercicio 15 · Usando sen x / x → 1" data-tiempo="8 min">
+    <div class="columnas" data-anchos="50,50">
+      <div>
+        <p><strong>(a)</strong></p>
+        <div class="fragment">$$\lim_{x\to0}\frac{\operatorname{sen}(5x)}{x}=\lim_{x\to0}5\cdot\frac{\operatorname{sen}(5x)}{5x}=5\cdot1=5$$</div>
+        <p class="fragment"><strong>(b)</strong></p>
+        <div class="fragment">$$\lim_{x\to0}\frac{\operatorname{sen}(3x)}{\operatorname{sen}(7x)}=\lim_{x\to0}\frac{3\cdot\frac{\operatorname{sen}(3x)}{3x}}{7\cdot\frac{\operatorname{sen}(7x)}{7x}}=\frac{3\cdot1}{7\cdot1}=\frac37$$</div>
+        <p class="fragment"><strong>(c)</strong></p>
+        <div class="fragment">$$\lim_{x\to0}\frac{\tan x}{x}=\lim_{x\to0}\frac{\operatorname{sen}x}{x}\cdot\frac{1}{\cos x}=1\cdot\frac11=1$$</div>
+      </div>
+      <div>
+        <p class="fragment"><strong>(d)</strong> Multiplicando por el conjugado:</p>
+        <div class="fragment">$$\begin{aligned}\lim_{x\to0}\frac{1-\cos x}{x^2}&amp;=\lim_{x\to0}\frac{1-\cos^2x}{x^2(1+\cos x)}\\ &amp;=\lim_{x\to0}\left(\frac{\operatorname{sen}x}{x}\right)^2\cdot\frac{1}{1+\cos x}=1\cdot\frac12=\frac12\end{aligned}$$</div>
+        <p class="fragment"><strong>(e)</strong> $\ \displaystyle\lim_{x\to0}\frac{x}{\operatorname{sen}(4x)}=\lim_{x\to0}\frac14\cdot\frac{4x}{\operatorname{sen}(4x)}=\frac14$</p>
+        <p class="fragment"><strong>(f)</strong> $\ \displaystyle\lim_{x\to0}\frac{\operatorname{sen}^2(2x)}{x^2}=\lim_{x\to0}4\left(\frac{\operatorname{sen}(2x)}{2x}\right)^2=4$</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide denso" data-titulo="Lo que nos deja esta clase">
+    <div class="propiedad" data-titulo="Demostraciones ε-δ">
+      <p>Lineal: $\ \delta=\dfrac{\varepsilon}{|m|}$. &nbsp;&nbsp; No lineal: factorizar, <strong>acotar con $\delta\le1$</strong> y elegir $\ \delta=\min\left\{1,\dfrac{\varepsilon}{M}\right\}$.</p>
+    </div>
+    <div class="propiedad fragment" data-titulo="Cálculo de límites">
+      <p>Álgebra de límites (nombrando cada propiedad) y, para $\dfrac00$ trigonométricos, fabricar $\dfrac{\operatorname{sen}u}{u}$ con $u\to0$.</p>
+    </div>
+    <div class="observacion fragment" data-titulo="Error frecuente en certámenes">
+      <p>Escribir $\dfrac{\operatorname{sen}(5x)}{x}=\operatorname{sen}5$ o «simplificar» la $x$ dentro del seno: el seno <span class="rojo">no es una multiplicación</span>.</p>
+    </div>
+  </section>
+
+  <!-- ── PÁGINA WEB embebida: pizarra para trabajar en vivo ── -->
+  <section class="slide sin-margen">
+    <iframe src="https://complementomatematico.github.io/pizarracomplementomatematico/"
+            data-enlace="https://complementomatematico.github.io/pizarracomplementomatematico/"
+            data-etiqueta="Abrir la pizarra"></iframe>
+  </section>
+
+  <!-- ═══════════ CIERRE ═══════════ -->
+  <section class="slide indice" data-actual="Cierre"></section>
+
+  <section class="slide centro" data-titulo="Ticket de salida" data-tiempo="5 min">
+    <div class="bloque" data-titulo="Responde en tu cuaderno">
+      <ol>
+        <li>Para $\displaystyle\lim_{x\to1}x^2=1$, ¿qué cota $M$ tiene $|x+1|$ si $\delta\le1$? ¿Qué $\delta$ sirve?</li>
+        <li>Calcula $\displaystyle\lim_{x\to0}\frac{\operatorname{sen}(2x)}{3x}$.</li>
+        <li>Si $\displaystyle\lim_{x\to a}f(x)=4$ y $\displaystyle\lim_{x\to a}g(x)=0$, ¿se puede usar la propiedad del cociente para $\dfrac{f}{g}$? ¿Por qué?</li>
+      </ol>
+    </div>
+    <div class="solucion fragment">
+      <p>1. $0&lt;x&lt;2\Rightarrow|x+1|&lt;3$; $\ \delta=\min\{1,\varepsilon/3\}$. &nbsp;·&nbsp; 2. $\frac23$. &nbsp;·&nbsp; 3. No: el límite del denominador es $0$.</p>
+    </div>
+  </section>
+
+  <section class="slide" data-titulo="Para la próxima clase">
+    <div class="columnas" data-anchos="62,38">
+      <div>
+        <div class="bloque" data-titulo="Listado de Ejercicios N.º 1">
+          <ul>
+            <li>Resolver: <strong>8 completo, 9, 11, 13, 14 y 15</strong>.</li>
+            <li>Desafíos: <strong>12</strong> (unicidad del límite) y <strong>16</strong> (teorema del sándwich).</li>
+            <li>Las respuestas están en la última página del listado.</li>
+          </ul>
+        </div>
+        <p class="fragment">Martes 22: <strong>Evaluación 1 de Cálculo</strong> (asincrónica, máx. 2 h): límites ε-δ y álgebra de límites.<br>Lunes 21: <strong>indeterminaciones 0/0 e ∞/∞</strong> (clase 3).</p>
+      </div>
+      <div style="text-align:center">
+        <div class="qr" data-url="https://complementomatematico.github.io/WEB_E/material/LISTADOS/LISTADO_01_CALCULO.pdf" data-etiqueta="Listado 1 (PDF)"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide final"></section>
+
+</main>
+
+<!-- Datos de la planificación (no tocar) -->
+<script src="../plan.js"></script>
+<script src="config_presentaciones.js"></script>
+<script src="motor/contexto.js"></script>
+<script src="motor/presentacion.js"></script>
+</body>
+</html>

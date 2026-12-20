@@ -1,7 +1,7 @@
-/* Generado por la Planificación General el 2026-12-15 23:11.
+/* Generado por la Planificación General el 2026-12-20 20:53.
    NO editar a mano: se reescribe al publicar. */
 window.PLAN_ESTUDIANTE = {
-  "generado": "2026-12-15T23:11",
+  "generado": "2026-12-20T20:53",
   "estudiante": {
     "nombre": "Fernando Ramirez",
     "asignatura": "2° año Ingeniería en Informática"
@@ -549,7 +549,7 @@ window.PLAN_ESTUDIANTE = {
           "fecha": "2026-12-15",
           "inicio": "21:00",
           "fin": "22:00",
-          "estado": "proxima",
+          "estado": "por_confirmar",
           "nl": 1,
           "totl": 22
         },
@@ -569,9 +569,9 @@ window.PLAN_ESTUDIANTE = {
           "fecha": "2026-12-16",
           "inicio": "20:00",
           "fin": "22:00",
-          "estado": "programada",
+          "estado": "realizada",
           "ventana": "20:00 hrs · máx. 2 h",
-          "proximaEval": true,
+          "proximaEval": false,
           "nl": 1,
           "totl": 11
         },
@@ -582,16 +582,45 @@ window.PLAN_ESTUDIANTE = {
           "tema": "Demostraciones ε-δ y álgebra de límites",
           "objetivo": "Demostrar límites con ε-δ y calcular límites con sus propiedades y el límite notable sen x / x.",
           "material": [],
-          "agenda": [],
-          "archivo": "",
+          "agenda": [
+            {
+              "texto": "Activación: repaso del ejercicio 7(b)",
+              "min": 5
+            },
+            {
+              "texto": "Método para límites no lineales: acotar con δ ≤ 1",
+              "min": 5
+            },
+            {
+              "texto": "Ejercicios 8(a), 8(b) y 8(c) (tu turno)",
+              "min": 19
+            },
+            {
+              "texto": "Ejercicio 9: raíz cuadrada",
+              "min": 6
+            },
+            {
+              "texto": "Álgebra de límites: ejercicios 13 y 14",
+              "min": 10
+            },
+            {
+              "texto": "Límite notable sen x / x: ejercicio 15",
+              "min": 10
+            },
+            {
+              "texto": "Cierre y ticket de salida",
+              "min": 5
+            }
+          ],
+          "archivo": "P20261214_S04",
           "guia": false,
-          "pres": false,
+          "pres": true,
           "linea": "CAL",
           "asinc": false,
-          "fecha": "2026-12-19",
+          "fecha": "2026-12-20",
           "inicio": "21:00",
           "fin": "22:00",
-          "estado": "programada",
+          "estado": "proxima",
           "nl": 2,
           "totl": 22
         },
@@ -602,13 +631,42 @@ window.PLAN_ESTUDIANTE = {
           "tema": "Métodos de demostración; cuantificadores y su negación",
           "objetivo": "Demostrar por método directo, contrarrecíproco y absurdo, refutar con contraejemplos y negar enunciados cuantificados.",
           "material": [],
-          "agenda": [],
-          "archivo": "",
+          "agenda": [
+            {
+              "texto": "Activación: ¿qué método usarías?",
+              "min": 4
+            },
+            {
+              "texto": "Mapa de métodos y definiciones (par, impar, divide)",
+              "min": 6
+            },
+            {
+              "texto": "Contrarrecíproco: ejercicio 11 (a y b)",
+              "min": 11
+            },
+            {
+              "texto": "Absurdo: ejercicio 12 (a y c)",
+              "min": 12
+            },
+            {
+              "texto": "Contraejemplos: ejercicio 15",
+              "min": 6
+            },
+            {
+              "texto": "Cuantificadores y su negación: ejercicios 16 y 17",
+              "min": 16
+            },
+            {
+              "texto": "Cierre y ticket de salida",
+              "min": 5
+            }
+          ],
+          "archivo": "P20261214_S05",
           "guia": false,
-          "pres": false,
+          "pres": true,
           "linea": "ALG",
           "asinc": false,
-          "fecha": "2026-12-19",
+          "fecha": "2026-12-20",
           "inicio": "22:00",
           "fin": "23:00",
           "estado": "programada",
@@ -617,28 +675,6 @@ window.PLAN_ESTUDIANTE = {
         },
         {
           "n": 6,
-          "unidad": "C1",
-          "tipo": "EV",
-          "tema": "Evaluación 1 · Límites por definición ε-δ y álgebra de límites",
-          "objetivo": "Demostrar y calcular límites (clases 1 y 2 de Cálculo).",
-          "material": [],
-          "agenda": [],
-          "archivo": "",
-          "guia": false,
-          "pres": false,
-          "linea": "CAL",
-          "asinc": true,
-          "fecha": "2026-12-20",
-          "inicio": "10:00",
-          "fin": "12:00",
-          "estado": "programada",
-          "ventana": "durante el día · máx. 2 h",
-          "proximaEval": false,
-          "nl": 1,
-          "totl": 11
-        },
-        {
-          "n": 7,
           "unidad": "C2",
           "tipo": "T",
           "tema": "Indeterminaciones 0/0 e ∞/∞: factorización y racionalización",
@@ -656,6 +692,28 @@ window.PLAN_ESTUDIANTE = {
           "estado": "programada",
           "nl": 3,
           "totl": 22
+        },
+        {
+          "n": 7,
+          "unidad": "C1",
+          "tipo": "EV",
+          "tema": "Evaluación 1 · Límites por definición ε-δ y álgebra de límites",
+          "objetivo": "Demostrar y calcular límites (clases 1 y 2 de Cálculo).",
+          "material": [],
+          "agenda": [],
+          "archivo": "",
+          "guia": false,
+          "pres": false,
+          "linea": "CAL",
+          "asinc": true,
+          "fecha": "2026-12-22",
+          "inicio": "10:00",
+          "fin": "12:00",
+          "estado": "programada",
+          "ventana": "durante el día · máx. 2 h",
+          "proximaEval": true,
+          "nl": 1,
+          "totl": 11
         },
         {
           "n": 8,
@@ -2349,7 +2407,7 @@ window.PLAN_ESTUDIANTE = {
       "fecha": "2026-12-15",
       "inicio": "21:00",
       "fin": "22:00",
-      "estado": "proxima",
+      "estado": "por_confirmar",
       "nl": 1,
       "totl": 22
     },
@@ -2369,9 +2427,9 @@ window.PLAN_ESTUDIANTE = {
       "fecha": "2026-12-16",
       "inicio": "20:00",
       "fin": "22:00",
-      "estado": "programada",
+      "estado": "realizada",
       "ventana": "20:00 hrs · máx. 2 h",
-      "proximaEval": true,
+      "proximaEval": false,
       "nl": 1,
       "totl": 11
     },
@@ -2382,16 +2440,45 @@ window.PLAN_ESTUDIANTE = {
       "tema": "Demostraciones ε-δ y álgebra de límites",
       "objetivo": "Demostrar límites con ε-δ y calcular límites con sus propiedades y el límite notable sen x / x.",
       "material": [],
-      "agenda": [],
-      "archivo": "",
+      "agenda": [
+        {
+          "texto": "Activación: repaso del ejercicio 7(b)",
+          "min": 5
+        },
+        {
+          "texto": "Método para límites no lineales: acotar con δ ≤ 1",
+          "min": 5
+        },
+        {
+          "texto": "Ejercicios 8(a), 8(b) y 8(c) (tu turno)",
+          "min": 19
+        },
+        {
+          "texto": "Ejercicio 9: raíz cuadrada",
+          "min": 6
+        },
+        {
+          "texto": "Álgebra de límites: ejercicios 13 y 14",
+          "min": 10
+        },
+        {
+          "texto": "Límite notable sen x / x: ejercicio 15",
+          "min": 10
+        },
+        {
+          "texto": "Cierre y ticket de salida",
+          "min": 5
+        }
+      ],
+      "archivo": "P20261214_S04",
       "guia": false,
-      "pres": false,
+      "pres": true,
       "linea": "CAL",
       "asinc": false,
-      "fecha": "2026-12-19",
+      "fecha": "2026-12-20",
       "inicio": "21:00",
       "fin": "22:00",
-      "estado": "programada",
+      "estado": "proxima",
       "nl": 2,
       "totl": 22
     },
@@ -2402,13 +2489,42 @@ window.PLAN_ESTUDIANTE = {
       "tema": "Métodos de demostración; cuantificadores y su negación",
       "objetivo": "Demostrar por método directo, contrarrecíproco y absurdo, refutar con contraejemplos y negar enunciados cuantificados.",
       "material": [],
-      "agenda": [],
-      "archivo": "",
+      "agenda": [
+        {
+          "texto": "Activación: ¿qué método usarías?",
+          "min": 4
+        },
+        {
+          "texto": "Mapa de métodos y definiciones (par, impar, divide)",
+          "min": 6
+        },
+        {
+          "texto": "Contrarrecíproco: ejercicio 11 (a y b)",
+          "min": 11
+        },
+        {
+          "texto": "Absurdo: ejercicio 12 (a y c)",
+          "min": 12
+        },
+        {
+          "texto": "Contraejemplos: ejercicio 15",
+          "min": 6
+        },
+        {
+          "texto": "Cuantificadores y su negación: ejercicios 16 y 17",
+          "min": 16
+        },
+        {
+          "texto": "Cierre y ticket de salida",
+          "min": 5
+        }
+      ],
+      "archivo": "P20261214_S05",
       "guia": false,
-      "pres": false,
+      "pres": true,
       "linea": "ALG",
       "asinc": false,
-      "fecha": "2026-12-19",
+      "fecha": "2026-12-20",
       "inicio": "22:00",
       "fin": "23:00",
       "estado": "programada",
@@ -2417,28 +2533,6 @@ window.PLAN_ESTUDIANTE = {
     },
     {
       "n": 6,
-      "unidad": "C1",
-      "tipo": "EV",
-      "tema": "Evaluación 1 · Límites por definición ε-δ y álgebra de límites",
-      "objetivo": "Demostrar y calcular límites (clases 1 y 2 de Cálculo).",
-      "material": [],
-      "agenda": [],
-      "archivo": "",
-      "guia": false,
-      "pres": false,
-      "linea": "CAL",
-      "asinc": true,
-      "fecha": "2026-12-20",
-      "inicio": "10:00",
-      "fin": "12:00",
-      "estado": "programada",
-      "ventana": "durante el día · máx. 2 h",
-      "proximaEval": false,
-      "nl": 1,
-      "totl": 11
-    },
-    {
-      "n": 7,
       "unidad": "C2",
       "tipo": "T",
       "tema": "Indeterminaciones 0/0 e ∞/∞: factorización y racionalización",
@@ -2456,6 +2550,28 @@ window.PLAN_ESTUDIANTE = {
       "estado": "programada",
       "nl": 3,
       "totl": 22
+    },
+    {
+      "n": 7,
+      "unidad": "C1",
+      "tipo": "EV",
+      "tema": "Evaluación 1 · Límites por definición ε-δ y álgebra de límites",
+      "objetivo": "Demostrar y calcular límites (clases 1 y 2 de Cálculo).",
+      "material": [],
+      "agenda": [],
+      "archivo": "",
+      "guia": false,
+      "pres": false,
+      "linea": "CAL",
+      "asinc": true,
+      "fecha": "2026-12-22",
+      "inicio": "10:00",
+      "fin": "12:00",
+      "estado": "programada",
+      "ventana": "durante el día · máx. 2 h",
+      "proximaEval": true,
+      "nl": 1,
+      "totl": 11
     },
     {
       "n": 8,
