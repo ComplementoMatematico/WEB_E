@@ -61,6 +61,23 @@
     </table>
   </section>
 
+  <section class="slide" data-titulo="Propiedades lógicas de cada método" data-escala="1.12">
+    <p>Cada método es válido porque se apoya en una <strong>tautología</strong> (una equivalencia o implicación que siempre es V):</p>
+    <table class="data">
+      <thead><tr><th>Método</th><th>Propiedad en notación lógica</th><th>Nombre / cuándo usarlo</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Directo</strong></td><td>$\big[p\wedge(p\Rightarrow q)\big]\Rightarrow q$</td><td><em>Modus ponens</em>. La hipótesis entrega una fórmula (p.&nbsp;ej. $n=2k-1$).</td></tr>
+        <tr class="fragment"><td><strong>Cadena de implicaciones</strong></td><td>$\big[(p\Rightarrow q)\wedge(q\Rightarrow r)\big]\Rightarrow(p\Rightarrow r)$</td><td>Silogismo hipotético (ej. 8(d)). Cada línea $\Rightarrow$ de una demostración.</td></tr>
+        <tr class="fragment"><td><strong>Contrarrecíproco</strong></td><td>$(p\Rightarrow q)\ \Longleftrightarrow\ (\neg q\Rightarrow\neg p)$</td><td>Contraposición. Cuando $\neg q$ da más información que $p$.</td></tr>
+        <tr class="fragment"><td><strong>Absurdo</strong></td><td>$\big[\neg t\Rightarrow(r\wedge\neg r)\big]\Rightarrow t$<br>$(p\Rightarrow q)\Longleftrightarrow\big[(p\wedge\neg q)\Rightarrow\text{F}\big]$</td><td>Reducción al absurdo. Cuando la tesis es una negación («no existe», «irracional»).</td></tr>
+        <tr class="fragment"><td><strong>Por casos</strong></td><td>$\big[(p\vee q)\Rightarrow r\big]\ \Longleftrightarrow\ \big[(p\Rightarrow r)\wedge(q\Rightarrow r)\big]$</td><td>Ej. 7(a). Par/impar, signo, restos al dividir por $3$.</td></tr>
+        <tr class="fragment"><td><strong>Bicondicional</strong></td><td>$(p\Leftrightarrow q)\ \Longleftrightarrow\ \big[(p\Rightarrow q)\wedge(q\Rightarrow p)\big]$</td><td>Enunciados con «si y solo si»: dos demostraciones.</td></tr>
+        <tr class="fragment"><td><strong>Contraejemplo</strong></td><td>$\neg\,\forall x\,P(x)\ \Longleftrightarrow\ \exists x\,\neg P(x)$</td><td>Negación del universal. Para refutar un «para todo».</td></tr>
+      </tbody>
+    </table>
+    <p class="fragment"><span class="rojo">En la demostración se escribe el nombre del método al inicio: «Por contrarrecíproco, basta probar…», «Supongamos, por contradicción, que…».</span></p>
+  </section>
+
   <section class="slide denso" data-titulo="Definiciones que se usan en todas las demostraciones">
     <div class="propiedad" data-titulo="Escríbelas siempre en la línea «Hip:»">
       <ul>
