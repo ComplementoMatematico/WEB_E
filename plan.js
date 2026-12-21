@@ -1,7 +1,7 @@
-/* Generado por la Planificación General el 2026-12-21 20:01.
+/* Generado por la Planificación General el 2026-12-21 20:42.
    NO editar a mano: se reescribe al publicar. */
 window.PLAN_ESTUDIANTE = {
-  "generado": "2026-12-21T20:01",
+  "generado": "2026-12-21T20:42",
   "estudiante": {
     "nombre": "Fernando Ramirez",
     "asignatura": "2° año Ingeniería en Informática"
@@ -637,8 +637,8 @@ window.PLAN_ESTUDIANTE = {
               "min": 5
             },
             {
-              "texto": "Indeterminación evitable y no evitable; el remolino",
-              "min": 7
+              "texto": "Indeterminación evitable y no evitable",
+              "min": 5
             },
             {
               "texto": "Factorización: ejercicios 1 a 4",
@@ -649,8 +649,12 @@ window.PLAN_ESTUDIANTE = {
               "min": 17
             },
             {
-              "texto": "Formas ∞/∞ e ∞ − ∞: ejercicios 10 a 12",
-              "min": 10
+              "texto": "Cambio de variable y parámetros: ejercicios 10 a 12",
+              "min": 8
+            },
+            {
+              "texto": "La forma ∞/∞, primera mirada: ejercicio 13",
+              "min": 4
             },
             {
               "texto": "Cierre y ticket de salida",
@@ -2545,8 +2549,8 @@ window.PLAN_ESTUDIANTE = {
           "min": 5
         },
         {
-          "texto": "Indeterminación evitable y no evitable; el remolino",
-          "min": 7
+          "texto": "Indeterminación evitable y no evitable",
+          "min": 5
         },
         {
           "texto": "Factorización: ejercicios 1 a 4",
@@ -2557,8 +2561,12 @@ window.PLAN_ESTUDIANTE = {
           "min": 17
         },
         {
-          "texto": "Formas ∞/∞ e ∞ − ∞: ejercicios 10 a 12",
-          "min": 10
+          "texto": "Cambio de variable y parámetros: ejercicios 10 a 12",
+          "min": 8
+        },
+        {
+          "texto": "La forma ∞/∞, primera mirada: ejercicio 13",
+          "min": 4
         },
         {
           "texto": "Cierre y ticket de salida",
