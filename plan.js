@@ -1,7 +1,7 @@
-/* Generado por la Planificación General el 2026-12-21 20:42.
+/* Generado por la Planificación General el 2026-12-21 20:59.
    NO editar a mano: se reescribe al publicar. */
 window.PLAN_ESTUDIANTE = {
-  "generado": "2026-12-21T20:42",
+  "generado": "2026-12-21T20:59",
   "estudiante": {
     "nombre": "Fernando Ramirez",
     "asignatura": "2° año Ingeniería en Informática"
@@ -559,7 +559,12 @@ window.PLAN_ESTUDIANTE = {
           "tipo": "EV",
           "tema": "Evaluación 1 · Global · Énfasis: leyes lógicas y demostración directa",
           "objetivo": "Toda la materia de Álgebra, con la mayor exigencia en lo visto en clases: formalizar enunciados, demostrar con leyes lógicas y demostrar por método directo.",
-          "material": [],
+          "material": [
+            {
+              "titulo": "Mi resolución (PDF)",
+              "url": "material/RESOLUCIONES/RESOLUCION_EV1_ALGEBRA_FERNANDO.pdf"
+            }
+          ],
           "agenda": [],
           "archivo": "",
           "guia": false,
@@ -2471,7 +2476,12 @@ window.PLAN_ESTUDIANTE = {
       "tipo": "EV",
       "tema": "Evaluación 1 · Global · Énfasis: leyes lógicas y demostración directa",
       "objetivo": "Toda la materia de Álgebra, con la mayor exigencia en lo visto en clases: formalizar enunciados, demostrar con leyes lógicas y demostrar por método directo.",
-      "material": [],
+      "material": [
+        {
+          "titulo": "Mi resolución (PDF)",
+          "url": "material/RESOLUCIONES/RESOLUCION_EV1_ALGEBRA_FERNANDO.pdf"
+        }
+      ],
       "agenda": [],
       "archivo": "",
       "guia": false,

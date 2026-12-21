@@ -79,6 +79,14 @@ const DOCS = [
     url: "material/APUNTES/APUNTES_ALG_01_2026-12-15.pdf"
   },
   {
+    etapa: "actual",
+    tipo: "pdf",
+    titulo: "Mi resolución · Evaluación 1 de Álgebra",
+    descripcion: "(16-DIC) Resolución de Fernando de la Evaluación 1 de Álgebra, en 19 hojas.",
+    meta: "Álgebra · Evaluación resuelta (PDF)",
+    url: "material/RESOLUCIONES/RESOLUCION_EV1_ALGEBRA_FERNANDO.pdf"
+  },
+  {
     etapa: "anterior",
     tipo: "pdf",
     titulo: "UNIDAD01_ALG",
