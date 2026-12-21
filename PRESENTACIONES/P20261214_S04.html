@@ -80,6 +80,19 @@
     <p class="fragment"><span class="rojo">¿Por qué el mínimo? Porque $\delta$ debe ser $\le1$ (para que valga la cota) y $\le\varepsilon/M$ (para cerrar la desigualdad) al mismo tiempo.</span></p>
   </section>
 
+  <section class="slide denso" data-titulo="¿Por qué podemos pedir δ ≤ 1?" data-escala="1.45" data-tiempo="3 min">
+    <p>$\delta\le1$ <strong>no es una desigualdad que haya que probar</strong>: es una <strong>elección</strong>. La definición solo pide que <em>exista</em> un $\delta&gt;0$.</p>
+    <div class="propiedad" data-titulo="Si un δ₀ sirve, cualquier δ más chico también">
+      <p><strong>PDQ</strong> si $\delta_0$ sirve para cierto $\varepsilon$ y $0&lt;\delta\le\delta_0$, entonces $\delta$ también sirve.</p>
+      <p class="fragment"><strong>Demostración:</strong> $\ 0&lt;|x-a|&lt;\delta\ \Rightarrow\ 0&lt;|x-a|&lt;\delta_0\ \Rightarrow\ |f(x)-L|&lt;\varepsilon$. $\ \square$</p>
+    </div>
+    <p class="fragment"><strong>De dónde sale la cota:</strong> de la <strong>desigualdad triangular</strong>. Si $|x-a|&lt;\delta\le1$:</p>
+    <div class="fragment">$$|x+a|=|(x-a)+2a|\le|x-a|+2|a|&lt;1+2|a|\qquad\text{(con }a=2\text{: }\ |x+2|&lt;5\text{)}$$</div>
+    <div class="observacion fragment" data-titulo="Por qué el mínimo es necesario">
+      <p>En $x^2\to4$ con $\varepsilon=10$, elegir solo $\delta=\frac\varepsilon5=2$ <span class="rojo">falla</span>: $x=3{,}9$ cumple $|x-2|&lt;2$, pero $|x^2-4|=11{,}21&gt;10.$ Con $\delta=\min\{1,2\}=1$ sí funciona.</p>
+    </div>
+  </section>
+
   <section class="slide denso" data-titulo="Ejercicio 8(a) · lím x² = 4 cuando x → 2" data-tiempo="7 min" data-escala="1.4">
     <div class="columnas" data-anchos="50,50">
       <div>
@@ -148,6 +161,22 @@
         <p class="fragment"><strong>Seleccionando</strong> $\ \delta\in\left(0,\ \min\left\{1,\dfrac{\varepsilon}{5}\right\}\right]$.</p>
         <p class="fragment">$\therefore$ <strong>Si</strong> $\delta=\min\left\{1,\dfrac{\varepsilon}{5}\right\}$ <strong>se garantiza que</strong> $\displaystyle\lim_{x\to3}\left(x^2-2x\right)=3$. $\ \square$</p>
       </div>
+    </div>
+  </section>
+
+  <section class="slide denso" data-titulo="Un método seguro para polinomios: h = x − a" data-escala="1.45" data-tiempo="3 min">
+    <p>Se escribe $x=a+h$. <strong>Notar que</strong> si $|h|&lt;1$, entonces $|h|^n\le|h|$, y por la desigualdad triangular basta <strong>sumar los coeficientes en valor absoluto</strong>:</p>
+    <table class="data">
+      <thead><tr><th>Límite</th><th>$|f(a+h)-L|$</th><th>Cota si $|h|&lt;1$</th><th>$\delta$</th></tr></thead>
+      <tbody>
+        <tr class="fragment"><td>8(a) $\ x^2\to4$, $\ x=2+h$</td><td>$|h^2+4h|$</td><td>$\le(1+4)\,|h|=5|h|$</td><td>$\min\{1,\frac\varepsilon5\}$</td></tr>
+        <tr class="fragment"><td>8(b) $\ x^2+x\to2$, $\ x=1+h$</td><td>$|h^2+3h|$</td><td>$\le(1+3)\,|h|=4|h|$</td><td>$\min\{1,\frac\varepsilon4\}$</td></tr>
+        <tr class="fragment"><td>8(c) $\ x^2-2x\to3$, $\ x=3+h$</td><td>$|h^2+4h|$</td><td>$\le(1+4)\,|h|=5|h|$</td><td>$\min\{1,\frac\varepsilon5\}$</td></tr>
+      </tbody>
+    </table>
+    <p class="fragment"><strong>Sin usar el 1:</strong> en 8(a), $|h^2+4h|&lt;\delta^2+4\delta$. Resolviendo $\delta^2+4\delta=\varepsilon$ se obtiene $\delta=\sqrt{4+\varepsilon}-2$, el más grande posible.</p>
+    <div class="observacion fragment" data-titulo="Cuándo el 1 no sirve">
+      <p>Cuando el intervalo toca un punto fuera del dominio. En $\frac1x$ con $a=\frac12$, $\delta\le1$ permitiría $x=0$. Ahí se pide $\delta\le\frac{|a|}2,$ que asegura $|x|&gt;\frac{|a|}2$.</p>
     </div>
   </section>
 
