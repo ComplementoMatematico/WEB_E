@@ -50,16 +50,16 @@ const DOCS = [
     etapa: "actual",
     tipo: "pdf",
     titulo: "Listado 1 · Cálculo",
-    descripcion: "Unidad 1: límites por definición (ε-δ), límites laterales, álgebra de límites y límites notables. Respuestas al final.",
-    meta: "Cálculo Diferencial e Integral · 17 ejercicios (PDF)",
+    descripcion: "Límites por definición (ε-δ), álgebra de límites, indeterminaciones, asíntotas en modelos físicos y límites al infinito en contexto (Gompertz, cazador-presa y otros). Respuestas al final.",
+    meta: "Cálculo Diferencial e Integral · 34 ejercicios (PDF)",
     url: "material/LISTADOS/LISTADO_01_CALCULO.pdf"
   },
   {
     etapa: "actual",
     tipo: "pdf",
     titulo: "Listado 1 · Álgebra",
-    descripcion: "Unidad 1 (nivel certamen): leyes lógicas, métodos de demostración, cuantificadores y propiedades de conjuntos. Respuestas e indicaciones al final.",
-    meta: "Álgebra · 25 ejercicios (PDF)",
+    descripcion: "Unidad 1 (nivel certamen): leyes lógicas, métodos de demostración, cuantificadores, teoría de conjuntos con propiedades P1 a P12 y conteo en contexto. Respuestas e indicaciones al final.",
+    meta: "Álgebra · 36 ejercicios (PDF)",
     url: "material/LISTADOS/LISTADO_01_ALGEBRA.pdf"
   },
   {
@@ -239,14 +239,26 @@ const EXTRAS = [
   {
     etiqueta: "Presentación",
     titulo: "Clase 02 de Cálculo · Demostraciones ε-δ y álgebra de límites",
-    descripcion: "(20-DIC) Límites no lineales acotando con δ ≤ 1, álgebra de límites y el límite notable sen x / x. Ejercicios 8, 9, 13, 14 y 15 del Listado 1.",
+    descripcion: "(21-DIC) Límites no lineales acotando con δ ≤ 1, álgebra de límites y el límite notable sen x / x. Ejercicios 8, 9, 13, 14 y 15 del Listado 1.",
     url: "PRESENTACIONES/P20261214_S04.html"
   },
   {
     etiqueta: "Presentación",
     titulo: "Clase 02 de Álgebra · Métodos de demostración y cuantificadores",
-    descripcion: "(20-DIC) Contrarrecíproco, absurdo, contraejemplos y negación de cuantificadores. Ejercicios 11, 12, 15, 16 y 17 del Listado 1.",
+    descripcion: "(22-DIC) Contrarrecíproco, absurdo, contraejemplos y negación de cuantificadores. Ejercicios 11, 12, 15, 16 y 17 del Listado 1.",
     url: "PRESENTACIONES/P20261214_S05.html"
+  },
+  {
+    etiqueta: "Presentación",
+    titulo: "Clase 03 de Cálculo · Indeterminaciones 0/0 e ∞/∞",
+    descripcion: "(21-DIC) Factorización, racionalización, límites al infinito de cocientes y la forma ∞ − ∞. 12 ejercicios resueltos y 6 propuestos con respuesta.",
+    url: "PRESENTACIONES/P20261214_S07.html"
+  },
+  {
+    etiqueta: "Presentación",
+    titulo: "Clase 03 de Álgebra · Conjuntos: inclusión, igualdad y demostraciones",
+    descripcion: "(22-DIC) Propiedades P1 a P12, doble inclusión (Op. 1), álgebra de conjuntos (Op. 2) y contraejemplos.",
+    url: "PRESENTACIONES/P20261214_S08.html"
   },
   {
     etiqueta: "Práctica",

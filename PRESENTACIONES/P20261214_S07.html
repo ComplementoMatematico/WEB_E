@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clase 03 · Indeterminaciones 0/0 e ∞/∞</title>
+<link rel="stylesheet" href="motor/presentacion.css">
+<link rel="stylesheet" href="mi_estilo.css">
+<style>
+  table.data.pasos td:first-child { white-space: nowrap; }
+  /* Animación del vórtice */
+  .vo { display: grid; grid-template-columns: 440px 1fr; gap: 26px; align-items: start; }
+  .vo canvas { display: block; background: #fff; border: 1px solid #c9cfdc; border-radius: 8px; }
+  .vo .plano { width: 440px; height: 440px; }
+  .vo .graf { width: 100%; height: 272px; }
+  .vo-barra { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 10px; }
+  .vo-barra button { font: inherit; font-size: 19px; padding: 5px 13px; border-radius: 7px; border: 1px solid #001641; background: #fff; color: #001641; cursor: pointer; }
+  .vo-barra button.on { background: #001641; color: #fff; }
+  .vo-lect { display: flex; align-items: center; gap: 14px; font-size: 20px; margin: 10px 0 4px; }
+  .vo-lect input { flex: 1; accent-color: #001641; }
+  .vo-lect b { font-variant-numeric: tabular-nums; color: #001641; min-width: 330px; }
+  .vo-msg { font-size: 20px; line-height: 1.4; margin: 6px 0 0; }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════════════════
+     CLASE 03 DE CÁLCULO (P20261214_S07) · Fernando Ramirez · Lunes 21 de diciembre · 22:00–23:00
+     Cálculo Diferencial e Integral · Unidad 2: Tipos de límites y asíntotas
+     Tema: Indeterminaciones 0/0 e ∞/∞: factorización y racionalización
+     Portada, objetivo y agenda se llenan solos desde ../plan.js.
+     ═══════════════════════════════════════════════════════════════════ -->
+<main class="presentacion" data-subtitulo="Clase 03 · Indeterminaciones 0/0 e ∞/∞">
+
+  <section class="slide portada"></section>
+  <section class="slide agenda"></section>
+  <section class="slide objetivo"></section>
+
+  <!-- ═══════════ ACTIVACIÓN ═══════════ -->
+  <section class="slide indice" data-actual="Activación"></section>
+
+  <section class="slide denso" data-titulo="¿Basta con sustituir?" data-tiempo="5 min">
+    <p>Sustituye primero y decide: ¿el límite ya quedó calculado o hay que trabajar más?</p>
+    <table class="data">
+      <thead><tr><th>Límite</th><th>Al sustituir</th><th>Conclusión</th></tr></thead>
+      <tbody>
+        <tr><td>$\displaystyle\lim_{x\to2}\frac{x^2-4}{x+2}$</td><td class="fragment">$\dfrac04$</td><td class="fragment">Vale $0$: el denominador no tiende a $0$ (cociente).</td></tr>
+        <tr><td>$\displaystyle\lim_{x\to2}\frac{x^2-4}{x-2}$</td><td class="fragment">$\dfrac00$</td><td class="fragment">Indeterminación <strong>evitable</strong>: al simplificar queda $x+2\to4$.</td></tr>
+        <tr><td>$\displaystyle\lim_{x\to2}\frac{x+1}{x-2}$</td><td class="fragment">$\dfrac30$</td><td class="fragment">Indeterminación <strong>no evitable (asintótica)</strong>: $|f(x)|$ crece sin cota y $x=2$ es <strong>asíntota vertical</strong>.</td></tr>
+        <tr><td>$\displaystyle\lim_{x\to+\infty}\frac{2x^2+1}{x^2+3}$</td><td class="fragment">$\dfrac{\infty}{\infty}$</td><td class="fragment">Indeterminación: compiten dos cantidades que crecen.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ═══════════ DESARROLLO ═══════════ -->
+  <section class="slide indice" data-actual="Desarrollo"></section>
+
+  <section class="slide denso" data-titulo="¿Qué significa «indeterminado»?">
+    <p>Que la forma $\dfrac00$ <strong>no decide</strong> el resultado. Estos tres límites son $\dfrac00$ cuando $x\to0$:</p>
+    <div class="fragment">$$\lim_{x\to0}\frac{x^2}{x}=0\qquad\qquad\lim_{x\to0}\frac{5x}{x}=5\qquad\qquad\lim_{x\to0}\frac{x}{x^2}=\lim_{x\to0}\frac1x\ \text{ no existe}$$</div>
+    <div class="observacion fragment" data-titulo="Cuidado con la escritura">
+      <p>$\dfrac00$ <span class="rojo">no es un número</span> ni vale $0$ ni $1$. Se escribe «el límite es de la forma $\frac00$», nunca «$\lim=\frac00$».</p>
+    </div>
+  </section>
+
+  <section class="slide denso" data-titulo="Indeterminación evitable o no evitable" data-escala="1.5">
+    <table class="data">
+      <thead><tr><th></th><th>Evitable</th><th>No evitable (asintótica)</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Forma</strong></td><td>$\dfrac00$</td><td>$\dfrac k0$, con $k\neq0$</td></tr>
+        <tr class="fragment"><td><strong>Ejemplo</strong></td><td>$\displaystyle\lim_{x\to2}\frac{x^2-4}{x-2}=\lim_{x\to2}(x+2)=4$</td><td>$\displaystyle\lim_{x\to2^-}\frac{x+1}{x-2}=-\infty,\quad\lim_{x\to2^+}\frac{x+1}{x-2}=+\infty$</td></tr>
+        <tr class="fragment"><td><strong>Qué se hace</strong></td><td>Se simplifica el factor $(x-a)$ y se vuelve a sustituir.</td><td>No hay factor que cancelar: se estudian los límites laterales.</td></tr>
+        <tr class="fragment"><td><strong>En la gráfica</strong></td><td>Un <strong>hueco</strong> en $(2,4)$.</td><td>Una <strong>asíntota vertical</strong> en $x=2$.</td></tr>
+      </tbody>
+    </table>
+    <div class="observacion fragment" data-titulo="Simplificar antes de clasificar">
+      <p>$\dfrac{x}{x^2}$ parte como $\dfrac00$ cuando $x\to0$, pero al simplificar queda $\dfrac1x$, de la forma $\dfrac10$: resulta <strong>no evitable</strong>. La clasificación se decide <span class="rojo">después</span> de simplificar.</p>
+    </div>
+  </section>
+
+  <section class="slide denso" data-titulo="Un caso físico: el remolino (Navier-Stokes en una variable)" data-escala="1.25" data-tiempo="4 min">
+    <p>El agua gira en torno a un eje y su rapidez depende solo de la distancia $r$. Navier-Stokes se reduce a $\ \dfrac{d}{dr}\!\left[\dfrac1r\dfrac{d}{dr}(r\,u)\right]=0$, con solución $\ u(r)=C_1r+\dfrac{C_2}{r}$. Si lejos está en reposo: $\ u(r)=\dfrac{0{,}1}{r}$.</p>
+    <div class="columnas" data-anchos="34,66">
+      <div style="text-align:center"><svg viewBox="0 0 300 300" style="width:100%;max-width:218px" role="img" aria-label="Remolino visto desde arriba, con singularidad en el centro"><circle cx="150" cy="140" r="16" fill="none" stroke="#001641" stroke-width="5"/><circle cx="150" cy="140" r="32" fill="none" stroke="#001641" stroke-width="3.8"/><polygon points="0,-6 11,0 0,6" fill="#001641" transform="translate(174.5 119.4) rotate(-130)"/><polygon points="0,-6 11,0 0,6" fill="#001641" transform="translate(125.5 160.6) rotate(-310)"/><circle cx="150" cy="140" r="52" fill="none" stroke="#001641" stroke-width="2.8"/><polygon points="0,-6 11,0 0,6" fill="#001641" transform="translate(189.8 106.6) rotate(-130)"/><polygon points="0,-6 11,0 0,6" fill="#001641" transform="translate(110.2 173.4) rotate(-310)"/><circle cx="150" cy="140" r="76" fill="none" stroke="#001641" stroke-width="2"/><polygon points="0,-6 11,0 0,6" fill="#001641" transform="translate(208.2 91.1) rotate(-130)"/><polygon points="0,-6 11,0 0,6" fill="#001641" transform="translate(91.8 188.9) rotate(-310)"/><circle cx="150" cy="140" r="103" fill="none" stroke="#001641" stroke-width="1.4"/><polygon points="0,-6 11,0 0,6" fill="#001641" transform="translate(228.9 73.8) rotate(-130)"/><polygon points="0,-6 11,0 0,6" fill="#001641" transform="translate(71.1 206.2) rotate(-310)"/><circle cx="150" cy="140" r="130" fill="none" stroke="#001641" stroke-width="1"/><polygon points="0,-6 11,0 0,6" fill="#001641" transform="translate(249.6 56.4) rotate(-130)"/><polygon points="0,-6 11,0 0,6" fill="#001641" transform="translate(50.4 223.6) rotate(-310)"/><circle cx="150" cy="140" r="5" fill="#fff" stroke="#001641" stroke-width="2.5"/><text x="150" y="293" text-anchor="middle" font-size="16" fill="#001641">singularidad en r = 0</text></svg></div>
+      <div style="text-align:center"><svg viewBox="0 0 420 300" style="width:100%;max-width:372px" role="img" aria-label="Rapidez del agua según la distancia al eje"><g stroke="#001641" stroke-width="1.6"><line x1="48" y1="235" x2="400" y2="235"/><line x1="48" y1="235" x2="48" y2="18" stroke-dasharray="6 4"/></g><polyline points="73.9,12.0 76.5,32.5 79.2,49.5 81.8,63.9 84.4,76.2 87.0,86.8 89.6,96.2 92.2,104.4 94.9,111.7 97.5,118.2 100.1,124.1 102.7,129.4 105.3,134.2 107.9,138.6 110.6,142.6 113.2,146.3 115.8,149.8 118.4,152.9 121.0,155.9 123.7,158.6 126.3,161.2 128.9,163.5 131.5,165.8 134.1,167.9 136.7,169.9 139.4,171.7 142.0,173.5 144.6,175.2 147.2,176.7 149.8,178.2 152.4,179.7 155.1,181.0 157.7,182.3 160.3,183.5 162.9,184.7 165.5,185.8 168.1,186.9 170.8,187.9 173.4,188.9 176.0,189.8 178.6,190.7 181.2,191.6 183.9,192.5 186.5,193.3 189.1,194.0 191.7,194.8 194.3,195.5 196.9,196.2 199.6,196.9 202.2,197.5 204.8,198.1 207.4,198.7 210.0,199.3 212.6,199.9 215.3,200.4 217.9,201.0 220.5,201.5 223.1,202.0 225.7,202.5 228.3,203.0 231.0,203.4 233.6,203.9 236.2,204.3 238.8,204.7 241.4,205.1 244.0,205.5 246.7,205.9 249.3,206.3 251.9,206.7 254.5,207.0 257.1,207.4 259.8,207.7 262.4,208.0 265.0,208.4 267.6,208.7 270.2,209.0 272.8,209.3 275.5,209.6 278.1,209.9 280.7,210.2 283.3,210.4 285.9,210.7 288.5,211.0 291.2,211.2 293.8,211.5 296.4,211.7 299.0,212.0 301.6,212.2 304.2,212.4 306.9,212.7 309.5,212.9 312.1,213.1 314.7,213.3 317.3,213.5 320.0,213.7 322.6,213.9 325.2,214.1 327.8,214.3 330.4,214.5 333.0,214.7 335.7,214.9 338.3,215.1 340.9,215.3 343.5,215.4 346.1,215.6 348.7,215.8 351.4,215.9 354.0,216.1 356.6,216.3 359.2,216.4 361.8,216.6 364.4,216.7 367.1,216.9 369.7,217.0 372.3,217.2 374.9,217.3 377.5,217.5 380.1,217.6 382.8,217.7 385.4,217.9 388.0,218.0" fill="none" stroke="#001641" stroke-width="3.2"/><polyline points="48.5,233.4 50.6,226.6 52.8,219.9 54.9,213.3 57.0,206.8 59.1,200.6 61.2,194.6 63.4,188.9 65.5,183.5 67.6,178.5 69.7,173.8 71.8,169.5 74.0,165.6 76.1,162.2 78.2,159.1 80.3,156.4 82.5,154.2 84.6,152.3 86.7,150.8 88.8,149.7 90.9,148.9 93.1,148.4 95.2,148.2 97.3,148.3 99.4,148.6 101.6,149.1 103.7,149.8 105.8,150.7 107.9,151.8 110.0,152.9 112.2,154.1 114.3,155.5 116.4,156.8 118.5,158.3 120.7,159.7 122.8,161.2 124.9,162.7 127.0,164.2 129.1,165.6 131.3,167.1 133.4,168.5 135.5,169.9 137.6,171.3 139.7,172.6 141.9,173.9 144.0,175.2 146.1,176.4 148.2,177.6 150.4,178.7 152.5,179.8 154.6,180.9 156.7,181.9 158.8,182.9 161.0,183.9 163.1,184.8 165.2,185.7 167.3,186.6 169.5,187.4 171.6,188.2 173.7,189.0 175.8,189.8 177.9,190.5 180.1,191.2 182.2,191.9 184.3,192.6 186.4,193.2 188.5,193.9 190.7,194.5 192.8,195.1 194.9,195.7 197.0,196.2 199.2,196.8 201.3,197.3 203.4,197.8 205.5,198.3 207.6,198.8 209.8,199.3 211.9,199.7 214.0,200.2 216.1,200.6 218.3,201.1 220.4,201.5 222.5,201.9 224.6,202.3 226.7,202.7 228.9,203.0 231.0,203.4 233.1,203.8 235.2,204.1 237.4,204.5 239.5,204.8 241.6,205.1 243.7,205.5 245.8,205.8 248.0,206.1 250.1,206.4 252.2,206.7 254.3,207.0 256.4,207.3 258.6,207.6 260.7,207.8 262.8,208.1 264.9,208.4 267.1,208.6 269.2,208.9 271.3,209.1 273.4,209.4 275.5,209.6 277.7,209.8 279.8,210.1 281.9,210.3 284.0,210.5 286.2,210.7 288.3,210.9 290.4,211.2 292.5,211.4 294.6,211.6 296.8,211.8 298.9,212.0 301.0,212.2 303.1,212.3 305.2,212.5 307.4,212.7 309.5,212.9 311.6,213.1 313.7,213.2 315.9,213.4 318.0,213.6 320.1,213.8 322.2,213.9 324.3,214.1 326.5,214.2 328.6,214.4 330.7,214.6 332.8,214.7 335.0,214.9 337.1,215.0 339.2,215.2 341.3,215.3 343.4,215.4 345.6,215.6 347.7,215.7 349.8,215.8 351.9,216.0 354.1,216.1 356.2,216.2 358.3,216.4 360.4,216.5 362.5,216.6 364.7,216.7 366.8,216.9 368.9,217.0 371.0,217.1 373.1,217.2 375.3,217.3 377.4,217.5 379.5,217.6 381.6,217.7 383.8,217.8 385.9,217.9 388.0,218.0" fill="none" stroke="#6b7794" stroke-width="3" stroke-dasharray="8 5"/><g font-size="14" fill="#333"><text x="48" y="253" text-anchor="middle">0</text><text x="133" y="253" text-anchor="middle">0,1</text><text x="218" y="253" text-anchor="middle">0,2</text><text x="303" y="253" text-anchor="middle">0,3</text><text x="388" y="253" text-anchor="middle">0,4</text><text x="40" y="172" text-anchor="end">1</text><text x="40" y="104" text-anchor="end">2</text><text x="40" y="36" text-anchor="end">3</text><text x="225" y="275" text-anchor="middle">distancia al eje r (m)</text><text x="16" y="130" text-anchor="middle" transform="rotate(-90 16 130)">rapidez (m/s)</text></g><g font-size="15" fill="#001641"><line x1="178" y1="44" x2="210" y2="44" stroke="#001641" stroke-width="3.2"/><text x="218" y="49">vórtice ideal: 0,1/r</text><line x1="178" y1="70" x2="210" y2="70" stroke="#6b7794" stroke-width="3" stroke-dasharray="8 5"/><text x="218" y="75">con viscosidad</text></g></svg></div>
+    </div>
+    <div class="columnas" data-anchos="50,50">
+      <div class="fragment"><p><strong>Vórtice ideal:</strong> $\displaystyle\lim_{r\to0^+}\frac{0{,}1}{r}=+\infty$, forma $\frac k0$, <strong>no evitable</strong>. El eje $r=0$ es una <strong>singularidad</strong>.</p></div>
+      <div class="fragment"><p><strong>Con viscosidad:</strong> $\displaystyle\lim_{r\to0^+}\frac{0{,}1}{r}\left(1-e^{-400r^2}\right)=0$, forma $\frac00$, <strong>evitable</strong>: el centro está quieto.</p></div>
+    </div>
+    <p class="fragment"><span class="rojo">La división por cero no dice que el agua vaya a velocidad infinita: avisa que el modelo dejó de ser válido.</span> &nbsp;<small>(Acheson, 1990, cap. 2 · Listado 1, ej. 23)</small></p>
+  </section>
+
+  <section class="slide denso" data-titulo="El remolino en movimiento" data-escala="1.2" data-tiempo="4 min">
+    <div class="vo" data-modo="ideal">
+      <div>
+        <canvas class="plano" width="880" height="880" role="img" aria-label="Animación del remolino visto desde arriba: el agua gira más rápido cerca del eje"></canvas>
+        <p style="text-align:center;margin:6px 0 0"><small>Visto desde arriba (30 cm de radio), en cámara lenta: 10 veces más lento.</small></p>
+      </div>
+      <div>
+        <div class="vo-barra">
+          <button type="button" data-modo="ideal" class="on">Vórtice ideal</button>
+          <button type="button" data-modo="visc">Con viscosidad</button>
+          <button type="button" data-ac="acercar">Acercar al eje</button>
+          <button type="button" data-ac="tinta">Echar tinta</button>
+          <button type="button" data-ac="pausa">Pausa</button>
+        </div>
+        <canvas class="graf" width="1320" height="528" role="img" aria-label="Gráfica de la rapidez según la distancia al eje, con la partícula marcada"></canvas>
+        <div class="vo-lect"><b class="vo-num"></b><input type="range" class="vo-r" min="1" max="300" step="1" value="200" aria-label="Distancia al eje, en milímetros"></div>
+        <p class="vo-msg"></p>
+        <p class="vo-msg"><small>El movimiento ocurre en el plano (2D), pero la rapidez depende de <strong>una sola variable</strong>: la distancia $r$ al eje. Por eso basta una función $u(r)$.</small></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide denso" data-titulo="¿Por qué se puede simplificar?">
+    <div class="propiedad" data-titulo="Propiedad fundamental">
+      <p>Si $f(x)=g(x)$ para todo $x\neq a$ cercano a $a$, y $\displaystyle\lim_{x\to a}g(x)=L$, entonces $\displaystyle\lim_{x\to a}f(x)=L$.</p>
+    </div>
+    <p class="fragment"><strong>Demostración:</strong> por $\varepsilon$-$\delta$. En la definición, $\ 0&lt;|x-a|&lt;\delta\ $ obliga a que $x\neq a$.</p>
+    <p class="fragment">Para esos $x$ se tiene $|f(x)-L|=|g(x)-L|&lt;\varepsilon$: el mismo $\delta$ de $g$ sirve para $f$. $\ \square$</p>
+    <div class="observacion fragment" data-titulo="Consecuencia">
+      <p>Dentro de un límite cuando $x\to a$ se puede cancelar $(x-a)$, porque $x-a\neq0$. Las <strong>funciones</strong> $\dfrac{x^2-4}{x-2}$ y $x+2$ <span class="rojo">no son iguales</span> (distinto dominio), pero sus <strong>límites</strong> en $2$ sí.</p>
+    </div>
+  </section>
+
+  <section class="slide denso" data-titulo="Qué técnica elegir">
+    <table class="data">
+      <thead><tr><th>Lo que veo</th><th>Técnica</th><th>Meta</th></tr></thead>
+      <tbody>
+        <tr><td>$\frac00$ con polinomios</td><td><strong>Factorizar</strong>: $a$ es raíz de ambos, luego $(x-a)$ es factor</td><td>Cancelar $(x-a)$</td></tr>
+        <tr class="fragment"><td>$\frac00$ con raíces cuadradas</td><td><strong>Racionalizar</strong>: $(u-v)(u+v)=u^2-v^2$</td><td>Que aparezca $(x-a)$</td></tr>
+        <tr class="fragment"><td>$\frac00$ con raíces cúbicas</td><td>$(u-v)(u^2+uv+v^2)=u^3-v^3$</td><td>Que aparezca $(x-a)$</td></tr>
+        <tr class="fragment"><td>$\frac00$ con fracciones dentro</td><td><strong>Denominador común</strong></td><td>Una sola fracción</td></tr>
+        <tr class="fragment"><td>$\frac k0$ con $k\neq0$</td><td><strong>Límites laterales</strong> (próxima clase)</td><td>Asíntota vertical $x=a$</td></tr>
+        <tr class="fragment"><td>$\frac{\infty}{\infty}$ con $x\to\pm\infty$</td><td><strong>Dividir por la mayor potencia</strong> del denominador</td><td>Usar $\frac1{x^n}\to0$</td></tr>
+        <tr class="fragment"><td>$\infty-\infty$ con raíces</td><td><strong>Racionalizar</strong></td><td>Llevar a $\frac{\infty}{\infty}$</td></tr>
+      </tbody>
+    </table>
+    <p class="fragment"><span class="rojo">Siempre: (1) sustituir, (2) nombrar la forma, (3) transformar, (4) volver a sustituir.</span></p>
+  </section>
+
+  <!-- ═══════════ EJERCICIOS ═══════════ -->
+  <section class="slide indice" data-actual="Ejercicios"></section>
+
+  <section class="slide denso" data-titulo="Ejercicio 1 · Factorizar numerador y denominador" data-tiempo="4 min">
+    <p>Calcular $\ \displaystyle\lim_{x\to3}\frac{x^2-x-6}{x^2-9}$.</p>
+    <p class="fragment"><strong>Notar que</strong> al sustituir: $\ 9-3-6=0\ $ y $\ 9-9=0$. Es de la forma $\dfrac00$.</p>
+    <table class="data pasos">
+      <tbody>
+        <tr class="fragment"><td>$\displaystyle\lim_{x\to3}\frac{x^2-x-6}{x^2-9}=\lim_{x\to3}\frac{(x-3)(x+2)}{(x-3)(x+3)}$</td><td>factorizar</td></tr>
+        <tr class="fragment"><td>$\displaystyle=\lim_{x\to3}\frac{x+2}{x+3}$</td><td>cancelar, pues $x\neq3$</td></tr>
+        <tr class="fragment"><td>$\displaystyle=\frac{3+2}{3+3}=\frac56$</td><td>cociente: el denominador tiende a $6\neq0$</td></tr>
+      </tbody>
+    </table>
+    <p class="fragment">$\therefore\ \displaystyle\lim_{x\to3}\frac{x^2-x-6}{x^2-9}=\frac56$.</p>
+  </section>
+
+  <section class="slide denso" data-titulo="Ejercicio 2 · Diferencia de cubos" data-tiempo="4 min">
+    <p>Calcular $\ \displaystyle\lim_{x\to2}\frac{x^3-8}{x^2-3x+2}$. &nbsp;<span class="fragment"><strong>Forma:</strong> $\dfrac00$.</span></p>
+    <p class="fragment"><strong>Notar que</strong> $\ x^3-8=x^3-2^3=(x-2)(x^2+2x+4)\ $ y $\ x^2-3x+2=(x-2)(x-1)$.</p>
+    <table class="data pasos">
+      <tbody>
+        <tr class="fragment"><td>$\displaystyle\lim_{x\to2}\frac{x^3-8}{x^2-3x+2}=\lim_{x\to2}\frac{(x-2)(x^2+2x+4)}{(x-2)(x-1)}$</td><td>factorizar</td></tr>
+        <tr class="fragment"><td>$\displaystyle=\lim_{x\to2}\frac{x^2+2x+4}{x-1}$</td><td>cancelar, pues $x\neq2$</td></tr>
+        <tr class="fragment"><td>$\displaystyle=\frac{4+4+4}{2-1}=12$</td><td>sustituir</td></tr>
+      </tbody>
+    </table>
+    <p class="fragment">$\therefore\ \displaystyle\lim_{x\to2}\frac{x^3-8}{x^2-3x+2}=12$.</p>
+  </section>
+
+  <section class="slide denso" data-titulo="Ejercicio 3 · Cuando hay que factorizar dos veces" data-tiempo="6 min" data-escala="1.5">
+    <p>Calcular $\ \displaystyle\lim_{x\to1}\frac{x^3-3x+2}{x^4-4x+3}$. &nbsp;<strong>Forma:</strong> $\dfrac00$. Como $1$ es raíz de ambos, $(x-1)$ es factor: usamos <strong>Ruffini</strong>.</p>
+    <div class="columnas" data-anchos="50,50">
+      <div class="fragment">
+        <p><strong>(i) Numerador</strong></p>
+        $$\begin{array}{r|rrrr}1&1&0&-3&2\\ &&1&1&-2\\ \hline 1&1&1&-2&0\\ &&1&2&\\ \hline &1&2&0&\end{array}$$
+        <p>$x^3-3x+2=(x-1)^2(x+2)$</p>
+      </div>
+      <div class="fragment">
+        <p><strong>(ii) Denominador</strong></p>
+        $$\begin{array}{r|rrrrr}1&1&0&0&-4&3\\ &&1&1&1&-3\\ \hline 1&1&1&1&-3&0\\ &&1&2&3&\\ \hline &1&2&3&0&\end{array}$$
+        <p>$x^4-4x+3=(x-1)^2(x^2+2x+3)$</p>
+      </div>
+    </div>
+    <div class="fragment">$$\lim_{x\to1}\frac{x^3-3x+2}{x^4-4x+3}=\lim_{x\to1}\frac{(x-1)^2(x+2)}{(x-1)^2(x^2+2x+3)}=\lim_{x\to1}\frac{x+2}{x^2+2x+3}=\frac36=\frac12$$</div>
+    <p class="fragment"><strong>Notar que</strong> con un solo $(x-1)$ cancelado el límite <strong>sigue siendo</strong> $\dfrac00$: hay que repetir el proceso.</p>
+  </section>
+
+  <section class="slide denso" data-titulo="Tu turno · Ejercicio 4" data-tiempo="3 min">
+    <p>Calcula $\ \displaystyle\lim_{x\to-1}\frac{x^3+1}{x^2-x-2}$. &nbsp;Resuélvelo en tu cuaderno antes de mirar.</p>
+    <p class="fragment"><strong>Forma:</strong> $\ \dfrac{-1+1}{1+1-2}$, es decir, $\dfrac00$.</p>
+    <p class="fragment"><strong>Notar que</strong> $\ x^3+1=(x+1)(x^2-x+1)\ $ y $\ x^2-x-2=(x+1)(x-2)$.</p>
+    <div class="fragment">$$\lim_{x\to-1}\frac{x^3+1}{x^2-x-2}=\lim_{x\to-1}\frac{(x+1)(x^2-x+1)}{(x+1)(x-2)}=\lim_{x\to-1}\frac{x^2-x+1}{x-2}=\frac{3}{-3}=-1$$</div>
+    <p class="fragment">$\therefore\ \displaystyle\lim_{x\to-1}\frac{x^3+1}{x^2-x-2}=-1$.</p>
+  </section>
+
+  <section class="slide denso" data-titulo="Ejercicio 5 · Racionalizar (ejercicio 2 del Listado 1)" data-tiempo="4 min">
+    <p>En el Listado 1 <strong>conjeturamos</strong> con una tabla que $\displaystyle\lim_{x\to0}\frac{\sqrt{x+9}-3}{x}=\frac16$. Ahora lo <strong>calculamos</strong>. <strong>Forma:</strong> $\dfrac00$.</p>
+    <table class="data pasos">
+      <tbody>
+        <tr class="fragment"><td>$\displaystyle\lim_{x\to0}\frac{\sqrt{x+9}-3}{x}=\lim_{x\to0}\frac{\sqrt{x+9}-3}{x}\cdot\frac{\sqrt{x+9}+3}{\sqrt{x+9}+3}$</td><td>multiplicar por el conjugado</td></tr>
+        <tr class="fragment"><td>$\displaystyle=\lim_{x\to0}\frac{(x+9)-9}{x\left(\sqrt{x+9}+3\right)}$</td><td>$(u-v)(u+v)=u^2-v^2$</td></tr>
+        <tr class="fragment"><td>$\displaystyle=\lim_{x\to0}\frac{x}{x\left(\sqrt{x+9}+3\right)}=\lim_{x\to0}\frac{1}{\sqrt{x+9}+3}$</td><td>cancelar, pues $x\neq0$</td></tr>
+        <tr class="fragment"><td>$\displaystyle=\frac{1}{3+3}=\frac16$</td><td>sustituir</td></tr>
+      </tbody>
+    </table>
+    <p class="fragment"><span class="rojo">El denominador nuevo no se desarrolla: se deja factorizado para poder cancelar.</span></p>
+  </section>
+
+  <section class="slide denso" data-titulo="Ejercicio 6 · Dos raíces: doble conjugado" data-tiempo="5 min">
+    <p>Calcular $\ \displaystyle\lim_{x\to2}\frac{\sqrt{x+7}-3}{\sqrt{x+2}-2}$. &nbsp;<strong>Forma:</strong> $\dfrac00$.</p>
+    <div class="columnas" data-anchos="50,50">
+      <div class="fragment">
+        <p><strong>(i)</strong> Numerador por su conjugado:</p>
+        $$\sqrt{x+7}-3=\frac{(x+7)-9}{\sqrt{x+7}+3}=\frac{x-2}{\sqrt{x+7}+3}$$
+      </div>
+      <div class="fragment">
+        <p><strong>(ii)</strong> Denominador por su conjugado:</p>
+        $$\sqrt{x+2}-2=\frac{(x+2)-4}{\sqrt{x+2}+2}=\frac{x-2}{\sqrt{x+2}+2}$$
+      </div>
+    </div>
+    <p class="fragment">Reemplazando (i) y (ii):</p>
+    <div class="fragment">$$\lim_{x\to2}\frac{\sqrt{x+7}-3}{\sqrt{x+2}-2}=\lim_{x\to2}\frac{x-2}{\sqrt{x+7}+3}\cdot\frac{\sqrt{x+2}+2}{x-2}=\lim_{x\to2}\frac{\sqrt{x+2}+2}{\sqrt{x+7}+3}=\frac{2+2}{3+3}=\frac23$$</div>
+    <p class="fragment">$\therefore\ \displaystyle\lim_{x\to2}\frac{\sqrt{x+7}-3}{\sqrt{x+2}-2}=\frac23$.</p>
+  </section>
+
+  <section class="slide denso" data-titulo="Tu turno · Ejercicio 7: racionalizar y factorizar" data-tiempo="4 min">
+    <p>Calcula $\ \displaystyle\lim_{x\to1}\frac{\sqrt{3x+1}-2}{x^2-1}$. &nbsp;Necesitarás <strong>las dos</strong> técnicas.</p>
+    <table class="data pasos">
+      <tbody>
+        <tr class="fragment"><td>$\displaystyle\lim_{x\to1}\frac{\sqrt{3x+1}-2}{x^2-1}=\lim_{x\to1}\frac{(3x+1)-4}{(x^2-1)\left(\sqrt{3x+1}+2\right)}$</td><td>forma $\frac00$; conjugado</td></tr>
+        <tr class="fragment"><td>$\displaystyle=\lim_{x\to1}\frac{3(x-1)}{(x-1)(x+1)\left(\sqrt{3x+1}+2\right)}$</td><td>factorizar arriba y abajo</td></tr>
+        <tr class="fragment"><td>$\displaystyle=\lim_{x\to1}\frac{3}{(x+1)\left(\sqrt{3x+1}+2\right)}$</td><td>cancelar, pues $x\neq1$</td></tr>
+        <tr class="fragment"><td>$\displaystyle=\frac{3}{2\cdot4}=\frac38$</td><td>sustituir</td></tr>
+      </tbody>
+    </table>
+    <p class="fragment">$\therefore\ \displaystyle\lim_{x\to1}\frac{\sqrt{3x+1}-2}{x^2-1}=\frac38$.</p>
+  </section>
+
+  <section class="slide denso" data-titulo="Ejercicio 8 · Raíz cúbica" data-tiempo="3 min">
+    <p>Calcular $\ \displaystyle\lim_{x\to8}\frac{\sqrt[3]{x}-2}{x-8}$. &nbsp;<strong>Forma:</strong> $\dfrac00$.</p>
+    <p class="fragment"><strong>Notar que</strong> con $u=\sqrt[3]x$ y $v=2$: $\ (u-v)(u^2+uv+v^2)=u^3-v^3=x-8$.</p>
+    <table class="data pasos">
+      <tbody>
+        <tr class="fragment"><td>$\displaystyle\lim_{x\to8}\frac{\sqrt[3]{x}-2}{x-8}=\lim_{x\to8}\frac{\sqrt[3]{x}-2}{\left(\sqrt[3]{x}-2\right)\left(\sqrt[3]{x^2}+2\sqrt[3]{x}+4\right)}$</td><td>factorizar $x-8$</td></tr>
+        <tr class="fragment"><td>$\displaystyle=\lim_{x\to8}\frac{1}{\sqrt[3]{x^2}+2\sqrt[3]{x}+4}$</td><td>cancelar, pues $x\neq8$</td></tr>
+        <tr class="fragment"><td>$\displaystyle=\frac{1}{4+4+4}=\frac1{12}$</td><td>sustituir</td></tr>
+      </tbody>
+    </table>
+    <p class="fragment">$\therefore\ \displaystyle\lim_{x\to8}\frac{\sqrt[3]{x}-2}{x-8}=\frac1{12}$.</p>
+  </section>
+
+  <section class="slide denso" data-titulo="Ejercicio 9 · Fracciones dentro de la fracción" data-tiempo="3 min">
+    <p>Calcular $\ \displaystyle\lim_{h\to0}\frac{\frac{1}{2+h}-\frac12}{h}$. &nbsp;<strong>Forma:</strong> $\dfrac00$.</p>
+    <table class="data pasos">
+      <tbody>
+        <tr class="fragment"><td>$\displaystyle\frac{1}{2+h}-\frac12=\frac{2-(2+h)}{2(2+h)}=\frac{-h}{2(2+h)}$</td><td>denominador común</td></tr>
+        <tr class="fragment"><td>$\displaystyle\lim_{h\to0}\frac{\frac{1}{2+h}-\frac12}{h}=\lim_{h\to0}\frac{-h}{2(2+h)}\cdot\frac1h$</td><td>dividir por $h$</td></tr>
+        <tr class="fragment"><td>$\displaystyle=\lim_{h\to0}\frac{-1}{2(2+h)}=-\frac14$</td><td>cancelar, pues $h\neq0$</td></tr>
+      </tbody>
+    </table>
+    <div class="observacion fragment" data-titulo="Este límite volverá">
+      <p>$\displaystyle\lim_{h\to0}\frac{f(a+h)-f(a)}{h}$ es la <strong>derivada</strong> de $f$ en $a$. Aquí $f(x)=\frac1x$ y $a=2$. <strong>Toda</strong> derivada por definición es una indeterminación $\frac00$.</p>
+    </div>
+  </section>
+
+  <section class="slide denso" data-titulo="La forma ∞/∞: dividir por la mayor potencia" data-escala="1.5">
+    <div class="propiedad" data-titulo="Límites base">
+      <p>Para todo $n\in\mathbb N$: $\quad\displaystyle\lim_{x\to+\infty}\frac{1}{x^n}=0\quad$ y $\quad\displaystyle\lim_{x\to-\infty}\frac{1}{x^n}=0$.</p>
+    </div>
+    <p class="fragment"><strong>Ejercicio 10.</strong> Calcular $\ \displaystyle\lim_{x\to+\infty}\frac{3x^2-5x+1}{2x^2+7}$. &nbsp;<strong>Forma:</strong> $\dfrac{\infty}{\infty}$. Dividimos todo por $x^2$:</p>
+    <div class="fragment">$$\lim_{x\to+\infty}\frac{3x^2-5x+1}{2x^2+7}=\lim_{x\to+\infty}\frac{3-\frac5x+\frac1{x^2}}{2+\frac7{x^2}}=\frac{3-0+0}{2+0}=\frac32$$</div>
+    <table class="data">
+      <thead><tr class="fragment"><th>Grado del numerador</th><th>Límite cuando $x\to\pm\infty$</th></tr></thead>
+      <tbody>
+        <tr class="fragment"><td>menor que el del denominador</td><td>$0$</td></tr>
+        <tr class="fragment"><td>igual al del denominador</td><td>cociente de los coeficientes principales</td></tr>
+        <tr class="fragment"><td>mayor que el del denominador</td><td>$\pm\infty$ (no existe en $\mathbb R$)</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="slide denso" data-titulo="Ejercicio 11 · La trampa de √(x²)" data-tiempo="5 min">
+    <p><strong>Notar que</strong> $\ \sqrt{x^2}=|x|$: vale $x$ si $x\ge0$, pero vale $-x$ si $x&lt;0$. &nbsp;Sea $f(x)=\dfrac{\sqrt{4x^2+x}}{3x-1}$.</p>
+    <div class="columnas" data-anchos="50,50">
+      <div class="fragment">
+        <div class="bloque" data-titulo="Cuando x → +∞ (x > 0)">
+          <p>$\sqrt{4x^2+x}=|x|\sqrt{4+\frac1x}=x\sqrt{4+\frac1x}$</p>
+          $$\lim_{x\to+\infty}\frac{x\sqrt{4+\frac1x}}{x\left(3-\frac1x\right)}=\frac{\sqrt4}{3}=\frac23$$
+        </div>
+      </div>
+      <div class="fragment">
+        <div class="bloque" data-titulo="Cuando x → −∞ (x < 0)">
+          <p>$\sqrt{4x^2+x}=|x|\sqrt{4+\frac1x}=-x\sqrt{4+\frac1x}$</p>
+          $$\lim_{x\to-\infty}\frac{-x\sqrt{4+\frac1x}}{x\left(3-\frac1x\right)}=-\frac{\sqrt4}{3}=-\frac23$$
+        </div>
+      </div>
+    </div>
+    <p class="fragment"><span class="rojo">Los dos límites son distintos. Escribir $\sqrt{x^2}=x$ sin mirar el signo es uno de los errores más castigados en certamen.</span></p>
+  </section>
+
+  <section class="slide denso" data-titulo="Ejercicio 12 · La forma ∞ − ∞ (desafío)" data-tiempo="4 min">
+    <p>Calcular $\ \displaystyle\lim_{x\to+\infty}\left(\sqrt{x^2+3x}-x\right)$. &nbsp;<strong>Forma:</strong> $\infty-\infty$ (tampoco vale $0$).</p>
+    <table class="data pasos">
+      <tbody>
+        <tr class="fragment"><td>$\displaystyle\lim_{x\to+\infty}\left(\sqrt{x^2+3x}-x\right)=\lim_{x\to+\infty}\frac{(x^2+3x)-x^2}{\sqrt{x^2+3x}+x}$</td><td>conjugado</td></tr>
+        <tr class="fragment"><td>$\displaystyle=\lim_{x\to+\infty}\frac{3x}{\sqrt{x^2+3x}+x}$</td><td>ahora es $\frac{\infty}{\infty}$</td></tr>
+        <tr class="fragment"><td>$\displaystyle=\lim_{x\to+\infty}\frac{3x}{x\left(\sqrt{1+\frac3x}+1\right)}$</td><td>$\sqrt{x^2}=x$, pues $x&gt;0$</td></tr>
+        <tr class="fragment"><td>$\displaystyle=\frac{3}{\sqrt1+1}=\frac32$</td><td>$\frac3x\to0$</td></tr>
+      </tbody>
+    </table>
+    <p class="fragment">$\therefore\ \displaystyle\lim_{x\to+\infty}\left(\sqrt{x^2+3x}-x\right)=\frac32$.</p>
+  </section>
+
+  <section class="slide denso" data-titulo="Errores típicos de certamen">
+    <table class="data">
+      <thead><tr><th>Error</th><th>Corrección</th></tr></thead>
+      <tbody>
+        <tr><td>Escribir $\lim=\dfrac00=0$ (o $=1$).</td><td class="fragment">$\frac00$ es una <strong>forma</strong>, no un resultado: hay que transformar.</td></tr>
+        <tr><td>Dejar de escribir «$\lim$» antes de sustituir.</td><td class="fragment">Se escribe $\displaystyle\lim_{x\to a}$ en cada línea <strong>hasta</strong> que se sustituye.</td></tr>
+        <tr><td>Cancelar sumandos: $\dfrac{x^2+3}{x^2+5}=\dfrac35$.</td><td class="fragment">Solo se cancelan <strong>factores</strong> de todo el numerador y todo el denominador.</td></tr>
+        <tr><td>Aplicar «los grados» cuando $x\to a$ con $a$ real.</td><td class="fragment">La regla de los grados solo vale para $x\to\pm\infty$.</td></tr>
+        <tr><td>$\sqrt{x^2}=x$ cuando $x\to-\infty$.</td><td class="fragment">$\sqrt{x^2}=|x|=-x$ si $x&lt;0$.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ── PÁGINA WEB embebida: pizarra para trabajar en vivo ── -->
+  <section class="slide sin-margen">
+    <iframe src="https://complementomatematico.github.io/pizarracomplementomatematico/"
+            data-enlace="https://complementomatematico.github.io/pizarracomplementomatematico/"
+            data-etiqueta="Abrir la pizarra"></iframe>
+  </section>
+
+  <!-- ═══════════ CIERRE ═══════════ -->
+  <section class="slide indice" data-actual="Cierre"></section>
+
+  <section class="slide centro denso" data-titulo="Ticket de salida" data-tiempo="5 min">
+    <div class="bloque" data-titulo="Nombra la forma, elige la técnica y calcula">
+      <ol>
+        <li>$\displaystyle\lim_{x\to1}\frac{x^2+x-2}{x^2-1}$</li>
+        <li>$\displaystyle\lim_{x\to0}\frac{x}{\sqrt{x+1}-1}$</li>
+        <li>$\displaystyle\lim_{x\to-\infty}\frac{5x^3-x}{1-2x^3}$</li>
+      </ol>
+    </div>
+    <div class="solucion fragment">
+      <p>1. $\frac00$, factorizar: $\frac32$. &nbsp;·&nbsp; 2. $\frac00$, racionalizar: $2$. &nbsp;·&nbsp; 3. $\frac{\infty}{\infty}$, dividir por $x^3$: $-\frac52$.</p>
+    </div>
+  </section>
+
+  <section class="slide denso" data-titulo="Ejercicios propuestos">
+    <div class="columnas" data-anchos="50,50">
+      <div>
+        <ol>
+          <li>$\displaystyle\lim_{x\to5}\frac{x^2-25}{x^2-6x+5}$</li>
+          <li>$\displaystyle\lim_{x\to2}\frac{x^3-3x^2+4}{x^2-4x+4}$</li>
+          <li>$\displaystyle\lim_{x\to0}\frac{\sqrt{1+x}-\sqrt{1-x}}{x}$</li>
+        </ol>
+      </div>
+      <div>
+        <ol start="4">
+          <li>$\displaystyle\lim_{x\to9}\frac{9-x}{3-\sqrt x}$</li>
+          <li>$\displaystyle\lim_{x\to1}\frac{\sqrt[3]x-1}{\sqrt x-1}$</li>
+          <li>$\displaystyle\lim_{x\to-\infty}\frac{\sqrt{9x^2+1}}{x+2}$</li>
+        </ol>
+      </div>
+    </div>
+    <div class="solucion fragment">
+      <p><strong>Respuestas:</strong> 1. $\frac52$ &nbsp;·&nbsp; 2. $3$ &nbsp;·&nbsp; 3. $1$ &nbsp;·&nbsp; 4. $6$ &nbsp;·&nbsp; 5. $\frac23$ &nbsp;·&nbsp; 6. $-3$</p>
+    </div>
+  </section>
+
+  <section class="slide" data-titulo="Para la próxima clase">
+    <div class="bloque" data-titulo="Antes del sábado">
+      <ul>
+        <li>Resolver los <strong>6 ejercicios propuestos</strong>, nombrando la forma y la técnica.</li>
+        <li>Listado 1 ampliado: <strong>21 y 23</strong> (asíntotas) y <strong>25, 27 y 28</strong> (Gompertz y cazador-presa).</li>
+        <li>Listado 1 ampliado: <strong>21 y 23</strong> (asíntotas) y <strong>25, 27 y 28</strong> (Gompertz y cazador-presa).</li>
+        <li>Rehacer <strong>sin mirar</strong> los ejercicios 3, 6 y 11 de hoy.</li>
+      </ul>
+    </div>
+    <p class="fragment">Martes 22: <strong>Evaluación 1 de Cálculo</strong> (asincrónica, máx. 2 h): límites ε-δ y álgebra de límites.</p>
+    <p class="fragment">Sábado 26: <strong>límites infinitos y al infinito, asíntotas y continuidad</strong>.</p>
+  </section>
+
+  <section class="slide denso" data-titulo="Referencias">
+    <div class="bloque" data-titulo="Bibliografía">
+      <ul>
+        <li>Acheson, D. J. (1990). <em>Elementary fluid dynamics</em>. Oxford University Press. Cap. 2, pp. 26–55. &nbsp;<small>[flujo viscoso y vórtices (el remolino)]</small></li>
+        <li>Spivak, M. (2012). <em>Calculus</em> (3.ª ed. en español). Reverté. &nbsp;<small>[fundamentos de límites]</small></li>
+        <li>Stewart, J. (2012). <em>Cálculo de una variable: Trascendentes tempranas</em> (7.ª ed.). Cengage Learning. &nbsp;<small>[indeterminaciones y límites al infinito]</small></li>
+      </ul>
+    </div>
+    <p><small>Los ejercicios y sus datos numéricos son de elaboración propia, con fines didácticos.</small></p>
+  </section>
+
+  <section class="slide final"></section>
+
+</main>
+
+<!-- Datos de la planificación (no tocar) -->
+<script src="../plan.js"></script>
+<script src="config_presentaciones.js"></script>
+<script src="motor/contexto.js"></script>
+<script src="motor/presentacion.js"></script>
+
+<!-- Animación del vórtice: u(r)=0,1/r (ideal) y w(r)=0,1/r·(1−e^(−400r²)) (Lamb-Oseen) -->
+<script>
+(function () {
+  const AZ = '#001641', R = 0.30, LENTO = 0.1, TAU = Math.PI * 2;
+  const vel = { ideal: r => 0.1 / r, visc: r => r < 1e-6 ? 0 : 0.1 / r * (1 - Math.exp(-400 * r * r)) };
+  const giro = (m, r) => m === 'visc' && r < 1e-4 ? 40 : vel[m](r) / r;                       // rad/s
+  const num = (x, d) => x.toFixed(d).replace('.', ',');
+  document.querySelectorAll('.vo').forEach(v => {
+    const cP = v.querySelector('.plano'), P = cP.getContext('2d'), cG = v.querySelector('.graf'), G = cG.getContext('2d');
+    const sl = v.querySelector('.vo-r'), sec = v.closest('section.slide');
+    let modo = 'ideal', pausa = matchMedia('(prefers-reduced-motion: reduce)').matches, acerca = false, ant = 0, rSel = 0.2, thSel = 0.6, tinta = [], tT = 0;
+    const agua = Array.from({ length: 170 }, (_, i) => ({ r: 0.008 + (R - 0.01) * Math.sqrt((i + 0.5) / 170), t: (i * 2.39996) % TAU }));
+    const echar = () => { tinta = []; tT = 0; for (let b = 0; b < 4; b++) tinta.push(Array.from({ length: 420 }, (_, i) => ({ r: 0.012 + (R - 0.012) * i / 419, t: b * TAU / 4 }))); };
+    echar();
+    const botones = () => { v.querySelectorAll('button[data-modo]').forEach(b => b.classList.toggle('on', b.dataset.modo === modo)); v.querySelector('[data-ac=pausa]').textContent = pausa ? 'Seguir' : 'Pausa'; v.querySelector('[data-ac=acercar]').classList.toggle('on', acerca); };
+    function texto() {
+      const u = vel[modo](rSel);
+      v.querySelector('.vo-num').textContent = 'r = ' + num(rSel * 100, 1) + ' cm  →  rapidez = ' + num(u, u < 10 ? 2 : 0) + ' m/s';
+      const m = v.querySelector('.vo-msg');
+      if (modo === 'ideal') m.innerHTML = rSel <= 0.0045
+        ? '<strong>¡' + num(u, 0) + ' m/s (' + num(u * 3.6, 0) + ' km/h)!</strong> Ningún desagüe gira así: el modelo dejó de ser válido. En r = 0 habría que dividir por cero.'
+        : 'Mientras más cerca del eje, más rápido gira. Si r → 0⁺, la rapidez tiende a <strong>+∞</strong>: el centro es una <strong>singularidad no evitable</strong>.';
+      else m.innerHTML = 'La viscosidad frena el centro: gira como un disco sólido y, si r → 0⁺, la rapidez tiende a <strong>0</strong>. La singularidad es <strong>evitable</strong>.';
+    }
+    function plano() {
+      const W = cP.width, c = W / 2, k = (c - 14) / R;
+      P.clearRect(0, 0, W, W); P.lineCap = 'round';
+      agua.forEach(q => {                                                                   // estela: arco recorrido en un instante
+        const a = Math.min(giro(modo, q.r) * LENTO * 0.22, TAU * 0.97);
+        P.strokeStyle = 'rgba(0,22,65,.38)'; P.lineWidth = 3; P.beginPath(); P.arc(c, c, q.r * k, -q.t, -(q.t - a)); P.stroke();
+      });
+      P.strokeStyle = '#7d88a3'; P.lineWidth = 6; P.lineJoin = 'round';
+      tinta.forEach(b => { P.beginPath(); b.forEach((q, i) => { const x = c + q.r * k * Math.cos(q.t), y = c - q.r * k * Math.sin(q.t); i ? P.lineTo(x, y) : P.moveTo(x, y); }); P.stroke(); });
+      P.setLineDash([10, 9]); P.strokeStyle = AZ; P.lineWidth = 2; P.beginPath(); P.arc(c, c, rSel * k, 0, TAU); P.stroke(); P.setLineDash([]);
+      const x = c + rSel * k * Math.cos(thSel), y = c - rSel * k * Math.sin(thSel);
+      P.beginPath(); P.moveTo(c, c); P.lineTo(x, y); P.stroke();
+      if (modo === 'ideal') { P.beginPath(); P.arc(c, c, 11, 0, TAU); P.fillStyle = '#fff'; P.fill(); P.lineWidth = 5; P.strokeStyle = AZ; P.stroke(); }
+      else { P.beginPath(); P.arc(c, c, 8, 0, TAU); P.fillStyle = AZ; P.fill(); }
+      P.beginPath(); P.arc(x, y, 14, 0, TAU); P.fillStyle = AZ; P.fill(); P.lineWidth = 4; P.strokeStyle = '#fff'; P.stroke();
+    }
+    function grafica() {
+      const W = cG.width, H = cG.height, x0 = 104, y0 = H - 96, xR = W - 30, top = 22, UM = 6, X = r => x0 + (xR - x0) * r / R, Y = u => y0 - (y0 - top) * u / UM;
+      G.clearRect(0, 0, W, H); G.font = "31px 'Source Serif 4', 'Source Serif Pro', Cambria, serif"; G.fillStyle = '#333'; G.strokeStyle = AZ; G.lineWidth = 2.5;
+      G.beginPath(); G.moveTo(x0, y0); G.lineTo(xR, y0); G.stroke();
+      G.setLineDash(modo === 'ideal' ? [12, 9] : []); G.beginPath(); G.moveTo(x0, y0); G.lineTo(x0, top); G.stroke(); G.setLineDash([]);
+      G.textAlign = 'center'; [0, 5, 10, 15, 20, 25, 30].forEach(c => G.fillText(c, X(c / 100), y0 + 38)); G.fillText('distancia al eje r (cm)', (x0 + xR) / 2, H - 14);
+      G.textAlign = 'right'; [0, 2, 4, 6].forEach(u => G.fillText(u, x0 - 12, Y(u) + 11));
+      G.save(); G.translate(34, (y0 + top) / 2); G.rotate(-Math.PI / 2); G.textAlign = 'center'; G.fillText('rapidez (m/s)', 0, 0); G.restore();
+      const curva = (m, col, an, dash) => { G.save(); G.beginPath(); G.rect(x0, top - 6, xR - x0, y0 - top + 8); G.clip(); G.strokeStyle = col; G.lineWidth = an; G.setLineDash(dash); G.beginPath(); for (let i = 0; i <= 700; i++) { const r = 0.0005 + (R - 0.0005) * i / 700, y = Y(Math.min(vel[m](r), 60)); i ? G.lineTo(X(r), y) : G.moveTo(X(r), y); } G.stroke(); G.restore(); };
+      curva(modo === 'ideal' ? 'visc' : 'ideal', '#b3bacb', 4, [10, 9]); curva(modo, AZ, 7, []);
+      const u = vel[modo](rSel), fuera = u > UM, y = fuera ? top + 6 : Y(u);
+      G.fillStyle = AZ; G.beginPath(); G.arc(X(rSel), y, 12, 0, TAU); G.fill();
+      if (fuera) { G.textAlign = 'left'; G.font = "bold 32px 'Source Serif 4', 'Source Serif Pro', Cambria, serif"; G.fillText('↑ se sale de la gráfica: ' + num(u, u < 10 ? 1 : 0) + ' m/s', Math.max(X(rSel) + 26, X(0.024)), y + 12); }
+      G.font = "31px 'Source Serif 4', 'Source Serif Pro', Cambria, serif"; G.textAlign = 'right'; G.fillStyle = AZ; G.fillText(modo === 'ideal' ? 'vórtice ideal: u = 0,1/r' : 'con viscosidad (Lamb-Oseen)', xR - 8, top + 96); G.fillStyle = '#8590aa'; G.fillText(modo === 'ideal' ? 'con viscosidad' : 'vórtice ideal', xR - 8, top + 138);
+    }
+    const dibujar = () => { plano(); grafica(); texto(); };
+    function cuadro(t) {
+      requestAnimationFrame(cuadro);
+      if (!sec.classList.contains('active')) { ant = t; return; }
+      const dt = Math.min((t - ant) / 1000, 0.1); ant = t;
+      if (pausa && !acerca) return;
+      if (acerca) { rSel = Math.max(rSel * Math.exp(-dt * 0.75), 0.001); sl.value = Math.max(1, Math.round(rSel * 1000)); if (rSel <= 0.001) { acerca = false; botones(); } }
+      if (!pausa) {
+        const av = r => giro(modo, r) * LENTO * dt;
+        agua.forEach(q => { q.t = (q.t + av(q.r)) % TAU; }); tinta.forEach(b => b.forEach(q => { q.t += av(q.r); })); thSel = (thSel + av(rSel)) % TAU;
+        if ((tT += dt) > 14) echar();                                                      // la tinta se enrolla y se renueva
+      }
+      dibujar();
+    }
+    v.addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b) return;
+      if (b.dataset.modo) { modo = b.dataset.modo; echar(); }
+      if (b.dataset.ac === 'acercar') { acerca = !acerca; if (acerca && rSel < 0.02) rSel = 0.25; }
+      if (b.dataset.ac === 'tinta') echar();
+      if (b.dataset.ac === 'pausa') pausa = !pausa;
+      botones(); dibujar(); b.blur();
+    });
+    sl.addEventListener('input', () => { acerca = false; rSel = sl.value / 1000; botones(); dibujar(); });
+    sl.addEventListener('change', () => sl.blur());                                          // las flechas vuelven a avanzar la presentación
+    botones(); dibujar(); requestAnimationFrame(cuadro);
+  });
+  // un clic dentro de la animación no avanza la diapositiva
+  document.querySelectorAll('.vo').forEach(v => ['click', 'pointerdown', 'mousedown', 'touchstart', 'touchend'].forEach(n => v.addEventListener(n, e => e.stopPropagation(), { passive: true })));
+})();
+</script>
+</body>
+</html>

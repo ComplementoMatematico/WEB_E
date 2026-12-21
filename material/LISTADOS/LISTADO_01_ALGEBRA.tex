@@ -1,6 +1,6 @@
 %% ================================================================
 %% LISTADO DE EJERCICIOS N.º 1 · ÁLGEBRA
-%% Unidad 1: Lógica, métodos de demostración y propiedades de conjuntos
+%% Unidad 1: Lógica, métodos de demostración y teoría de conjuntos
 %% Programa intensivo dic. 2026 – feb. 2027 · Fernando Ramirez
 %% Compilar con pdflatex (el logo está dos carpetas arriba: ../../logo_cm.png)
 %% ================================================================
@@ -30,7 +30,16 @@
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\Pot}{\mathcal{P}}
 \newcommand{\dsim}{\,\triangle\,}
+\newcommand{\vennt}[4]{% nombres de los tres conjuntos y contenido
+\begin{tikzpicture}[scale=0.98,font=\footnotesize]
+\draw[black!60] (-1.55,-2.75) rectangle (2.85,1.55); \node[font=\scriptsize] at (2.6,-2.5) {$U$};
+\draw[line width=.9pt] (0,0) circle (1.12) (1.3,0) circle (1.12) (0.65,-1.15) circle (1.12);
+\node at (-0.95,1.12) {#1}; \node at (2.2,1.12) {#2}; \node at (1.85,-2.05) {#3};
+#4\end{tikzpicture}}
+\newcommand{\config}[4][0.60]{\begin{minipage}[t]{#1\linewidth}#2\end{minipage}\hfill
+  \begin{minipage}[t]{\dimexpr0.97\linewidth-#1\linewidth\relax}\vspace{-0.8\baselineskip}\centering #3\par\vspace{1pt}{\scriptsize\itshape #4}\end{minipage}}
 \pagestyle{plain}
+\relpenalty=10000\binoppenalty=10000\emergencystretch=3em
 
 \begin{document}
 
@@ -51,11 +60,11 @@ Prof.\ Bastiani Calabrano
 \vspace{8pt}
 \noindent\fcolorbox{black!70}{black!4}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{\centering\vspace{3pt}
 {\Large Listado de Ejercicios - Unidad \# 1}\\[2pt]
-{\normalsize Lógica, métodos de demostración y propiedades de conjuntos}\vspace{3pt}}}
+{\normalsize Lógica, métodos de demostración y teoría de conjuntos}\vspace{3pt}}}
 
 \vspace{6pt}
 {\small\textit{Estudiante:} Fernando Ramirez \hfill \textit{Evaluaciones:} mié.\ 16 y mié.\ 23 de diciembre\\
-\textit{Clases:} mar.\ 15, sáb.\ 19, mar.\ 22 y sáb.\ 26 de diciembre}
+\textit{Clases:} mar.\ 15, mar.\ 22 y sáb.\ 26 de diciembre}
 
 % =================================================================
 \tema{Formalización, tablas de verdad y conectivos}
@@ -101,7 +110,7 @@ Prof.\ Bastiani Calabrano
 \end{enumerate}
 
 % =================================================================
-\tema{Leyes lógicas}
+\tema{Leyes lógicas \normalfont\cite{rosen}}
 \textit{En esta sección no se permiten tablas de verdad. Indique la ley usada en cada paso.}
 \begin{enumerate}[resume]
 \item Simplifique al máximo:
@@ -138,7 +147,7 @@ Prof.\ Bastiani Calabrano
 \end{enumerate}
 
 % =================================================================
-\tema{Métodos de demostración}
+\tema{Métodos de demostración \normalfont\cite{velleman}}
 \begin{enumerate}[resume]
 \item \textit{(Directo)} Sean $a,b,c,n\in\Z$. Recuerde que $a\mid b$ significa que existe $k\in\Z$ tal que $b=ak$. Demuestre que:
 \begin{enumerate}
@@ -196,22 +205,55 @@ Prof.\ Bastiani Calabrano
 \end{enumerate}
 
 % =================================================================
-\tema{Propiedades de conjuntos}
+\tema{Teoría de conjuntos: definiciones y propiedades \normalfont\cite{halmos,velleman}}
+Sean $A,B,C$ subconjuntos de un universo $U$ y sea $x\in U$.
+\begin{center}\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{@{}l@{\qquad}l@{}}
+$x\in A\cup B\iff x\in A\vee x\in B$ & $x\in A^c\iff x\notin A\iff\neg(x\in A)$\\
+$x\in A\cap B\iff x\in A\wedge x\in B$ & $A\subseteq B\iff\forall x\,(x\in A\Rightarrow x\in B)$\\
+$x\in A-B\iff x\in A\wedge x\notin B$ & $A=B\iff A\subseteq B\ \wedge\ B\subseteq A$
+\end{tabular}\end{center}
+Además, para todo $x\in U$: \ «$x\in U$» es siempre V \ y \ «$x\in\emptyset$» es siempre F.
 \begin{enumerate}[resume]
-\item Sean $A,B,C$ subconjuntos de un universo $U$. Demuestre cada igualdad de dos formas: por doble inclusión y con las leyes del álgebra de conjuntos.
+\item \textbf{Propiedades del álgebra de conjuntos.} Demuestre cada propiedad usando \textbf{solo las definiciones y las leyes lógicas}, indicando la ley de cada paso. Las propiedades P1 a P12 se usarán en el resto del listado.
+\begin{enumerate}[label=\textbf{P\arabic*}, leftmargin=2.9em, itemsep=3pt]
+\item \textbf{Idempotencia.} \ $A\cup A=A$ \qquad $A\cap A=A$
+\item \textbf{Conmutatividad.} \ $A\cup B=B\cup A$ \qquad $A\cap B=B\cap A$
+\item \textbf{Asociatividad.} \ $(A\cup B)\cup C=A\cup(B\cup C)$ \qquad $(A\cap B)\cap C=A\cap(B\cap C)$
+\item \textbf{Distributividad.} \ $A\cap(B\cup C)=(A\cap B)\cup(A\cap C)$ \\ $A\cup(B\cap C)=(A\cup B)\cap(A\cup C)$
+\item \textbf{Identidad.} \ $A\cup\emptyset=A$ \qquad $A\cap U=A$
+\item \textbf{Dominación.} \ $A\cup U=U$ \qquad $A\cap\emptyset=\emptyset$
+\item \textbf{Complemento.} \ $A\cup A^c=U$ \qquad $A\cap A^c=\emptyset$ \qquad $U^c=\emptyset$
+\item \textbf{Doble complemento.} \ $(A^c)^c=A$
+\item \textbf{Leyes de De Morgan.} \ $(A\cup B)^c=A^c\cap B^c$ \qquad $(A\cap B)^c=A^c\cup B^c$
+\item \textbf{Absorción.} \ $A\cup(A\cap B)=A$ \qquad $A\cap(A\cup B)=A$
+\item \textbf{Diferencia.} \ $A-B=A\cap B^c$
+\item \textbf{Inclusión.} \ (a) $A\cap B\subseteq A\subseteq A\cup B$. \quad (b) $\emptyset\subseteq A\subseteq U$. \quad (c) Si $A\subseteq B$ y $B\subseteq C$, entonces $A\subseteq C$.
+\end{enumerate}
+
+\item \textbf{Igualdades: dos demostraciones.} Sean $A,B,C\subseteq U$. Demuestre cada igualdad de dos formas:
+\begin{itemize}[leftmargin=2.6em, itemsep=1pt, topsep=2pt]
+\item[\textbf{Op.\,1}] con las definiciones y las leyes lógicas, probando \textbf{las dos inclusiones} por separado;
+\item[\textbf{Op.\,2}] usando \textbf{solo las propiedades P1 a P12}, indicando cuál se usa en cada paso.
+\end{itemize}
 \begin{enumerate}
+\item $A-(B\cup C)=(A-B)\cap(A-C)$
+\item $(A\cup B)-C=(A-C)\cup(B-C)$
+\item $A\cap(B-C)=(A\cap B)-C$
+\item $A-(A-B)=A\cap B$
+\item $A\cup(B-A)=A\cup B$
+\item $(A-B)\cup(A\cap B)=A$
+\item $A-(B-C)=(A-B)\cup(A\cap C)$
 \item $A-(B\cap C)=(A-B)\cup(A-C)$
 \item $(A-B)-C=A-(B\cup C)$
 \item $A\cap(B-C)=(A\cap B)-(A\cap C)$
+\item \textit{(Desafío)} $(A\cup B)\cap(A^c\cup C)=(A\cap C)\cup(A^c\cap B)$
+\end{enumerate}
 \end{enumerate}
 
-\item Simplifique, indicando la ley usada en cada paso:
-\begin{enumerate}
-\item $\big[A\cap(A^c\cup B)\big]\cup\big[B\cap(B\cup C)\big]$
-\item $(A-B)^c\cap(A\cup B)$
-\item $\big[(A\cup B)^c\cup(A\cap B^c)\big]^c$
-\end{enumerate}
-
+% =================================================================
+\tema{Demostraciones con conjuntos}
+\begin{enumerate}[resume]
 \item Demuestre que las siguientes afirmaciones son equivalentes, probando la cadena (a) $\Rightarrow$ (b) $\Rightarrow$ (c) $\Rightarrow$ (d) $\Rightarrow$ (e) $\Rightarrow$ (a):
 \begin{center}
 (a) $A\subseteq B$ \qquad (b) $A\cap B=A$ \qquad (c) $A\cup B=B$ \qquad (d) $A-B=\emptyset$ \qquad (e) $B^c\subseteq A^c$
@@ -247,10 +289,100 @@ Prof.\ Bastiani Calabrano
 \item Demuestre que si $A\neq\emptyset$, $B\neq\emptyset$ y $A\times B=B\times A$, entonces $A=B$.
 \end{enumerate}
 
-\item \textit{(Conteo)}
+\item Simplifique al máximo, indicando la propiedad usada en cada paso:
+\begin{enumerate}
+\item $\big[A\cap(A^c\cup B)\big]\cup\big[B\cap(B\cup C)\big]$
+\item $(A-B)^c\cap(A\cup B)$
+\item $\big[(A\cup B)^c\cup(A\cap B^c)\big]^c$
+\item $\big[(A\cap B)\cup(A\cap B^c)\big]\cup(A^c\cap B)$
+\item $(A\cup B)\cap(A\cup B^c)\cap(A^c\cup B)$
+\item $(A-B)\cup(B-A)\cup(A\cap B)$
+\end{enumerate}
+
+\item \textbf{Inclusiones.} Sean $A,B,C\subseteq U$. Demuestre usando las definiciones:
+\begin{enumerate}
+\item Si $A\subseteq B$, entonces $A\cup C\subseteq B\cup C$.
+\item Si $A\subseteq B$, entonces $A\cap C\subseteq B\cap C$.
+\item Si $A\subseteq B$, entonces $B^c\subseteq A^c$.
+\item Si $A\subseteq B$, entonces $C-B\subseteq C-A$.
+\item $A\subseteq B\cap C\iff(A\subseteq B\ \wedge\ A\subseteq C)$.
+\item $A\cup B\subseteq C\iff(A\subseteq C\ \wedge\ B\subseteq C)$.
+\item Si $A\cup B=A\cap B$, entonces $A=B$. \ Hágalo con Op.\,1 y con Op.\,2.
+\end{enumerate}
+\end{enumerate}
+
+% =================================================================
+\tema{Conteo y lógica en contexto \normalfont\cite{rosen}}
+\begin{enumerate}[resume]
+\item \textbf{La fórmula.}
 \begin{enumerate}
 \item Usando que $\#(X\cup Y)=\#X+\#Y-\#(X\cap Y)$, demuestre la fórmula para $\#(A\cup B\cup C)$.
 \item De $100$ estudiantes, $60$ cursan Álgebra, $55$ Cálculo y $40$ Física; $5$ no cursan ninguna de las tres y exactamente $32$ cursan justo dos. ¿Cuántos cursan las tres? ¿Cuántos cursan exactamente una?
+\end{enumerate}
+
+\item \config{\textbf{Lenguajes de programación.} En una encuesta a $120$ programadores, $70$ usan Python ($P$), $55$ usan Java ($J$) y $45$ usan C++ ($C$). Además, $30$ usan Python y Java, $25$ Python y C++, $20$ Java y C++, y $12$ usan los tres. Escriba cada pregunta como una operación de conjuntos y respóndala:
+\begin{enumerate}
+\item ¿Cuántos usan al menos uno? ¿Y ninguno?
+\item ¿Cuántos usan exactamente uno?
+\item ¿Cuántos usan Python, pero no Java?
+\item ¿Cuántos usan Python o Java, pero no C++?
+\end{enumerate}}{\vennt{$P$}{$J$}{$C$}{}}{Complete el diagrama partiendo por el centro.}
+
+\item \config{\textbf{Un consultorio.} De $150$ pacientes, $84$ tienen hipertensión ($H$), $60$ diabetes ($D$) y $50$ obesidad ($O$); $28$ tienen hipertensión y diabetes, $26$ hipertensión y obesidad, y $20$ diabetes y obesidad. Hay $18$ que no tienen ninguna de las tres.
+\begin{enumerate}
+\item Llame $x$ a los que tienen las tres enfermedades y escriba, en función de $x$, la cantidad de cada región.
+\item Calcule $x$.
+\item El consultorio citará a los que tengan \emph{al menos dos} enfermedades. ¿A cuántos citará?
+\end{enumerate}}{\vennt{$H$}{$D$}{$O$}{\node at (0.65,-0.4) {$x$};}}{La incógnita va en el centro.}
+
+\item \textbf{Divisibilidad y conteo.} Considere los números enteros del $1$ al $1000$.
+\begin{enumerate}
+\item ¿Cuántos son divisibles por $4$? ¿Por $6$? ¿Por $9$?
+\item Demuestre que un número es divisible por $4$ y por $6$ si y solo si es divisible por $12$ (y no necesariamente por $24$). \textit{Indicación:} ejercicio 4.
+\item ¿Cuántos son divisibles por $4$, por $6$ \emph{o} por $9$? ¿Cuántos no son divisibles por ninguno de los tres?
+\end{enumerate}
+
+\item \textbf{Claves de un teléfono.} Una clave tiene $4$ dígitos, que se pueden repetir. Sean $A$ el conjunto de las claves que contienen algún $7$ y $B$ el de las que contienen algún $3$.
+\begin{enumerate}
+\item Describa con palabras $A^c$ y $(A\cup B)^c$, y calcule cuántas claves tiene cada uno.
+\item Calcule $\#A$ y explique por qué conviene contar el complemento.
+\item Usando De Morgan, calcule cuántas claves contienen al menos un $7$ \emph{y} al menos un $3$.
+\end{enumerate}
+
+\item \textbf{Un informe sospechoso.} Un informe afirma que, de $100$ estudiantes, $70$ aprobaron Cálculo, $60$ Álgebra y $50$ Programación; que $45$ aprobaron Cálculo y Álgebra, $40$ Cálculo y Programación, $35$ Álgebra y Programación, y $10$ las tres. Demuestre, \textbf{por reducción al absurdo}, que los datos son imposibles.
+
+\item \config[0.64]{\textbf{¿Cuántos como mínimo?} En un curso de $40$ estudiantes, $28$ aprobaron Álgebra ($A$) y $25$ aprobaron Cálculo ($C$).
+\begin{enumerate}
+\item Demuestre que al menos $13$ aprobaron las dos.
+\item Demuestre que a lo más $25$ aprobaron las dos.
+\item Demuestre que, en general, $\#(A\cap C)\ge\#A+\#C-\#U$.
+\end{enumerate}}{\begin{tikzpicture}[scale=0.9,font=\footnotesize]
+\draw[black!60] (-1.4,-1.35) rectangle (2.75,1.45); \node[font=\scriptsize] at (2.5,-1.12) {$U$};
+\draw[line width=.9pt] (0,0) circle (1.05) (1.35,0) circle (1.05);
+\node at (-0.9,1.1) {$A$}; \node at (2.2,1.1) {$C$}; \node at (0.68,0) {?};
+\end{tikzpicture}}{$\#U=40$, $\#A=28$, $\#C=25$.}
+
+\item \textbf{Permisos en un sistema.} A cada usuario se le asigna un subconjunto de $U=\{$leer, escribir, ejecutar, borrar, compartir$\}$, llamado su \emph{perfil}.
+\begin{enumerate}
+\item ¿Cuántos perfiles distintos existen? Relacione su respuesta con $\Pot(U)$.
+\item ¿Cuántos perfiles incluyen «leer»? ¿Cuántos tienen al menos dos permisos?
+\item Por seguridad, \emph{si un usuario puede escribir, entonces puede leer}. Formalice la regla y cuente cuántos perfiles la cumplen.
+\item Se agrega otra regla: \emph{si puede borrar, entonces puede escribir}. ¿Cuántos perfiles cumplen las dos? ¿Qué se deduce de ellas por silogismo hipotético?
+\end{enumerate}
+
+\item \textbf{Control de acceso.} Un servidor permite entrar «a quien use doble factor y, además, sea administrador o sea un editor que no está bloqueado». Sean $d$: «usa doble factor», $a$: «es administrador», $e$: «es editor» y $b$: «está bloqueado».
+\begin{enumerate}
+\item Formalice la condición de acceso.
+\item Escriba y simplifique su negación, y redáctela en castellano: ¿a quién se le niega la entrada?
+\item De las $16$ combinaciones de valores de verdad de $d,a,e,b$, ¿en cuántas se permite el acceso?
+\item Si $D,A,E,B$ son los conjuntos de usuarios respectivos, escriba el conjunto de los que pueden entrar usando $\cup$, $\cap$ y $-$. ¿Puede entrar un administrador bloqueado? ¿Es eso un error de la regla?
+\end{enumerate}
+
+\item \textit{(Desafío)} \textbf{Comparar dos versiones de un archivo.} Sean $A$ y $B$ conjuntos finitos.
+\begin{enumerate}
+\item Demuestre que $\#(A\dsim B)=\#A+\#B-2\,\#(A\cap B)$.
+\item Un archivo tenía $340$ líneas distintas y su nueva versión tiene $355$; hay $298$ líneas en común. ¿Cuántas líneas cambiaron, contando las eliminadas y las agregadas?
+\item Demuestre que $\#(A\dsim B)$ es par si y solo si $\#A+\#B$ es par.
 \end{enumerate}
 \end{enumerate}
 
@@ -271,11 +403,32 @@ Prof.\ Bastiani Calabrano
 \item[13.] (a) Indicación: $n^3-n=(n-1)\,n\,(n+1)$.
 \item[15.] (a) F. (b) F. (c) F. (d) F. (e) V.
 \item[16.] (a) F. (b) V. (c) V. (d) F.
-\item[19.] (a) $B$. (b) $B$. (c) $B$.
 \item[21.] (c) Indicación: considere los casos $x\in C$ y $x\notin C$.
 \item[23.] (a) F. (b) V. (c) F. (d) V.
 \item[24.] (c) Falso en general.
-\item[25.] (b) Las tres: $14$. Exactamente una: $49$.
+\item[25.] (a) $B$. (b) $B$. (c) $B$. (d) $A\cup B$. (e) $A\cap B$. (f) $A\cup B$.
+\item[27.] (b) Las tres: $14$. Exactamente una: $49$.
+\item[28.] (a) $107$ y $13$. (b) $56$. (c) $40$. (d) $62$.
+\item[29.] (b) $x=12$. (c) $50$ pacientes.
+\item[30.] (a) $250$, $166$ y $111$. (c) $389$ y $611$.
+\item[31.] (a) $6561$ y $4096$. (b) $3439$. (c) $974$.
+\item[32.] Indicación: calcule cuántos aprobaron \emph{solo} Cálculo.
+\item[34.] (a) $32$. (b) $16$ y $26$. (c) $24$. (d) $16$.
+\item[35.] (a) $d\wedge[a\vee(e\wedge\neg b)]$. (b) $\neg d\vee[\neg a\wedge(\neg e\vee b)]$. (c) En $5$. (d) $D\cap[A\cup(E-B)]$.
+\item[36.] (b) $99$ líneas. (c) Indicación: use la parte (a).
 \end{itemize}}
+
+
+% =================================================================
+\needspace{10\baselineskip}
+\tema{Referencias}
+{\small
+\textit{Textos de consulta para los contenidos del listado. Los enunciados, los contextos y los datos numéricos de los problemas aplicados son de elaboración propia, con fines didácticos.}
+\renewcommand{\section}[2]{}
+\begin{thebibliography}{99}\setlength{\itemsep}{2pt}
+\bibitem{rosen} Rosen, K. H. (2004). \textit{Matemática discreta y sus aplicaciones} (5.ª ed.). McGraw-Hill. \ [Lógica proposicional, cuantificadores, conjuntos y conteo: ejercicios 1 a 9, 16, 17 y 27 a 36.]
+\bibitem{velleman} Velleman, D. J. (2019). \textit{How to prove it: A structured approach} (3.ª ed.). Cambridge University Press. \ [Métodos de demostración y demostraciones con conjuntos: ejercicios 10 a 15 y 18 a 26.]
+\bibitem{halmos} Halmos, P. R. (1974). \textit{Naive set theory}. Springer. \ [Teoría de conjuntos: ejercicios 18 a 24.]
+\end{thebibliography}}
 
 \end{document}

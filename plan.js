@@ -1,7 +1,7 @@
-/* Generado por la Planificación General el 2026-12-20 20:53.
+/* Generado por la Planificación General el 2026-12-21 20:01.
    NO editar a mano: se reescribe al publicar. */
 window.PLAN_ESTUDIANTE = {
-  "generado": "2026-12-20T20:53",
+  "generado": "2026-12-21T20:01",
   "estudiante": {
     "nombre": "Fernando Ramirez",
     "asignatura": "2° año Ingeniería en Informática"
@@ -617,7 +617,7 @@ window.PLAN_ESTUDIANTE = {
           "pres": true,
           "linea": "CAL",
           "asinc": false,
-          "fecha": "2026-12-20",
+          "fecha": "2026-12-21",
           "inicio": "21:00",
           "fin": "22:00",
           "estado": "proxima",
@@ -626,6 +626,73 @@ window.PLAN_ESTUDIANTE = {
         },
         {
           "n": 5,
+          "unidad": "C2",
+          "tipo": "T",
+          "tema": "Indeterminaciones 0/0 e ∞/∞: factorización y racionalización",
+          "objetivo": "Resolver indeterminaciones algebraicas eligiendo la técnica adecuada.",
+          "material": [],
+          "agenda": [
+            {
+              "texto": "Activación: ¿basta con sustituir?",
+              "min": 5
+            },
+            {
+              "texto": "Indeterminación evitable y no evitable; el remolino",
+              "min": 7
+            },
+            {
+              "texto": "Factorización: ejercicios 1 a 4",
+              "min": 16
+            },
+            {
+              "texto": "Racionalización y fracciones: ejercicios 5 a 9",
+              "min": 17
+            },
+            {
+              "texto": "Formas ∞/∞ e ∞ − ∞: ejercicios 10 a 12",
+              "min": 10
+            },
+            {
+              "texto": "Cierre y ticket de salida",
+              "min": 5
+            }
+          ],
+          "archivo": "P20261214_S07",
+          "guia": false,
+          "pres": true,
+          "linea": "CAL",
+          "asinc": false,
+          "fecha": "2026-12-21",
+          "inicio": "22:00",
+          "fin": "23:00",
+          "estado": "programada",
+          "nl": 3,
+          "totl": 22
+        },
+        {
+          "n": 6,
+          "unidad": "C1",
+          "tipo": "EV",
+          "tema": "Evaluación 1 · Límites por definición ε-δ y álgebra de límites",
+          "objetivo": "Demostrar y calcular límites (clases 1 y 2 de Cálculo).",
+          "material": [],
+          "agenda": [],
+          "archivo": "",
+          "guia": false,
+          "pres": false,
+          "linea": "CAL",
+          "asinc": true,
+          "fecha": "2026-12-22",
+          "inicio": "10:00",
+          "fin": "12:00",
+          "estado": "programada",
+          "ventana": "durante el día · máx. 2 h",
+          "proximaEval": true,
+          "nl": 1,
+          "totl": 11
+        },
+        {
+          "n": 7,
           "unidad": "A1",
           "tipo": "P",
           "tema": "Métodos de demostración; cuantificadores y su negación",
@@ -666,54 +733,12 @@ window.PLAN_ESTUDIANTE = {
           "pres": true,
           "linea": "ALG",
           "asinc": false,
-          "fecha": "2026-12-20",
-          "inicio": "22:00",
-          "fin": "23:00",
-          "estado": "programada",
-          "nl": 2,
-          "totl": 22
-        },
-        {
-          "n": 6,
-          "unidad": "C2",
-          "tipo": "T",
-          "tema": "Indeterminaciones 0/0 e ∞/∞: factorización y racionalización",
-          "objetivo": "Resolver indeterminaciones algebraicas eligiendo la técnica adecuada.",
-          "material": [],
-          "agenda": [],
-          "archivo": "",
-          "guia": false,
-          "pres": false,
-          "linea": "CAL",
-          "asinc": false,
-          "fecha": "2026-12-21",
+          "fecha": "2026-12-22",
           "inicio": "21:00",
           "fin": "22:00",
           "estado": "programada",
-          "nl": 3,
+          "nl": 2,
           "totl": 22
-        },
-        {
-          "n": 7,
-          "unidad": "C1",
-          "tipo": "EV",
-          "tema": "Evaluación 1 · Límites por definición ε-δ y álgebra de límites",
-          "objetivo": "Demostrar y calcular límites (clases 1 y 2 de Cálculo).",
-          "material": [],
-          "agenda": [],
-          "archivo": "",
-          "guia": false,
-          "pres": false,
-          "linea": "CAL",
-          "asinc": true,
-          "fecha": "2026-12-22",
-          "inicio": "10:00",
-          "fin": "12:00",
-          "estado": "programada",
-          "ventana": "durante el día · máx. 2 h",
-          "proximaEval": true,
-          "nl": 1,
-          "totl": 11
         },
         {
           "n": 8,
@@ -722,15 +747,40 @@ window.PLAN_ESTUDIANTE = {
           "tema": "Conjuntos: inclusión, igualdad y demostración de propiedades",
           "objetivo": "Demostrar propiedades de conjuntos por doble inclusión y con las leyes del álgebra de conjuntos.",
           "material": [],
-          "agenda": [],
-          "archivo": "",
+          "agenda": [
+            {
+              "texto": "Activación: ¿pertenece o está incluido?",
+              "min": 5
+            },
+            {
+              "texto": "De la lógica a los conjuntos: definiciones",
+              "min": 6
+            },
+            {
+              "texto": "Propiedades P1 a P12 y su demostración",
+              "min": 12
+            },
+            {
+              "texto": "Igualdades con Op. 1 y Op. 2: ejercicio 19",
+              "min": 20
+            },
+            {
+              "texto": "Inclusiones y contraejemplos",
+              "min": 12
+            },
+            {
+              "texto": "Cierre y ticket de salida",
+              "min": 5
+            }
+          ],
+          "archivo": "P20261214_S08",
           "guia": false,
-          "pres": false,
+          "pres": true,
           "linea": "ALG",
           "asinc": false,
           "fecha": "2026-12-22",
-          "inicio": "21:00",
-          "fin": "22:00",
+          "inicio": "22:00",
+          "fin": "23:00",
           "estado": "programada",
           "nl": 3,
           "totl": 22
@@ -2475,7 +2525,7 @@ window.PLAN_ESTUDIANTE = {
       "pres": true,
       "linea": "CAL",
       "asinc": false,
-      "fecha": "2026-12-20",
+      "fecha": "2026-12-21",
       "inicio": "21:00",
       "fin": "22:00",
       "estado": "proxima",
@@ -2484,6 +2534,73 @@ window.PLAN_ESTUDIANTE = {
     },
     {
       "n": 5,
+      "unidad": "C2",
+      "tipo": "T",
+      "tema": "Indeterminaciones 0/0 e ∞/∞: factorización y racionalización",
+      "objetivo": "Resolver indeterminaciones algebraicas eligiendo la técnica adecuada.",
+      "material": [],
+      "agenda": [
+        {
+          "texto": "Activación: ¿basta con sustituir?",
+          "min": 5
+        },
+        {
+          "texto": "Indeterminación evitable y no evitable; el remolino",
+          "min": 7
+        },
+        {
+          "texto": "Factorización: ejercicios 1 a 4",
+          "min": 16
+        },
+        {
+          "texto": "Racionalización y fracciones: ejercicios 5 a 9",
+          "min": 17
+        },
+        {
+          "texto": "Formas ∞/∞ e ∞ − ∞: ejercicios 10 a 12",
+          "min": 10
+        },
+        {
+          "texto": "Cierre y ticket de salida",
+          "min": 5
+        }
+      ],
+      "archivo": "P20261214_S07",
+      "guia": false,
+      "pres": true,
+      "linea": "CAL",
+      "asinc": false,
+      "fecha": "2026-12-21",
+      "inicio": "22:00",
+      "fin": "23:00",
+      "estado": "programada",
+      "nl": 3,
+      "totl": 22
+    },
+    {
+      "n": 6,
+      "unidad": "C1",
+      "tipo": "EV",
+      "tema": "Evaluación 1 · Límites por definición ε-δ y álgebra de límites",
+      "objetivo": "Demostrar y calcular límites (clases 1 y 2 de Cálculo).",
+      "material": [],
+      "agenda": [],
+      "archivo": "",
+      "guia": false,
+      "pres": false,
+      "linea": "CAL",
+      "asinc": true,
+      "fecha": "2026-12-22",
+      "inicio": "10:00",
+      "fin": "12:00",
+      "estado": "programada",
+      "ventana": "durante el día · máx. 2 h",
+      "proximaEval": true,
+      "nl": 1,
+      "totl": 11
+    },
+    {
+      "n": 7,
       "unidad": "A1",
       "tipo": "P",
       "tema": "Métodos de demostración; cuantificadores y su negación",
@@ -2524,54 +2641,12 @@ window.PLAN_ESTUDIANTE = {
       "pres": true,
       "linea": "ALG",
       "asinc": false,
-      "fecha": "2026-12-20",
-      "inicio": "22:00",
-      "fin": "23:00",
-      "estado": "programada",
-      "nl": 2,
-      "totl": 22
-    },
-    {
-      "n": 6,
-      "unidad": "C2",
-      "tipo": "T",
-      "tema": "Indeterminaciones 0/0 e ∞/∞: factorización y racionalización",
-      "objetivo": "Resolver indeterminaciones algebraicas eligiendo la técnica adecuada.",
-      "material": [],
-      "agenda": [],
-      "archivo": "",
-      "guia": false,
-      "pres": false,
-      "linea": "CAL",
-      "asinc": false,
-      "fecha": "2026-12-21",
+      "fecha": "2026-12-22",
       "inicio": "21:00",
       "fin": "22:00",
       "estado": "programada",
-      "nl": 3,
+      "nl": 2,
       "totl": 22
-    },
-    {
-      "n": 7,
-      "unidad": "C1",
-      "tipo": "EV",
-      "tema": "Evaluación 1 · Límites por definición ε-δ y álgebra de límites",
-      "objetivo": "Demostrar y calcular límites (clases 1 y 2 de Cálculo).",
-      "material": [],
-      "agenda": [],
-      "archivo": "",
-      "guia": false,
-      "pres": false,
-      "linea": "CAL",
-      "asinc": true,
-      "fecha": "2026-12-22",
-      "inicio": "10:00",
-      "fin": "12:00",
-      "estado": "programada",
-      "ventana": "durante el día · máx. 2 h",
-      "proximaEval": true,
-      "nl": 1,
-      "totl": 11
     },
     {
       "n": 8,
@@ -2580,15 +2655,40 @@ window.PLAN_ESTUDIANTE = {
       "tema": "Conjuntos: inclusión, igualdad y demostración de propiedades",
       "objetivo": "Demostrar propiedades de conjuntos por doble inclusión y con las leyes del álgebra de conjuntos.",
       "material": [],
-      "agenda": [],
-      "archivo": "",
+      "agenda": [
+        {
+          "texto": "Activación: ¿pertenece o está incluido?",
+          "min": 5
+        },
+        {
+          "texto": "De la lógica a los conjuntos: definiciones",
+          "min": 6
+        },
+        {
+          "texto": "Propiedades P1 a P12 y su demostración",
+          "min": 12
+        },
+        {
+          "texto": "Igualdades con Op. 1 y Op. 2: ejercicio 19",
+          "min": 20
+        },
+        {
+          "texto": "Inclusiones y contraejemplos",
+          "min": 12
+        },
+        {
+          "texto": "Cierre y ticket de salida",
+          "min": 5
+        }
+      ],
+      "archivo": "P20261214_S08",
       "guia": false,
-      "pres": false,
+      "pres": true,
       "linea": "ALG",
       "asinc": false,
       "fecha": "2026-12-22",
-      "inicio": "21:00",
-      "fin": "22:00",
+      "inicio": "22:00",
+      "fin": "23:00",
       "estado": "programada",
       "nl": 3,
       "totl": 22

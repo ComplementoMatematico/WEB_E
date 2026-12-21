@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clase 03 · Conjuntos: inclusión, igualdad y demostraciones</title>
+<link rel="stylesheet" href="motor/presentacion.css">
+<link rel="stylesheet" href="mi_estilo.css">
+<style>
+  /* «Tu turno»: elegir la ley de cada paso (solo para esta clase) */
+  .juego select { font: inherit; font-size: .95em; width: 100%; padding: 1px 6px; border: 1px solid #001641; border-radius: 6px; background: #fff; color: #001641; }
+  .juego select.ok { background: #e9edf5; font-weight: 700; }
+  .juego select.no { border-style: dashed; color: #555; text-decoration: line-through; }
+  .juego table.pasos td { padding: 3px 10px; }
+  .juego-barra { display: flex; gap: 12px; align-items: center; margin-top: 8px; font-size: 20px; }
+  .juego-barra button { font: inherit; padding: 5px 14px; border-radius: 6px; border: 1px solid #001641; background: #fff; color: #001641; cursor: pointer; }
+  .juego-barra button.pri { background: #001641; color: #fff; }
+  .juego-msg { font-weight: 600; color: #001641; }
+  table.data.pasos td:first-child { white-space: nowrap; }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════════════════
+     CLASE 03 DE ÁLGEBRA (P20261214_S08) · Fernando Ramirez · Martes 22 de diciembre · 22:00–23:00
+     Álgebra · Unidad 1: Lógica y teoría de conjuntos
+     Tema: Conjuntos: inclusión, igualdad y demostración de propiedades
+     Ejercicios: Listado 1 (18, 19(a), 19(d), 20, 23 y 26(c))
+     Portada, objetivo y agenda se llenan solos desde ../plan.js.
+     ═══════════════════════════════════════════════════════════════════ -->
+<main class="presentacion" data-subtitulo="Clase 03 · Conjuntos: inclusión, igualdad y demostraciones">
+
+  <section class="slide portada"></section>
+  <section class="slide agenda"></section>
+  <section class="slide objetivo"></section>
+
+  <section class="slide indice" data-actual="Activación"></section>
+
+  <section class="slide denso" data-titulo="¿Pertenece o está incluido?" data-tiempo="5 min">
+    <p>Sea $A=\{1,\ 2,\ \{2,3\}\}$. ¿Verdadero o falso? <strong>Notar que</strong> $A$ tiene <strong>tres</strong> elementos, y uno de ellos es un conjunto.</p>
+    <div class="columnas" data-anchos="50,50">
+      <table class="data"><thead><tr><th>Afirmación</th><th>Valor</th></tr></thead><tbody>
+        <tr><td>$2\in A$</td><td class="fragment"><strong>V</strong></td></tr>
+        <tr><td>$\{2\}\in A$</td><td class="fragment"><strong>F</strong>: $\{2\}$ no está en la lista</td></tr>
+        <tr><td>$\{2\}\subseteq A$</td><td class="fragment"><strong>V</strong>, pues $2\in A$</td></tr>
+        <tr><td>$\{2,3\}\in A$</td><td class="fragment"><strong>V</strong>: es un elemento</td></tr>
+      </tbody></table>
+      <table class="data"><thead><tr><th>Afirmación</th><th>Valor</th></tr></thead><tbody>
+        <tr><td>$\{2,3\}\subseteq A$</td><td class="fragment"><strong>F</strong>, pues $3\notin A$</td></tr>
+        <tr><td>$\{\{2,3\}\}\subseteq A$</td><td class="fragment"><strong>V</strong>, pues $\{2,3\}\in A$</td></tr>
+        <tr><td>$\emptyset\subseteq A$</td><td class="fragment"><strong>V</strong>, siempre</td></tr>
+        <tr><td>$\emptyset\in A$</td><td class="fragment"><strong>F</strong>: no está en la lista</td></tr>
+      </tbody></table>
+    </div>
+    <p class="fragment"><span class="rojo">$\in$ compara un elemento con un conjunto; $\subseteq$ compara dos conjuntos.</span></p>
+  </section>
+
+  <section class="slide indice" data-actual="Desarrollo"></section>
+
+  <section class="slide denso" data-titulo="De la lógica a los conjuntos">
+    <p>Todo lo que demostramos con leyes lógicas <strong>se traduce</strong> a conjuntos, mirando la proposición «$x\in A$»:</p>
+    <table class="data"><thead><tr><th>Lógica</th><th>Conjuntos</th><th>Definición</th></tr></thead><tbody>
+      <tr><td>$p\vee q$</td><td>$A\cup B$</td><td>$x\in A\cup B\iff x\in A\vee x\in B$</td></tr>
+      <tr class="fragment"><td>$p\wedge q$</td><td>$A\cap B$</td><td>$x\in A\cap B\iff x\in A\wedge x\in B$</td></tr>
+      <tr class="fragment"><td>$\neg p$</td><td>$A^c$</td><td>$x\in A^c\iff x\notin A$</td></tr>
+      <tr class="fragment"><td>$p\wedge\neg q$</td><td>$A-B$</td><td>$x\in A-B\iff x\in A\wedge x\notin B$</td></tr>
+      <tr class="fragment"><td>$p\Rightarrow q$</td><td>$A\subseteq B$</td><td>$A\subseteq B\iff\forall x\,(x\in A\Rightarrow x\in B)$</td></tr>
+      <tr class="fragment"><td>$p\Leftrightarrow q$</td><td>$A=B$</td><td>$A=B\iff A\subseteq B\ \wedge\ B\subseteq A$</td></tr>
+      <tr class="fragment"><td>V &nbsp;y&nbsp; F</td><td>$U$ &nbsp;y&nbsp; $\emptyset$</td><td>«$x\in U$» es siempre V; «$x\in\emptyset$» es siempre F</td></tr>
+    </tbody></table>
+  </section>
+
+  <section class="slide denso" data-titulo="Cómo se demuestra en conjuntos">
+    <table class="data"><thead><tr><th>Para probar…</th><th>Se escribe…</th></tr></thead><tbody>
+      <tr><td>$X\subseteq Y$</td><td>«Sea $x\in X$ …» y se llega a «$x\in Y$».</td></tr>
+      <tr class="fragment"><td>$X=Y$</td><td><strong>Doble inclusión:</strong> (i) $X\subseteq Y$ &nbsp;y&nbsp; (ii) $Y\subseteq X$.</td></tr>
+      <tr class="fragment"><td>«Si $A\subseteq B$, entonces …»</td><td><strong>Hip:</strong> $\forall x\,(x\in A\Rightarrow x\in B)$. Se usa cuando aparezca $x\in A$.</td></tr>
+      <tr class="fragment"><td>$X=\emptyset$</td><td><strong>Absurdo:</strong> supongamos que existe $x\in X$ … $\rightarrow\!\leftarrow$</td></tr>
+      <tr class="fragment"><td>que una igualdad es <strong>falsa</strong></td><td><strong>Contraejemplo</strong> con conjuntos pequeños y concretos.</td></tr>
+    </tbody></table>
+    <div class="observacion fragment" data-titulo="Los métodos son los de la clase anterior"><p>El elemento $x$ debe ser <strong>arbitrario</strong>: no se elige un valor particular. Un diagrama de Venn <span class="rojo">ayuda a conjeturar, pero no demuestra</span>.</p></div>
+  </section>
+
+  <section class="slide denso" data-titulo="Propiedades del álgebra de conjuntos" data-escala="1.3">
+    <table class="data"><thead><tr><th></th><th>Propiedad</th><th>Con $\cup$</th><th>Con $\cap$</th></tr></thead><tbody>
+      <tr><td>P1</td><td>Idempotencia</td><td>$A\cup A=A$</td><td>$A\cap A=A$</td></tr>
+      <tr><td>P2</td><td>Conmutatividad</td><td>$A\cup B=B\cup A$</td><td>$A\cap B=B\cap A$</td></tr>
+      <tr><td>P3</td><td>Asociatividad</td><td>$(A\cup B)\cup C=A\cup(B\cup C)$</td><td>$(A\cap B)\cap C=A\cap(B\cap C)$</td></tr>
+      <tr><td>P4</td><td>Distributividad</td><td>$A\cup(B\cap C)=(A\cup B)\cap(A\cup C)$</td><td>$A\cap(B\cup C)=(A\cap B)\cup(A\cap C)$</td></tr>
+      <tr><td>P5</td><td>Identidad</td><td>$A\cup\emptyset=A$</td><td>$A\cap U=A$</td></tr>
+      <tr><td>P6</td><td>Dominación</td><td>$A\cup U=U$</td><td>$A\cap\emptyset=\emptyset$</td></tr>
+      <tr><td>P7</td><td>Complemento</td><td>$A\cup A^c=U$</td><td>$A\cap A^c=\emptyset$</td></tr>
+      <tr><td>P8</td><td>Doble complemento</td><td colspan="2">$(A^c)^c=A$</td></tr>
+      <tr><td>P9</td><td>De Morgan</td><td>$(A\cup B)^c=A^c\cap B^c$</td><td>$(A\cap B)^c=A^c\cup B^c$</td></tr>
+      <tr><td>P10</td><td>Absorción</td><td>$A\cup(A\cap B)=A$</td><td>$A\cap(A\cup B)=A$</td></tr>
+      <tr><td>P11</td><td>Diferencia</td><td colspan="2">$A-B=A\cap B^c$</td></tr>
+      <tr><td>P12</td><td>Inclusión</td><td colspan="2">$A\cap B\subseteq A\subseteq A\cup B$; $\quad$ si $A\subseteq B$ y $B\subseteq C$, entonces $A\subseteq C$</td></tr>
+    </tbody></table>
+  </section>
+
+  <section class="slide denso" data-titulo="Demostrar una propiedad · P9, De Morgan" data-tiempo="4 min">
+    <p><strong>PDQ</strong> $(A\cup B)^c=A^c\cap B^c$. &nbsp;<strong>Demostración:</strong> con definiciones y leyes lógicas. Sea $x\in U$.</p>
+<table class="data pasos"><tbody>
+  <tr><td>$x\in(A\cup B)^c$</td><td></td></tr>
+  <tr class="fragment"><td>$\Longleftrightarrow\ \neg(x\in A\cup B)$</td><td>definición de complemento</td></tr>
+  <tr class="fragment"><td>$\Longleftrightarrow\ \neg(x\in A\vee x\in B)$</td><td>definición de unión</td></tr>
+  <tr class="fragment"><td>$\Longleftrightarrow\ \neg(x\in A)\wedge\neg(x\in B)$</td><td>De Morgan</td></tr>
+  <tr class="fragment"><td>$\Longleftrightarrow\ x\in A^c\wedge x\in B^c$</td><td>definición de complemento</td></tr>
+  <tr class="fragment"><td>$\Longleftrightarrow\ x\in A^c\cap B^c$</td><td>definición de intersección</td></tr>
+</tbody></table>
+    <p class="fragment"><strong>Notar que</strong> cada paso es un «$\iff$»: hacia abajo prueba $\subseteq$ y hacia arriba prueba $\supseteq$. $\ \therefore\ (A\cup B)^c=A^c\cap B^c$. $\ \square$</p>
+  </section>
+
+  <section class="slide denso" data-titulo="Tu turno · P4, distributividad" data-tiempo="4 min">
+    <p><strong>PDQ</strong> $A\cap(B\cup C)=(A\cap B)\cup(A\cap C)$. &nbsp;Elige la definición o la ley que justifica cada paso.</p>
+    <div class="juego"><table class="data pasos"><tbody>
+  <tr><td>$x\in A\cap(B\cup C)$</td><td>punto de partida</td></tr>
+  <tr><td>$\Longleftrightarrow\ x\in A\ \wedge\ x\in B\cup C$</td><td><select data-ley="definición de intersección" aria-label="Paso 1"><option value="">elige…</option><option>absorción</option><option>asociatividad</option><option>conmutatividad</option><option>De Morgan</option><option>definición de complemento</option><option>definición de intersección</option><option>definición de unión</option><option>distributividad</option></select></td></tr>
+  <tr><td>$\Longleftrightarrow\ x\in A\wedge(x\in B\vee x\in C)$</td><td><select data-ley="definición de unión" aria-label="Paso 2"><option value="">elige…</option><option>absorción</option><option>asociatividad</option><option>conmutatividad</option><option>De Morgan</option><option>definición de complemento</option><option>definición de intersección</option><option>definición de unión</option><option>distributividad</option></select></td></tr>
+  <tr><td>$\Longleftrightarrow\ (x\in A\wedge x\in B)\vee(x\in A\wedge x\in C)$</td><td><select data-ley="distributividad" aria-label="Paso 3"><option value="">elige…</option><option>absorción</option><option>asociatividad</option><option>conmutatividad</option><option>De Morgan</option><option>definición de complemento</option><option>definición de intersección</option><option>definición de unión</option><option>distributividad</option></select></td></tr>
+  <tr><td>$\Longleftrightarrow\ x\in A\cap B\ \vee\ x\in A\cap C$</td><td><select data-ley="definición de intersección" aria-label="Paso 4"><option value="">elige…</option><option>absorción</option><option>asociatividad</option><option>conmutatividad</option><option>De Morgan</option><option>definición de complemento</option><option>definición de intersección</option><option>definición de unión</option><option>distributividad</option></select></td></tr>
+  <tr><td>$\Longleftrightarrow\ x\in(A\cap B)\cup(A\cap C)$</td><td><select data-ley="definición de unión" aria-label="Paso 5"><option value="">elige…</option><option>absorción</option><option>asociatividad</option><option>conmutatividad</option><option>De Morgan</option><option>definición de complemento</option><option>definición de intersección</option><option>definición de unión</option><option>distributividad</option></select></td></tr>
+</tbody></table><div class="juego-barra"><button type="button" class="pri" data-accion="comprobar">Comprobar</button><button type="button" data-accion="limpiar">Limpiar</button><span class="juego-msg"></span></div></div>
+    <p class="fragment">$\therefore\ A\cap(B\cup C)=(A\cap B)\cup(A\cap C)$. $\ \square$ &nbsp;Es la distributividad lógica, traducida.</p>
+  </section>
+
+  <section class="slide indice" data-actual="Ejercicios"></section>
+
+  <section class="slide denso" data-titulo="Dos formas de demostrar una igualdad">
+    <div class="columnas" data-anchos="50,50">
+      <div class="bloque" data-titulo="Op. 1 · Con elementos">
+        <ul><li>Usa <strong>definiciones y leyes lógicas</strong>.</li><li>Se prueban <strong>las dos inclusiones</strong>: (i) $\subseteq$ y (ii) $\supseteq$.</li><li>Empieza con «Sea $x\in\dots$».</li><li>Cada paso lleva su ley.</li></ul>
+      </div>
+      <div class="bloque fragment" data-titulo="Op. 2 · Con propiedades">
+        <ul><li>Usa <strong>solo P1 a P12</strong>, que ya están demostradas.</li><li>No aparece ningún $x$: se trabaja con conjuntos.</li><li>Es una cadena de «$=$».</li><li>Cada paso cita la propiedad.</li></ul>
+      </div>
+    </div>
+    <div class="observacion fragment" data-titulo="No mezclar">
+      <p>En la Op. 1 se escribe $\wedge,\vee,\neg$ entre <strong>proposiciones</strong>; en la Op. 2, $\cap,\cup,{}^c$ entre <strong>conjuntos</strong>. Escribir «$x\in A\cap x\in B$» o «$A\wedge B$» <span class="rojo">no tiene sentido</span>.</p>
+    </div>
+  </section>
+
+  <section class="slide denso" data-titulo="Ejercicio 19(a) · Op. 1 (i)" data-escala="1.5" data-tiempo="5 min">
+    <p><strong>PDQ</strong> $A-(B\cup C)=(A-B)\cap(A-C)$. &nbsp;<strong>(i)</strong> <strong>PDQ</strong> $A-(B\cup C)\subseteq(A-B)\cap(A-C)$. &nbsp;Sea $x\in A-(B\cup C)$:</p>
+<table class="data pasos"><tbody>
+  <tr><td>$x\in A-(B\cup C)$</td><td></td></tr>
+  <tr class="fragment"><td>$\Longrightarrow\ x\in A\ \wedge\ x\notin B\cup C$</td><td>definición de diferencia</td></tr>
+  <tr class="fragment"><td>$\Longrightarrow\ x\in A\wedge\neg(x\in B\vee x\in C)$</td><td>definición de unión</td></tr>
+  <tr class="fragment"><td>$\Longrightarrow\ x\in A\wedge(x\notin B\wedge x\notin C)$</td><td>De Morgan</td></tr>
+  <tr class="fragment"><td>$\Longrightarrow\ (x\in A\wedge x\in A)\wedge(x\notin B\wedge x\notin C)$</td><td>idempotencia</td></tr>
+  <tr class="fragment"><td>$\Longrightarrow\ (x\in A\wedge x\notin B)\wedge(x\in A\wedge x\notin C)$</td><td>conmutatividad y asociatividad</td></tr>
+  <tr class="fragment"><td>$\Longrightarrow\ x\in A-B\ \wedge\ x\in A-C$</td><td>definición de diferencia</td></tr>
+  <tr class="fragment"><td>$\Longrightarrow\ x\in(A-B)\cap(A-C)$</td><td>definición de intersección</td></tr>
+</tbody></table>
+    <p class="fragment">Luego $A-(B\cup C)\subseteq(A-B)\cap(A-C)$. &nbsp;<strong>Notar que</strong> la idempotencia «duplica» $x\in A$ para repartirlo en los dos paréntesis.</p>
+  </section>
+
+  <section class="slide denso" data-titulo="Ejercicio 19(a) · Op. 1 (ii)" data-tiempo="3 min">
+    <p><strong>(ii)</strong> <strong>PDQ</strong> $(A-B)\cap(A-C)\subseteq A-(B\cup C)$. &nbsp;Sea $x\in(A-B)\cap(A-C)$:</p>
+<table class="data pasos"><tbody>
+  <tr><td>$x\in(A-B)\cap(A-C)$</td><td></td></tr>
+  <tr class="fragment"><td>$\Longrightarrow\ x\in A-B\ \wedge\ x\in A-C$</td><td>definición de intersección</td></tr>
+  <tr class="fragment"><td>$\Longrightarrow\ (x\in A\wedge x\notin B)\wedge(x\in A\wedge x\notin C)$</td><td>definición de diferencia</td></tr>
+  <tr class="fragment"><td>$\Longrightarrow\ (x\in A\wedge x\in A)\wedge(x\notin B\wedge x\notin C)$</td><td>conmutatividad y asociatividad</td></tr>
+  <tr class="fragment"><td>$\Longrightarrow\ x\in A\wedge(x\notin B\wedge x\notin C)$</td><td>idempotencia</td></tr>
+  <tr class="fragment"><td>$\Longrightarrow\ x\in A\wedge\neg(x\in B\vee x\in C)$</td><td>De Morgan</td></tr>
+  <tr class="fragment"><td>$\Longrightarrow\ x\in A\ \wedge\ x\notin B\cup C$</td><td>definición de unión</td></tr>
+  <tr class="fragment"><td>$\Longrightarrow\ x\in A-(B\cup C)$</td><td>definición de diferencia</td></tr>
+</tbody></table>
+    <p class="fragment">Luego $(A-B)\cap(A-C)\subseteq A-(B\cup C)$. &nbsp;De (i) y (ii), por doble inclusión, $\ \therefore\ A-(B\cup C)=(A-B)\cap(A-C)$. $\ \square$</p>
+  </section>
+
+  <section class="slide denso" data-titulo="Ejercicio 19(a) · Op. 2" data-tiempo="3 min">
+    <div class="columnas" data-anchos="70,30">
+      <div>
+        <p><strong>PDQ</strong> $A-(B\cup C)=(A-B)\cap(A-C)$, usando solo P1 a P12.</p>
+<table class="data pasos"><tbody>
+  <tr><td>$A-(B\cup C)$</td><td></td></tr>
+  <tr class="fragment"><td>$=\ A\cap(B\cup C)^c$</td><td>P11 · diferencia</td></tr>
+  <tr class="fragment"><td>$=\ A\cap(B^c\cap C^c)$</td><td>P9 · De Morgan</td></tr>
+  <tr class="fragment"><td>$=\ (A\cap A)\cap(B^c\cap C^c)$</td><td>P1 · idempotencia</td></tr>
+  <tr class="fragment"><td>$=\ (A\cap B^c)\cap(A\cap C^c)$</td><td>P2 y P3 · conmut. y asoc.</td></tr>
+  <tr class="fragment"><td>$=\ (A-B)\cap(A-C)$</td><td>P11 · diferencia</td></tr>
+</tbody></table>
+        <p class="fragment">$\therefore\ A-(B\cup C)=(A-B)\cap(A-C)$. $\ \square$</p>
+      </div>
+      <div style="text-align:center"><svg viewBox="0 0 260 235" style="width:100%;max-width:300px" role="img" aria-label="Diagrama de Venn de A menos la unión de B y C">
+          <defs><mask id="mA"><rect width="260" height="235" fill="#000"/><circle cx="95" cy="85" r="58" fill="#fff"/><circle cx="165" cy="85" r="58" fill="#000"/><circle cx="130" cy="148" r="58" fill="#000"/></mask></defs>
+          <rect x="2" y="2" width="256" height="231" fill="#fff" stroke="#001641" stroke-width="1.5"/>
+          <rect width="260" height="235" fill="#001641" opacity=".55" mask="url(#mA)"/>
+          <g fill="none" stroke="#001641" stroke-width="2"><circle cx="95" cy="85" r="58"/><circle cx="165" cy="85" r="58"/><circle cx="130" cy="148" r="58"/></g>
+          <g fill="#001641" font-family="Georgia,serif" font-style="italic" font-size="17"><text x="34" y="40">A</text><text x="215" y="40">B</text><text x="186" y="196">C</text><text x="238" y="222">U</text></g></svg><p><small>Elementos que están en $A$, pero no en $B$ ni en $C$.</small></p></div>
+    </div>
+  </section>
+
+  <section class="slide denso" data-titulo="Ejercicio 19(d) · Op. 1 (i)" data-tiempo="4 min">
+    <p><strong>PDQ</strong> $A-(A-B)=A\cap B$. &nbsp;<strong>(i)</strong> <strong>PDQ</strong> $A-(A-B)\subseteq A\cap B$. &nbsp;Sea $x\in A-(A-B)$:</p>
+<table class="data pasos"><tbody>
+  <tr><td>$x\in A-(A-B)$</td><td></td></tr>
+  <tr class="fragment"><td>$\Longrightarrow\ x\in A\ \wedge\ x\notin A-B$</td><td>definición de diferencia</td></tr>
+  <tr class="fragment"><td>$\Longrightarrow\ x\in A\wedge\neg(x\in A\wedge x\notin B)$</td><td>definición de diferencia</td></tr>
+  <tr class="fragment"><td>$\Longrightarrow\ x\in A\wedge(x\notin A\vee x\in B)$</td><td>De Morgan y doble negación</td></tr>
+  <tr class="fragment"><td>$\Longrightarrow\ (x\in A\wedge x\notin A)\vee(x\in A\wedge x\in B)$</td><td>distributividad</td></tr>
+  <tr class="fragment"><td>$\Longrightarrow\ \mathrm{F}\vee(x\in A\wedge x\in B)$</td><td>contradicción</td></tr>
+  <tr class="fragment"><td>$\Longrightarrow\ x\in A\wedge x\in B$</td><td>identidad</td></tr>
+  <tr class="fragment"><td>$\Longrightarrow\ x\in A\cap B$</td><td>definición de intersección</td></tr>
+</tbody></table>
+    <p class="fragment">Luego $A-(A-B)\subseteq A\cap B$. &nbsp;<span class="rojo">Cuidado: $\neg(x\in A\wedge x\notin B)$ se niega con De Morgan y cambia a «$\vee$».</span></p>
+  </section>
+
+  <section class="slide denso" data-titulo="Ejercicio 19(d) · Op. 1 (ii)" data-tiempo="2 min">
+    <p><strong>(ii)</strong> <strong>PDQ</strong> $A\cap B\subseteq A-(A-B)$. &nbsp;Sea $x\in A\cap B$:</p>
+<table class="data pasos"><tbody>
+  <tr><td>$x\in A\cap B$</td><td></td></tr>
+  <tr class="fragment"><td>$\Longrightarrow\ x\in A\wedge x\in B$</td><td>definición de intersección</td></tr>
+  <tr class="fragment"><td>$\Longrightarrow\ \mathrm{F}\vee(x\in A\wedge x\in B)$</td><td>identidad</td></tr>
+  <tr class="fragment"><td>$\Longrightarrow\ (x\in A\wedge x\notin A)\vee(x\in A\wedge x\in B)$</td><td>contradicción</td></tr>
+  <tr class="fragment"><td>$\Longrightarrow\ x\in A\wedge(x\notin A\vee x\in B)$</td><td>distributividad</td></tr>
+  <tr class="fragment"><td>$\Longrightarrow\ x\in A\wedge\neg(x\in A\wedge x\notin B)$</td><td>De Morgan y doble negación</td></tr>
+  <tr class="fragment"><td>$\Longrightarrow\ x\in A\ \wedge\ x\notin A-B$</td><td>definición de diferencia</td></tr>
+  <tr class="fragment"><td>$\Longrightarrow\ x\in A-(A-B)$</td><td>definición de diferencia</td></tr>
+</tbody></table>
+    <p class="fragment">Luego $A\cap B\subseteq A-(A-B)$. &nbsp;De (i) y (ii), por doble inclusión, $\ \therefore\ A-(A-B)=A\cap B$. $\ \square$</p>
+  </section>
+
+  <section class="slide denso" data-titulo="Tu turno · Ejercicio 19(d) con Op. 2" data-tiempo="3 min">
+    <p><strong>PDQ</strong> $A-(A-B)=A\cap B$. &nbsp;¿Qué propiedad justifica cada paso?</p>
+    <div class="juego"><table class="data pasos"><tbody>
+  <tr><td>$A-(A-B)$</td><td>punto de partida</td></tr>
+  <tr><td>$=\ A\cap(A\cap B^c)^c$</td><td><select data-ley="P11 · diferencia (dos veces)" aria-label="Paso 1"><option value="">elige…</option><option>P1 · idempotencia</option><option>P2 y P3 · conmut. y asoc.</option><option>P2 y P5 · conmut. e identidad</option><option>P4 · distributividad</option><option>P7 · complemento</option><option>P8 · doble complemento</option><option>P9 · De Morgan</option><option>P11 · diferencia (dos veces)</option></select></td></tr>
+  <tr><td>$=\ A\cap\big(A^c\cup(B^c)^c\big)$</td><td><select data-ley="P9 · De Morgan" aria-label="Paso 2"><option value="">elige…</option><option>P1 · idempotencia</option><option>P2 y P3 · conmut. y asoc.</option><option>P2 y P5 · conmut. e identidad</option><option>P4 · distributividad</option><option>P7 · complemento</option><option>P8 · doble complemento</option><option>P9 · De Morgan</option><option>P11 · diferencia (dos veces)</option></select></td></tr>
+  <tr><td>$=\ A\cap(A^c\cup B)$</td><td><select data-ley="P8 · doble complemento" aria-label="Paso 3"><option value="">elige…</option><option>P1 · idempotencia</option><option>P2 y P3 · conmut. y asoc.</option><option>P2 y P5 · conmut. e identidad</option><option>P4 · distributividad</option><option>P7 · complemento</option><option>P8 · doble complemento</option><option>P9 · De Morgan</option><option>P11 · diferencia (dos veces)</option></select></td></tr>
+  <tr><td>$=\ (A\cap A^c)\cup(A\cap B)$</td><td><select data-ley="P4 · distributividad" aria-label="Paso 4"><option value="">elige…</option><option>P1 · idempotencia</option><option>P2 y P3 · conmut. y asoc.</option><option>P2 y P5 · conmut. e identidad</option><option>P4 · distributividad</option><option>P7 · complemento</option><option>P8 · doble complemento</option><option>P9 · De Morgan</option><option>P11 · diferencia (dos veces)</option></select></td></tr>
+  <tr><td>$=\ \emptyset\cup(A\cap B)$</td><td><select data-ley="P7 · complemento" aria-label="Paso 5"><option value="">elige…</option><option>P1 · idempotencia</option><option>P2 y P3 · conmut. y asoc.</option><option>P2 y P5 · conmut. e identidad</option><option>P4 · distributividad</option><option>P7 · complemento</option><option>P8 · doble complemento</option><option>P9 · De Morgan</option><option>P11 · diferencia (dos veces)</option></select></td></tr>
+  <tr><td>$=\ A\cap B$</td><td><select data-ley="P2 y P5 · conmut. e identidad" aria-label="Paso 6"><option value="">elige…</option><option>P1 · idempotencia</option><option>P2 y P3 · conmut. y asoc.</option><option>P2 y P5 · conmut. e identidad</option><option>P4 · distributividad</option><option>P7 · complemento</option><option>P8 · doble complemento</option><option>P9 · De Morgan</option><option>P11 · diferencia (dos veces)</option></select></td></tr>
+</tbody></table><div class="juego-barra"><button type="button" class="pri" data-accion="comprobar">Comprobar</button><button type="button" data-accion="limpiar">Limpiar</button><span class="juego-msg"></span></div></div>
+    <p class="fragment">$\therefore\ A-(A-B)=A\cap B$. $\ \square$</p>
+  </section>
+
+  <section class="slide denso" data-titulo="Inclusiones · Ejercicio 26(c)" data-tiempo="3 min">
+    <p><strong>PDQ</strong> si $A\subseteq B$, entonces $B^c\subseteq A^c$.</p>
+    <p class="fragment"><strong>Demostración.</strong> <strong>Hip:</strong> $A\subseteq B\iff\forall x\,(x\in A\Rightarrow x\in B)\iff\forall x\,(x\notin B\Rightarrow x\notin A)$ &nbsp;<small>[contrarrecíproca]</small></p>
+    <p class="fragment">Sea $x\in B^c$:</p>
+<table class="data pasos"><tbody>
+  <tr><td>$x\in B^c$</td><td></td></tr>
+  <tr class="fragment"><td>$\Longrightarrow\ x\notin B$</td><td>definición de complemento</td></tr>
+  <tr class="fragment"><td>$\Longrightarrow\ x\notin A$</td><td>hipótesis, forma contrarrecíproca</td></tr>
+  <tr class="fragment"><td>$\Longrightarrow\ x\in A^c$</td><td>definición de complemento</td></tr>
+</tbody></table>
+    <p class="fragment">$\therefore\ $ si $A\subseteq B$, entonces $B^c\subseteq A^c$. $\ \square$ &nbsp;<strong>Notar que</strong> es el método contrarrecíproco, traducido a conjuntos.</p>
+  </section>
+
+  <section class="slide denso" data-titulo="Una equivalencia útil · Ejercicio 20" data-tiempo="4 min">
+    <p><strong>PDQ</strong> $A\subseteq B\iff A\cap B=A$.</p>
+    <div class="columnas" data-anchos="50,50">
+      <div class="fragment">
+        <p>($\Rightarrow$) <strong>Hip:</strong> $A\subseteq B$. &nbsp;<strong>PDQ</strong> $A\cap B=A$.</p>
+        <p><strong>(i)</strong> $A\cap B\subseteq A$: siempre se cumple [P12].</p>
+        <p><strong>(ii)</strong> $A\subseteq A\cap B$. Sea $x\in A$. Por hipótesis $x\in B$, así</p>
+        $$x\in A\wedge x\in B\iff x\in A\cap B$$
+        <p>De (i) y (ii), $\ A\cap B=A$.</p>
+      </div>
+      <div class="fragment">
+        <p>($\Leftarrow$) <strong>Hip:</strong> $A\cap B=A$. &nbsp;<strong>PDQ</strong> $A\subseteq B$.</p>
+        <p>Sea $x\in A$:</p>
+        $$\begin{aligned}x\in A&amp;\Longrightarrow x\in A\cap B&amp;&amp;\text{[hipótesis]}\\ &amp;\Longrightarrow x\in B&amp;&amp;\text{[P12]}\end{aligned}$$
+        <p>Luego $A\subseteq B$.</p>
+      </div>
+    </div>
+    <p class="fragment">$\therefore\ A\subseteq B\iff A\cap B=A$. $\ \square$</p>
+  </section>
+
+  <section class="slide denso" data-titulo="Refutar con un contraejemplo · Ejercicio 23" data-tiempo="4 min">
+    <table class="data"><thead><tr><th>Afirmación falsa</th><th>Contraejemplo</th></tr></thead><tbody>
+      <tr><td>Si $A\cup C=B\cup C$, entonces $A=B$.</td><td class="fragment">$A=\{1\}$, $B=\emptyset$, $C=\{1\}$: $\ A\cup C=\{1\}=B\cup C$, pero $A\neq B$.</td></tr>
+      <tr><td>Si $A\subseteq B\cup C$, entonces $A\subseteq B$ o $A\subseteq C$.</td><td class="fragment">$A=\{1,2\}$, $B=\{1\}$, $C=\{2\}$: $\ A\subseteq B\cup C$, pero $A\not\subseteq B$ y $A\not\subseteq C$.</td></tr>
+      <tr><td>$A-(B-C)=(A-B)-C$.</td><td class="fragment">$A=C=\{1\}$, $B=\emptyset$: $\ A-(B-C)=\{1\}$, pero $(A-B)-C=\emptyset$.</td></tr>
+    </tbody></table>
+    <div class="observacion fragment" data-titulo="Ojo: en conjuntos no se «cancela»"><p>De $A\cup C=B\cup C$ <span class="rojo">no se puede</span> tachar $C$. Pero si <strong>además</strong> $A\cap C=B\cap C$, entonces sí $A=B$ (ejercicio 23(b)).</p></div>
+  </section>
+
+  <section class="slide denso" data-titulo="Errores típicos de certamen">
+    <table class="data"><thead><tr><th>Error</th><th>Corrección</th></tr></thead><tbody>
+      <tr><td>Probar una sola inclusión y concluir «$=$».</td><td class="fragment">La igualdad necesita (i) <strong>y</strong> (ii).</td></tr>
+      <tr><td>«Demostrar» con un diagrama de Venn o con un ejemplo.</td><td class="fragment">Sirven para conjeturar o refutar, no para demostrar.</td></tr>
+      <tr><td>$x\notin B\cup C\iff x\notin B\vee x\notin C$.</td><td class="fragment">Por De Morgan: $\ x\notin B\wedge x\notin C$.</td></tr>
+      <tr><td>Escribir $A\wedge B$ o $x\in A\cap x\in B$.</td><td class="fragment">$\wedge$ une proposiciones; $\cap$ une conjuntos.</td></tr>
+      <tr><td>Confundir $1\in A$ con $1\subseteq A$.</td><td class="fragment">Lo correcto es $1\in A$, o bien $\{1\}\subseteq A$.</td></tr>
+    </tbody></table>
+  </section>
+
+  <!-- ── PÁGINA WEB embebida: pizarra para trabajar en vivo ── -->
+  <section class="slide sin-margen">
+    <iframe src="https://complementomatematico.github.io/pizarracomplementomatematico/"
+            data-enlace="https://complementomatematico.github.io/pizarracomplementomatematico/"
+            data-etiqueta="Abrir la pizarra"></iframe>
+  </section>
+
+  <section class="slide indice" data-actual="Cierre"></section>
+
+  <section class="slide centro denso" data-titulo="Ticket de salida" data-tiempo="5 min">
+    <div class="bloque" data-titulo="Responde en tu cuaderno">
+      <ol>
+        <li>Si $A=\{1,\{1\}\}$, ¿es verdad que $\{1\}\in A$? ¿Y que $\{1\}\subseteq A$?</li>
+        <li>Demuestra con la Op. 2 que $A\cap(A^c\cup B)=A\cap B$.</li>
+        <li>¿Cómo empieza la demostración de $X\subseteq Y$, y a qué debe llegar?</li>
+      </ol>
+    </div>
+    <div class="solucion fragment">
+      <p>1. Las dos son V. &nbsp;·&nbsp; 2. $=(A\cap A^c)\cup(A\cap B)$ [P4] $=\emptyset\cup(A\cap B)$ [P7] $=A\cap B$ [P2 y P5]. &nbsp;·&nbsp; 3. «Sea $x\in X$»; debe llegar a $x\in Y$.</p>
+    </div>
+  </section>
+
+  <section class="slide denso" data-titulo="Para la próxima clase" data-escala="1.5">
+    <div class="columnas" data-anchos="66,34">
+      <div>
+        <div class="bloque" data-titulo="Listado de Ejercicios N.º 1">
+          <ul>
+            <li><strong>18</strong> (propiedades): P1, P7, P8, P10 y P11.</li>
+            <li><strong>19</strong>: (b), (e) y (g), con Op. 1 y Op. 2.</li>
+            <li><strong>26</strong>: (b), (d) y (g). &nbsp;<strong>Conteo:</strong> 28 y 34.</li>
+          </ul>
+        </div>
+        <p class="fragment">Miércoles 23: <strong>Evaluación 2 de Álgebra</strong> (global; énfasis en métodos de demostración, cuantificadores y conjuntos).</p>
+        <p class="fragment">Sábado 26: <strong>conjunto potencia, diferencia simétrica, producto cartesiano y conteo</strong>.</p>
+      </div>
+      <div style="text-align:center">
+        <div class="qr" data-url="https://complementomatematico.github.io/WEB_E/material/LISTADOS/LISTADO_01_ALGEBRA.pdf" data-etiqueta="Listado 1 (PDF)"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide denso" data-titulo="Referencias">
+    <div class="bloque" data-titulo="Bibliografía">
+      <ul>
+        <li>Halmos, P. R. (1974). <em>Naive set theory</em>. Springer. &nbsp;<small>[teoría de conjuntos]</small></li>
+        <li>Rosen, K. H. (2004). <em>Matemática discreta y sus aplicaciones</em> (5.ª ed.). McGraw-Hill. &nbsp;<small>[operaciones y propiedades de conjuntos]</small></li>
+        <li>Velleman, D. J. (2019). <em>How to prove it: A structured approach</em> (3.ª ed.). Cambridge University Press. &nbsp;<small>[demostraciones con conjuntos]</small></li>
+      </ul>
+    </div>
+    <p><small>Los ejercicios y sus datos numéricos son de elaboración propia, con fines didácticos.</small></p>
+  </section>
+
+  <section class="slide final"></section>
+
+</main>
+
+<!-- Datos de la planificación (no tocar) -->
+<script src="../plan.js"></script>
+<script src="config_presentaciones.js"></script>
+<script src="motor/contexto.js"></script>
+<script src="motor/presentacion.js"></script>
+
+<!-- «Tu turno»: elegir la ley de cada paso y comprobar -->
+<script>
+(function () {
+  const msg = (j, t) => { j.querySelector('.juego-msg').textContent = t; };
+  document.addEventListener('change', e => {
+    const s = e.target.closest && e.target.closest('.juego select'); if (!s) return;
+    s.classList.remove('ok', 'no'); msg(s.closest('.juego'), '');
+    s.blur();                                              // así las flechas vuelven a avanzar la presentación
+  });
+  document.addEventListener('click', e => {
+    const j = e.target.closest && e.target.closest('.juego'); if (!j) return;
+    e.stopPropagation();                                   // que un clic aquí no avance la diapositiva
+    const b = e.target.closest('button'); if (!b) return;
+    const ss = [...j.querySelectorAll('select')];
+    if (b.dataset.accion === 'limpiar') { ss.forEach(s => { s.value = ''; s.classList.remove('ok', 'no'); }); msg(j, ''); }
+    if (b.dataset.accion === 'comprobar') {
+      let bien = 0, vacias = 0;
+      ss.forEach(s => {
+        s.classList.remove('ok', 'no');
+        if (!s.value) { vacias++; return; }
+        const ok = s.value === s.dataset.ley; s.classList.add(ok ? 'ok' : 'no'); if (ok) bien++;
+      });
+      msg(j, bien === ss.length ? '✓ Demostración completa: cada paso quedó justificado.'
+        : bien + ' de ' + ss.length + ' correctas' + (bien + vacias < ss.length ? ' · revisa las tachadas' : '') + (vacias ? ' · faltan ' + vacias : ''));
+    }
+    b.blur();
+  }, true);
+})();
+</script>
+</body>
+</html>

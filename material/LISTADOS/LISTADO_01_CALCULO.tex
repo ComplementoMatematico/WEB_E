@@ -1,6 +1,6 @@
 %% ================================================================
 %% LISTADO DE EJERCICIOS N.º 1 · CÁLCULO DIFERENCIAL E INTEGRAL
-%% Unidad 1: Límites por definición (epsilon-delta)
+%% Unidades 1 y 2: límites por definición, indeterminaciones y límites en contexto
 %% Programa intensivo dic. 2026 – feb. 2027 · Fernando Ramirez
 %% Compilar con pdflatex (el logo está dos carpetas arriba: ../../logo_cm.png)
 %% ================================================================
@@ -16,13 +16,30 @@
 \usepackage{enumitem}
 \usepackage{array}
 \usepackage[hidelinks]{hyperref}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\usepackage{needspace}
+\pgfplotsset{compat=1.17}
+\usetikzlibrary{arrows.meta,decorations.markings}
+\definecolor{cm}{RGB}{0,22,65}
+\pgfplotsset{ctx/.style={width=\linewidth,height=5.3cm,axis lines=left,clip=true,
+  tick label style={font=\scriptsize},label style={font=\footnotesize},title style={font=\footnotesize,yshift=-4pt},
+  every axis plot/.append style={line width=1.1pt,color=cm,samples=120},
+  /pgf/number format/use comma,/pgf/number format/1000 sep={},
+  legend style={font=\scriptsize,draw=none,fill=white,fill opacity=.85,text opacity=1},legend cell align=left}}
+\tikzset{asi/.style={dashed,black!55,line width=.8pt,samples=2}}
+% problema con figura al lado: \config[ancho del texto]{texto}{figura}{pie}
+\newcommand{\config}[4][0.56]{\begin{minipage}[t]{#1\linewidth}#2\end{minipage}\hfill
+  \begin{minipage}[t]{\dimexpr0.97\linewidth-#1\linewidth\relax}\vspace{-0.8\baselineskip}\centering #3\par\vspace{1pt}{\scriptsize\itshape #4}\end{minipage}}
+% las fórmulas no se cortan al final de la línea
+\relpenalty=10000\binoppenalty=10000\emergencystretch=3em
 \graphicspath{{../../}{./}}
 
 % ---------- estilo del listado ----------
 \setlength{\parindent}{0pt}
 \setlist[enumerate,1]{label=\arabic*., leftmargin=*, itemsep=10pt, topsep=8pt}
 \setlist[enumerate,2]{label=(\alph*), itemsep=4pt, topsep=4pt}
-\newcommand{\tema}[1]{\par\vspace{10pt}\noindent\fbox{\textsc{#1}}\par\vspace{2pt}}
+\newcommand{\tema}[1]{\par\needspace{5\baselineskip}\vspace{10pt}\noindent\fbox{\textsc{#1}}\par\vspace{2pt}}
 \newcommand{\eps}{\varepsilon}
 \newcommand{\R}{\mathbb{R}}
 \pagestyle{plain}
@@ -45,12 +62,12 @@ Prof.\ Bastiani Calabrano
 
 \vspace{8pt}
 \noindent\fcolorbox{black!70}{black!4}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{\centering\vspace{3pt}
-{\Large Listado de Ejercicios - Unidad \# 1}\\[2pt]
-{\normalsize Límites por definición ($\eps$-$\delta$)}\vspace{3pt}}}
+{\Large Listado de Ejercicios - Unidades \# 1 y \# 2}\\[2pt]
+{\normalsize Límites por definición ($\eps$-$\delta$), indeterminaciones y límites en contexto}\vspace{3pt}}}
 
 \vspace{6pt}
-{\small\textit{Estudiante:} Fernando Ramirez \hfill \textit{Evaluación:} dom.\ 20 de diciembre\\
-\textit{Clases:} lun.\ 14 y sáb.\ 19 de diciembre}
+{\small\textit{Estudiante:} Fernando Ramirez \hfill \textit{Evaluación 1:} mar.\ 22 de diciembre (ejercicios 1 a 17)\\
+\textit{Clases:} lun.\ 14, lun.\ 21 y sáb.\ 26 de diciembre}
 
 % =================================================================
 \tema{Noción intuitiva y límites laterales}
@@ -85,7 +102,7 @@ f(x)=\begin{cases} ax+1 & \text{si } x<2,\\ x^2-a & \text{si } x\ge 2. \end{case
 \end{enumerate}
 
 % =================================================================
-\tema{Definición $\varepsilon$-$\delta$}
+\tema{Definición $\varepsilon$-$\delta$ \normalfont\cite{spivak}}
 \begin{enumerate}[resume]
 \item Escriba la definición formal de $\displaystyle\lim_{x\to a}f(x)=L$ e interprétela gráficamente. Luego, usando cuantificadores, escriba la negación de esa definición, es decir, qué significa que $\displaystyle\lim_{x\to a}f(x)\neq L$.
 
@@ -159,6 +176,253 @@ f(x)=\begin{cases} ax+1 & \text{si } x<2,\\ x^2-a & \text{si } x\ge 2. \end{case
 \end{enumerate}
 
 % =================================================================
+\needspace{9\baselineskip}
+\tema{Indeterminaciones \normalfont\cite{stewart}}
+\begin{enumerate}[resume]
+\item Calcule los siguientes límites, nombrando la forma y la técnica usada:
+\begin{enumerate}
+\item $\displaystyle\lim_{x\to 3}\frac{x^3-27}{x^2-9}$
+\item $\displaystyle\lim_{x\to 1}\frac{x^3-x^2-x+1}{x^3-3x+2}$
+\item $\displaystyle\lim_{x\to 0}\frac{\sqrt{4+x}-\sqrt{4-x}}{x}$
+\item $\displaystyle\lim_{x\to -2}\frac{\frac1x+\frac12}{x+2}$
+\item $\displaystyle\lim_{x\to 1}\frac{\sqrt{x}-1}{\sqrt[3]{x}-1}$
+\end{enumerate}
+
+\item Clasifique la indeterminación como \textbf{evitable} o \textbf{no evitable (asintótica)}. Si es evitable, calcule el límite; si no lo es, calcule los límites laterales y escriba la asíntota.
+\begin{enumerate}
+\item $\displaystyle\lim_{x\to 2}\frac{x^2-x-2}{x^2-4}$
+\item $\displaystyle\lim_{x\to 1}\frac{x+3}{(x-1)^2}$
+\item $\displaystyle\lim_{x\to 1}\frac{x^2-1}{(x-1)^2}$
+\end{enumerate}
+
+\item Calcule:
+\begin{enumerate}
+\item $\displaystyle\lim_{x\to +\infty}\frac{2x^3-x}{5x^3+4x^2}$
+\item $\displaystyle\lim_{x\to -\infty}\frac{\sqrt{9x^2-x}}{2x+1}$
+\item $\displaystyle\lim_{x\to +\infty}\left(\sqrt{x^2+6x}-\sqrt{x^2-2x}\right)$
+\item $\displaystyle\lim_{x\to +\infty}\frac{3\cdot2^x+5}{2^x-1}$
+\item $\displaystyle\lim_{x\to +\infty}\frac{x^2+\operatorname{sen}x}{x^2}$
+\end{enumerate}
+\end{enumerate}
+
+% =================================================================
+\needspace{14\baselineskip}
+\tema{La división por cero en modelos: asíntotas verticales}
+\noindent\fcolorbox{black!40}{black!3}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{\small
+\textbf{Para recordar.} \ $\displaystyle\lim_{x\to a^-}f(x)=+\infty$ significa que \ $\forall M>0\ \exists\delta>0:\ a-\delta<x<a\Rightarrow f(x)>M$. \ En ese caso, la recta $x=a$ es \textbf{asíntota vertical}. En un modelo físico, una división por cero avisa que se llegó al \textbf{borde de validez} del modelo.}}
+\begin{enumerate}[resume]
+\item \config{\textbf{Un servidor que se satura.} \cite{kleinrock} Un servidor atiende como máximo $50$ solicitudes por segundo. Si llegan en promedio $\lambda$ solicitudes por segundo, el tiempo medio de respuesta (en segundos) es
+\[ T(\lambda)=\frac{1}{50-\lambda},\qquad 0\le\lambda<50. \]
+\begin{enumerate}
+\item Calcule $T(0)$, $T(40)$ y $T(49)$.
+\item Pruebe, con la definición, que
+\[ \lim_{\lambda\to50^-}T(\lambda)=+\infty. \]
+\item ¿Por qué la indeterminación \emph{no} es evitable? Interprete la asíntota.
+\item ¿Hasta qué $\lambda$ se garantiza $T\le0{,}2$~segundos?
+\end{enumerate}}{\begin{tikzpicture}\begin{axis}[ctx,xlabel={$\lambda$ (solicitudes/s)},ylabel={$T$ (s)},xmin=0,xmax=56,ymin=0,ymax=1.1,xtick={0,10,20,30,40,50},ytick={0,0.5,1},yticklabels={$0$,$0{,}5$,$1$}]
+\addplot[domain=0:49.1]{1/(50-x)};
+\draw[asi] (axis cs:50,0)--(axis cs:50,1.1);
+\end{axis}\end{tikzpicture}}{El tiempo de respuesta explota cuando $\lambda\to50^-$.}
+
+\item \config{\textbf{Una lente convergente.} \cite{hecht} Si un objeto está a $p$~cm de una lente de distancia focal $10$~cm, su imagen se forma a
+\[ q(p)=\frac{10p}{p-10}\ \text{ cm},\qquad p>0,\ p\neq10. \]
+Si $q>0$ la imagen es real; si $q<0$, es virtual.
+\begin{enumerate}
+\item Calcule $\displaystyle\lim_{p\to10^+}q(p)$ y $\displaystyle\lim_{p\to10^-}q(p)$. ¿Qué ocurre con la imagen al cruzar el foco?
+\item Pruebe analíticamente que, si el objeto está muy lejos, la imagen se forma en el foco:
+\[ \lim_{p\to+\infty}q(p)=10. \]
+\item Escriba las dos asíntotas de la gráfica.
+\end{enumerate}}{\begin{tikzpicture}\begin{axis}[ctx,xlabel={$p$ (cm)},ylabel={$q$ (cm)},xmin=0,xmax=50,ymin=-60,ymax=70,axis x line=middle,axis y line=left,xlabel style={at={(axis description cs:0.5,-0.02)},anchor=north},xtick={10,20,30,40},ytick={-40,-20,10,40}]
+\addplot[domain=0:8.6]{10*x/(x-10)};
+\addplot[domain=11.6:50]{10*x/(x-10)};
+\draw[asi] (axis cs:10,-60)--(axis cs:10,70);
+\draw[asi] (axis cs:0,10)--(axis cs:50,10);
+\end{axis}\end{tikzpicture}}{Asíntota vertical en el foco y asíntota horizontal $q=10$.}
+
+\item \textbf{Un vórtice en un fluido (Navier-Stokes en una variable).} \cite{acheson} En un desagüe, el agua gira alrededor de un eje. Si el flujo es estacionario y la rapidez $u$ depende solo de la distancia $r>0$ al eje, las ecuaciones de Navier-Stokes en la dirección del giro se reducen a una ecuación en \emph{una sola variable}:
+\[ \frac{d}{dr}\left[\frac1r\,\frac{d}{dr}\big(r\,u\big)\right]=0,\qquad\text{cuyas soluciones son}\qquad u(r)=C_1\,r+\frac{C_2}{r}. \]
+Con el agua en reposo lejos del eje ($C_1=0$) se obtiene el \textbf{vórtice ideal}. Suponga que, con $r$ en metros, la rapidez y la presión son
+\[ u(r)=\frac{0{,}1}{r}\ \text{ m/s},\qquad\qquad p(r)=101\,325-\frac{5}{r^2}\ \text{ Pa}. \]
+
+\begin{minipage}[t]{0.42\linewidth}\vspace{0pt}\centering
+\begin{tikzpicture}[scale=0.92]
+\foreach \rr/\w in {0.35/2.0,0.65/1.55,1.0/1.15,1.4/0.85,1.85/0.6,2.35/0.4}{
+  \draw[color=cm,line width=\w pt,postaction={decorate,decoration={markings,mark=at position 0.12 with {\arrow{Stealth[length=5pt]}},mark=at position 0.62 with {\arrow{Stealth[length=5pt]}}}}] (0,0) circle (\rr);}
+\fill[white] (0,0) circle (3.2pt); \draw[color=cm,line width=1pt] (0,0) circle (3.2pt);
+\draw[->,black!70] (0,0)--(-38:2.6) node[right,font=\footnotesize,black]{$r$};
+\node[font=\scriptsize,align=center] at (0,-2.75) {singularidad en $r=0$};
+\end{tikzpicture}\par{\scriptsize\itshape Líneas de corriente: más gruesas donde el agua gira más rápido.}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.55\linewidth}\vspace{0pt}\centering
+\begin{tikzpicture}\begin{axis}[ctx,height=6cm,xlabel={$r$ (m)},ylabel={rapidez (m/s)},xmin=0,xmax=0.4,ymin=0,ymax=3.2,xtick={0,0.1,0.2,0.3,0.4},legend pos=north east,scaled ticks=false]
+\addplot[domain=0.0305:0.4]{0.1/x}; \addlegendentry{ideal: $u(r)=0{,}1/r$}
+\addplot[domain=0.0005:0.4,dash pattern=on 5pt off 2pt]{0.1/x*(1-exp(-400*x*x))}; \addlegendentry{con viscosidad: $w(r)$}
+\end{axis}\end{tikzpicture}\par{\scriptsize\itshape El eje vertical ($r=0$) es asíntota del vórtice ideal. La viscosidad la elimina.}
+\end{minipage}
+\begin{enumerate}
+\item Calcule $u(0{,}1)$, $u(0{,}01)$ y $u(0{,}001)$. ¿Le parece físicamente posible el último valor?
+\item Pruebe que $\displaystyle\lim_{r\to0^+}u(r)=+\infty$ y que $\displaystyle\lim_{r\to0^+}p(r)=-\infty$. ¿Es una indeterminación evitable? ¿Por qué $r=0$ no puede estar en el dominio?
+\item ¿Para qué valores de $r$ el modelo predice una presión negativa? Explique por qué allí el vórtice ideal \emph{deja de ser válido}.
+\item Pruebe que, lejos del eje, el agua está en reposo y la presión es la atmosférica:
+\[ \lim_{r\to+\infty}u(r)=0\qquad\text{y}\qquad\lim_{r\to+\infty}p(r)=101\,325. \]
+\item En un fluido real actúa la viscosidad. Otra solución de Navier-Stokes, el \emph{vórtice de Lamb-Oseen}, da en cierto instante
+\[ w(r)=\frac{0{,}1}{r}\left(1-e^{-400r^2}\right). \]
+Muestre que cuando $r\to0^+$ tiene la forma $\frac00$. Luego, usando que $1-s\le e^{-s}\le1$ para $s\ge0$ y el teorema del sándwich, pruebe que $\displaystyle\lim_{r\to0^+}w(r)=0$: con viscosidad, la singularidad es \textbf{evitable} y el centro está en reposo.
+\end{enumerate}
+
+\item \config{\textbf{El límite de velocidad del universo.} \cite{taylor} Según la relatividad especial, la energía de una partícula de energía en reposo $E_0$ que viaja a una fracción $\beta=\frac vc$ de la velocidad de la luz es
+\[ E(\beta)=\frac{E_0}{\sqrt{1-\beta^2}},\qquad 0\le\beta<1. \]
+\begin{enumerate}
+\item Calcule $E(0{,}6)$ y $E(0{,}8)$ en función de $E_0$.
+\item Pruebe que
+\[ \lim_{\beta\to1^-}E(\beta)=+\infty. \]
+\item Concluya por qué una partícula con masa no puede alcanzar la velocidad de la luz.
+\end{enumerate}}{\begin{tikzpicture}\begin{axis}[ctx,xlabel={$\beta=v/c$},ylabel={$E/E_0$},xmin=0,xmax=1.12,ymin=0,ymax=8,xtick={0,0.2,0.4,0.6,0.8,1}]
+\addplot[domain=0:0.9915]{1/sqrt(1-x*x)};
+\draw[asi] (axis cs:1,0)--(axis cs:1,8);
+\end{axis}\end{tikzpicture}}{Se necesitaría energía infinita para llegar a $\beta=1$.}
+\end{enumerate}
+
+% =================================================================
+\needspace{14\baselineskip}
+\tema{¿Qué pasa después de mucho tiempo? Límites al infinito en contexto}
+\noindent\fcolorbox{black!40}{black!3}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{\small
+\textbf{Para recordar.} \ $\displaystyle\lim_{t\to+\infty}f(t)=L$ significa que \ $\forall\eps>0\ \exists T>0:\ t>T\Rightarrow|f(t)-L|<\eps$. \ La recta $y=L$ es \textbf{asíntota horizontal}. Puede usar que, si $k>0$, \ $\displaystyle\lim_{t\to+\infty}e^{-kt}=0$ \ y \ $\displaystyle\lim_{t\to+\infty}\frac1{t^n}=0$, el álgebra de límites, la continuidad de $e^x$ y el teorema del sándwich.}}
+\begin{enumerate}[resume]
+\item \config{\textbf{Crecimiento de un tumor (ley de Gompertz).} \cite{zill} El volumen de un tumor, $t$~días después de detectarlo, se modela por
+\[ V(t)=1200\,e^{-4e^{-0{,}25t}}\ \text{ mm}^3. \]
+\begin{enumerate}
+\item Calcule el volumen al momento de detectarlo.
+\item Pruebe analíticamente que, cuando transcurre mucho tiempo, el volumen converge a $1200$~mm$^3$.
+\item ¿Cuántos días tarda en llegar al 90\,\% de ese valor?
+\item ¿El modelo predice que el tumor alcanza alguna vez los $1200$~mm$^3$? Justifique.
+\end{enumerate}}{\begin{tikzpicture}\begin{axis}[ctx,xlabel={$t$ (días)},ylabel={$V$ (mm$^3$)},xmin=0,xmax=30,ymin=0,ymax=1380,ytick={0,400,800,1200}]
+\addplot[domain=0:30]{1200*exp(-4*exp(-0.25*x))};
+\draw[asi] (axis cs:0,1200)--(axis cs:30,1200);
+\end{axis}\end{tikzpicture}}{Curva de Gompertz: crece lento, luego rápido, y se frena.}
+
+\item \config{\textbf{Un virus informático (modelo logístico).} \cite{murray} En una red de $800$ computadores, la cantidad de equipos infectados $t$~horas después de iniciado el ataque es
+\[ N(t)=\frac{800}{1+39e^{-0{,}6t}}. \]
+\begin{enumerate}
+\item ¿Cuántos equipos estaban infectados al inicio?
+\item Pruebe analíticamente que, si nadie interviene, con el tiempo se infecta toda la red.
+\item ¿En qué momento está infectada la mitad de la red?
+\item Calcule $\displaystyle\lim_{t\to-\infty}N(t)$ e interprete la segunda asíntota horizontal.
+\end{enumerate}}{\begin{tikzpicture}\begin{axis}[ctx,xlabel={$t$ (horas)},ylabel={equipos infectados},xmin=0,xmax=16,ymin=0,ymax=920,ytick={0,200,400,600,800}]
+\addplot[domain=0:16]{800/(1+39*exp(-0.6*x))};
+\draw[asi] (axis cs:0,800)--(axis cs:16,800);
+\end{axis}\end{tikzpicture}}{Crecimiento logístico con capacidad $800$.}
+
+\item \config{\textbf{Cazador-presa I: la saciedad del depredador.} \cite{murray} Un lince captura más liebres mientras más hay, pero cada captura le toma tiempo. Si hay $x$ liebres por km$^2$, cada lince captura
+\[ C(x)=\frac{12x}{60+x}\ \text{ liebres por mes.} \]
+\begin{enumerate}
+\item Calcule $C(20)$, $C(60)$ y $C(300)$.
+\item Pruebe analíticamente que, por muchas liebres que haya, la captura mensual converge a $12$.
+\item ¿Desde qué densidad de liebres cada lince captura más de $11$ al mes?
+\item Interprete la asíntota: ¿por qué no puede cazar sin límite?
+\end{enumerate}}{\begin{tikzpicture}\begin{axis}[ctx,xlabel={$x$ (liebres/km$^2$)},ylabel={capturas por mes},xmin=0,xmax=600,ymin=0,ymax=13.8,ytick={0,3,6,9,12},xtick={0,200,400,600}]
+\addplot[domain=0:600]{12*x/(60+x)};
+\draw[asi] (axis cs:0,12)--(axis cs:600,12);
+\end{axis}\end{tikzpicture}}{Respuesta funcional de Holling tipo II.}
+
+\item \textbf{Cazador-presa II: hacia el equilibrio.} \cite{murray,edelstein} En una reserva, si hay muchas liebres aumentan los linces; al aumentar los linces, bajan las liebres; y así sucesivamente. Cerca del equilibrio, las poblaciones $t$~meses después se aproximan por
+\[ x(t)=40+25\,e^{-0{,}2t}\cos t\ \ \text{(liebres, en cientos)},\qquad y(t)=12+8\,e^{-0{,}2t}\operatorname{sen}t\ \ \text{(linces).} \]
+
+\begin{minipage}[t]{0.53\linewidth}\vspace{0pt}\centering
+\begin{tikzpicture}\begin{axis}[ctx,xlabel={$t$ (meses)},ylabel={población},xmin=0,xmax=25,ymin=0,ymax=72,ytick={12,40,65},trig format plots=rad,legend pos=north east]
+\addplot[domain=0:25,samples=240]{40+25*exp(-0.2*x)*cos(x)}; \addlegendentry{liebres $x(t)$}
+\addplot[domain=0:25,samples=240,black!55]{12+8*exp(-0.2*x)*sin(x)}; \addlegendentry{linces $y(t)$}
+\draw[asi] (axis cs:0,40)--(axis cs:25,40); \draw[asi] (axis cs:0,12)--(axis cs:25,12);
+\end{axis}\end{tikzpicture}\par{\scriptsize\itshape Oscilaciones que se van apagando.}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.44\linewidth}\vspace{0pt}\centering
+\begin{tikzpicture}\begin{axis}[ctx,xlabel={liebres $x$},ylabel={linces $y$},xmin=22,xmax=68,ymin=6,ymax=20,ytick={8,12,16},xtick={30,40,50,60},trig format plots=rad]
+\addplot[domain=0:30,samples=420,variable=\t,postaction={decorate,decoration={markings,mark=at position 0.10 with {\arrow{Stealth[length=5pt]}},mark=at position 0.35 with {\arrow{Stealth[length=5pt]}}}}]({40+25*exp(-0.2*t)*cos(t)},{12+8*exp(-0.2*t)*sin(t)});
+\fill[black] (axis cs:40,12) circle (2pt);
+\end{axis}\end{tikzpicture}\par{\scriptsize\itshape Plano de fases: la espiral cae en $(40,12)$.}
+\end{minipage}
+\begin{enumerate}
+\item Calcule las poblaciones iniciales.
+\item Pruebe analíticamente que, a largo plazo, las liebres convergen a $40$ (cientos) y los linces a $12$. \textit{Indicación:} $-1\le\cos t\le1$ y teorema del sándwich.
+\item ¿Por qué no se puede usar el límite de un producto con $\displaystyle\lim_{t\to+\infty}\cos t$?
+\item Encuentre un tiempo $T$ desde el cual se garantice $|x(t)-40|<1$.
+\end{enumerate}
+
+\item \config{\textbf{Velocidad terminal.} \cite{zill} Un paracaidista salta y el aire lo frena con una fuerza proporcional a su velocidad. Su velocidad, a los $t$~segundos, es
+\[ v(t)=49\left(1-e^{-0{,}2t}\right)\ \text{ m/s}. \]
+\begin{enumerate}
+\item Pruebe analíticamente que, si la caída es larga, la velocidad converge a $49$~m/s. ¿A cuántos km/h equivale?
+\item Demuéstrelo ahora \textbf{con la definición}: dado $\eps>0$, encuentre $T$ tal que
+\[ t>T\ \Rightarrow\ |v(t)-49|<\eps. \]
+\item Aplique la parte (b) con $\eps=0{,}5$ e interprete el valor de $T$.
+\end{enumerate}}{\begin{tikzpicture}\begin{axis}[ctx,xlabel={$t$ (s)},ylabel={$v$ (m/s)},xmin=0,xmax=30,ymin=0,ymax=57,ytick={0,10,20,30,40,49}]
+\fill[black!10] (axis cs:0,46) rectangle (axis cs:30,52);
+\addplot[domain=0:30]{49*(1-exp(-0.2*x))};
+\draw[asi] (axis cs:0,49)--(axis cs:30,49);
+\end{axis}\end{tikzpicture}}{Desde cierto $T$, la curva no sale de la franja $49\pm\eps$.}
+
+\item \config{\textbf{¿Sirve agregar más procesadores? (ley de Amdahl)} \cite{hennessy} En un programa, el 95\,\% del trabajo se puede repartir entre $n$ procesadores y el 5\,\% restante debe ejecutarse en serie. La aceleración total es
+\[ S(n)=\frac{1}{0{,}05+\frac{0{,}95}{n}}. \]
+\begin{enumerate}
+\item Muestre que $S(n)=\dfrac{20n}{n+19}$ y calcule $S(19)$.
+\item Pruebe analíticamente que, por más procesadores que se agreguen, la aceleración converge a $20$.
+\item ¿Cuántos procesadores se necesitan para superar una aceleración de $19$? Comente el costo de ese último tramo.
+\end{enumerate}}{\begin{tikzpicture}\begin{axis}[ctx,xlabel={$n$ (procesadores)},ylabel={aceleración $S$},xmin=0,xmax=400,ymin=0,ymax=23,ytick={0,5,10,15,20},xtick={0,100,200,300,400}]
+\addplot[domain=1:400]{20*x/(x+19)};
+\draw[asi] (axis cs:0,20)--(axis cs:400,20);
+\end{axis}\end{tikzpicture}}{La parte en serie impone un techo.}
+
+\item \config{\textbf{Agua salada en un estanque.} \cite{zill} Un estanque contiene $100$~litros de agua pura. Se le agrega agua con $30$~gramos de sal por litro, a razón de $5$~litros por minuto, y nada sale.
+\begin{enumerate}
+\item Muestre que la concentración a los $t$ minutos es $C(t)=\dfrac{30t}{20+t}$~gramos por litro.
+\item Pruebe analíticamente que, cuando transcurre mucho tiempo, la concentración converge a $30$~g/L.
+\item Explique por qué ese valor era esperable sin calcular.
+\item ¿En qué minuto la concentración llega a $25$~g/L? ¿Qué capacidad mínima debe tener el estanque para que eso ocurra?
+\end{enumerate}}{\begin{tikzpicture}\begin{axis}[ctx,xlabel={$t$ (min)},ylabel={$C$ (g/L)},xmin=0,xmax=200,ymin=0,ymax=34.5,ytick={0,10,20,30}]
+\addplot[domain=0:200]{30*x/(20+x)};
+\draw[asi] (axis cs:0,30)--(axis cs:200,30);
+\end{axis}\end{tikzpicture}}{El agua agregada termina dominando.}
+
+\item \config{\textbf{Dosis repetidas de un medicamento.} Cada $8$~horas una persona toma $50$~mg de un fármaco. Entre una dosis y la siguiente, el cuerpo elimina el 60\,\% de lo que hay. Justo después de la dosis $n$, la cantidad en el cuerpo es
+\[ Q_n=50+50(0{,}4)+\cdots+50(0{,}4)^{n-1}\ \text{ mg}. \]
+\begin{enumerate}
+\item Multiplique $Q_n$ por $0{,}4$ y reste, para probar que $Q_n=\frac{250}{3}\left(1-0{,}4^n\right)$.
+\item Pruebe analíticamente que, en un tratamiento largo, la cantidad converge a $\frac{250}{3}\approx83{,}3$~mg.
+\item Si la cantidad tóxica es $90$~mg, ¿es seguro el tratamiento, por largo que sea? Justifique.
+\end{enumerate}}{\begin{tikzpicture}\begin{axis}[ctx,xlabel={número de dosis $n$},ylabel={$Q_n$ (mg)},xmin=0,xmax=10.6,ymin=0,ymax=102,ytick={0,25,50,75},xtick={1,2,4,6,8,10}]
+\addplot[only marks,mark=*,mark size=1.8pt,domain=1:10,samples=10]{250/3*(1-0.4^x)};
+\draw[asi] (axis cs:0,83.33)--(axis cs:10.6,83.33);
+\draw[black!75,line width=.8pt] (axis cs:0,90)--(axis cs:10.6,90) node[pos=0.3,above,font=\scriptsize]{nivel tóxico};
+\end{axis}\end{tikzpicture}}{Una sucesión también puede tener asíntota horizontal.}
+
+\item \config{\textbf{Crecimiento de un pez (von Bertalanffy).} \cite{hilborn} La longitud (en cm) y la masa (en gramos) de una merluza de $t$~años se modelan por
+\begin{align*} L(t)&=80\left(1-e^{-0{,}3(t+0{,}5)}\right),\\ W(t)&=0{,}01\,[L(t)]^3. \end{align*}
+\begin{enumerate}
+\item Pruebe analíticamente que, en los ejemplares muy longevos, la longitud converge a $80$~cm.
+\item Usando el álgebra de límites, pruebe que la masa converge a $5120$~g.
+\item ¿A qué edad la longitud supera el 75\,\% de su valor límite?
+\end{enumerate}}{\begin{tikzpicture}\begin{axis}[ctx,xlabel={$t$ (años)},ylabel={$L$ (cm)},xmin=0,xmax=20,ymin=0,ymax=92,ytick={0,20,40,60,80}]
+\addplot[domain=0:20]{80*(1-exp(-0.3*(x+0.5)))};
+\draw[asi] (axis cs:0,80)--(axis cs:20,80);
+\end{axis}\end{tikzpicture}}{Crece toda la vida, pero cada vez menos.}
+
+\item \config{\textit{(Desafío)} \textbf{Gompertz en general.} \cite{zill} Una población parte con $N_0>0$ individuos, tiene capacidad $K>0$ y tasa $c>0$:
+\[ N(t)=K\,e^{\ln\left(\frac{N_0}{K}\right)e^{-ct}}. \]
+\begin{enumerate}
+\item Verifique que $N(0)=N_0$.
+\item Pruebe que, \textbf{para cualquier} $N_0>0$,
+\[ \lim_{t\to+\infty}N(t)=K. \]
+¿Influye la población inicial en el destino final?
+\item Demuestre que si $N_0<K$, entonces $N(t)<K$ para todo $t\ge0$, y que si $N_0>K$, entonces $N(t)>K$. Relacione su respuesta con la gráfica.
+\end{enumerate}}{\begin{tikzpicture}\begin{axis}[ctx,xlabel={$t$},ylabel={$N(t)$},xmin=0,xmax=14,ymin=0,ymax=1.75,ytick={1},yticklabels={$K$},xtick=\empty]
+\addplot[domain=0:14]{exp(ln(0.05)*exp(-0.45*x))};
+\addplot[domain=0:14]{exp(ln(0.4)*exp(-0.45*x))};
+\addplot[domain=0:14]{exp(ln(1.6)*exp(-0.45*x))};
+\draw[asi] (axis cs:0,1)--(axis cs:14,1);
+\end{axis}\end{tikzpicture}}{Distintos $N_0$, el mismo límite.}
+\end{enumerate}
+
+% =================================================================
 \clearpage
 \tema{Respuestas a ejercicios seleccionados}
 {\small
@@ -175,6 +439,39 @@ f(x)=\begin{cases} ax+1 & \text{si } x<2,\\ x^2-a & \text{si } x\ge 2. \end{case
 \item[14.] (a) $21$. (b) $\frac23$. (c) $\frac53$. (d) $-\pi$. (e) $125$.
 \item[15.] (a) $5$. (b) $\frac37$. (c) $1$. (d) $\frac12$. (e) $\frac14$. (f) $4$.
 \item[16.] (b) $1$.
+\item[18.] (a) $\frac92$. (b) $\frac23$. (c) $\frac12$. (d) $-\frac14$. (e) $\frac32$.
+\item[19.] (a) Evitable: $\frac34$. (b) No evitable: $+\infty$ por ambos lados, asíntota $x=1$. (c) No evitable: $-\infty$ y $+\infty$, asíntota $x=1$.
+\item[20.] (a) $\frac25$. (b) $-\frac32$. (c) $4$. (d) $3$. (e) $1$.
+\item[21.] (a) $0{,}02$; $0{,}1$ y $1$ s. (b) $\delta=\frac1M$. (d) $\lambda\le45$.
+\item[22.] (a) $+\infty$ y $-\infty$. (c) $p=10$ y $q=10$.
+\item[23.] (a) $1$, $10$ y $100$ m/s. (b) No es evitable. (c) $r<0{,}00702$ m, es decir, a menos de $7$ mm del eje.
+\item[24.] (a) $\frac54E_0$ y $\frac53E_0$.
+\item[25.] (a) $\approx22$ mm$^3$. (c) $\approx14{,}5$ días. (d) No. \qquad \textbf{26.} (a) $20$. (c) $\approx6{,}1$ horas. (d) $0$.
+\item[27.] (a) $3$, $6$ y $10$. (c) Más de $660$ liebres/km$^2$. \qquad \textbf{28.} (a) $65$ (cientos) y $12$. (d) $T=5\ln25\approx16{,}1$ meses.
+\item[29.] (a) $176{,}4$ km/h. (b) $T=5\ln\frac{49}\eps$, si $\eps<49$. (c) $T\approx22{,}9$ s. \qquad \textbf{30.} (a) $S(19)=10$. (c) Más de $361$.
+\item[31.] (d) $t=100$ min; al menos $600$ litros. \qquad \textbf{32.} (c) Sí: $Q_n<\frac{250}3<90$ para todo $n$.
+\item[33.] (c) Desde los $\approx4{,}1$ años. \qquad \textbf{34.} (b) No influye.
 \end{itemize}}
+
+
+% =================================================================
+\needspace{12\baselineskip}
+\tema{Referencias}
+{\small
+\textit{Los modelos se basan en los textos indicados. Los enunciados, los contextos y los valores numéricos son de elaboración propia, con fines didácticos: no corresponden a mediciones reales.}
+\renewcommand{\section}[2]{}
+\begin{thebibliography}{99}\setlength{\itemsep}{2pt}
+\bibitem{stewart} Stewart, J. (2012). \textit{Cálculo de una variable: Trascendentes tempranas} (7.ª ed.). Cengage Learning. \ [Ejercicios 1 a 4 y 13 a 20.]
+\bibitem{spivak} Spivak, M. (2012). \textit{Calculus} (3.ª ed. en español). Reverté. \ [Definición $\eps$-$\delta$ y demostraciones: ejercicios 5 a 12.]
+\bibitem{kleinrock} Kleinrock, L. (1975). \textit{Queueing systems. Volume 1: Theory}. Wiley-Interscience. \ [Tiempo de respuesta de un servidor: ejercicio 21.]
+\bibitem{hecht} Hecht, E. (2017). \textit{Optics} (5.ª ed.). Pearson. Cap.~5. \ [Lentes delgadas: ejercicio 22.]
+\bibitem{acheson} Acheson, D. J. (1990). \textit{Elementary fluid dynamics}. Oxford University Press. Cap.~2, pp.~26--55. \ [Flujo viscoso y vórtices: ejercicio 23.]
+\bibitem{taylor} Taylor, E. F. y Wheeler, J. A. (1992). \textit{Spacetime physics} (2.ª ed.). W. H. Freeman. Cap.~7. \ [Energía relativista: ejercicio 24.]
+\bibitem{zill} Zill, D. G. (2009). \textit{Ecuaciones diferenciales con aplicaciones de modelado} (9.ª ed.). Cengage Learning. Cap.~3. \ [Gompertz, caída con resistencia del aire y mezclas: ejercicios 25, 29, 31 y 34.]
+\bibitem{murray} Murray, J. D. (2002). \textit{Mathematical biology I: An introduction} (3.ª ed.). Springer. Cap.~1, pp.~1--43, y cap.~3, pp.~79--118. \ [Modelo logístico y especies que interactúan: ejercicios 26, 27 y 28.]
+\bibitem{edelstein} Edelstein-Keshet, L. (2005). \textit{Mathematical models in biology}. SIAM. Cap.~6, pp.~210--270. \ [Dinámica de poblaciones: ejercicio 28.]
+\bibitem{hennessy} Hennessy, J. L. y Patterson, D. A. (2019). \textit{Computer architecture: A quantitative approach} (6.ª ed.). Morgan Kaufmann. Cap.~1. \ [Ley de Amdahl: ejercicio 30.]
+\bibitem{hilborn} Hilborn, R. y Walters, C. J. (1992). \textit{Quantitative fisheries stock assessment: Choice, dynamics and uncertainty}. Chapman \& Hall. Pp.~410--433. \ [Crecimiento de peces: ejercicio 33.]
+\end{thebibliography}}
 
 \end{document}
