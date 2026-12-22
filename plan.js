@@ -1,7 +1,7 @@
-/* Generado por la Planificación General el 2026-12-22 20:25.
+/* Generado por la Planificación General el 2026-12-22 20:35.
    NO editar a mano: se reescribe al publicar. */
 window.PLAN_ESTUDIANTE = {
-  "generado": "2026-12-22T20:25",
+  "generado": "2026-12-22T20:35",
   "estudiante": {
     "nombre": "Fernando Ramirez",
     "asignatura": "2° año Ingeniería en Informática"
@@ -689,28 +689,6 @@ window.PLAN_ESTUDIANTE = {
         },
         {
           "n": 6,
-          "unidad": "C1",
-          "tipo": "EV",
-          "tema": "Evaluación 1 · Límites por definición ε-δ y álgebra de límites",
-          "objetivo": "Demostrar y calcular límites (clases 1 y 2 de Cálculo).",
-          "material": [],
-          "agenda": [],
-          "archivo": "",
-          "guia": false,
-          "pres": false,
-          "linea": "CAL",
-          "asinc": true,
-          "fecha": "2026-12-22",
-          "inicio": "10:00",
-          "fin": "12:00",
-          "estado": "programada",
-          "ventana": "durante el día · máx. 2 h",
-          "proximaEval": true,
-          "nl": 1,
-          "totl": 11
-        },
-        {
-          "n": 7,
           "unidad": "A1",
           "tipo": "P",
           "tema": "Métodos de demostración; cuantificadores y su negación",
@@ -759,7 +737,7 @@ window.PLAN_ESTUDIANTE = {
           "totl": 22
         },
         {
-          "n": 8,
+          "n": 7,
           "unidad": "A1",
           "tipo": "T",
           "tema": "Conjuntos: inclusión, igualdad y demostración de propiedades",
@@ -804,6 +782,28 @@ window.PLAN_ESTUDIANTE = {
           "totl": 22
         },
         {
+          "n": 8,
+          "unidad": "C1",
+          "tipo": "EV",
+          "tema": "Evaluación 1 · Límites por definición ε-δ y álgebra de límites",
+          "objetivo": "Demostrar y calcular límites (clases 1 y 2 de Cálculo).",
+          "material": [],
+          "agenda": [],
+          "archivo": "",
+          "guia": false,
+          "pres": false,
+          "linea": "CAL",
+          "asinc": true,
+          "fecha": "2026-12-23",
+          "inicio": "18:00",
+          "fin": "20:00",
+          "estado": "programada",
+          "ventana": "18:00 hrs · máx. 2 h",
+          "proximaEval": true,
+          "nl": 1,
+          "totl": 11
+        },
+        {
           "n": 9,
           "unidad": "A1",
           "tipo": "EV",
@@ -816,11 +816,11 @@ window.PLAN_ESTUDIANTE = {
           "pres": false,
           "linea": "ALG",
           "asinc": true,
-          "fecha": "2026-12-23",
-          "inicio": "09:00",
-          "fin": "11:00",
+          "fecha": "2026-12-24",
+          "inicio": "18:00",
+          "fin": "20:00",
           "estado": "programada",
-          "ventana": "en la mañana · máx. 2 h",
+          "ventana": "18:00 hrs · máx. 2 h",
           "proximaEval": false,
           "nl": 2,
           "totl": 11
@@ -2612,28 +2612,6 @@ window.PLAN_ESTUDIANTE = {
     },
     {
       "n": 6,
-      "unidad": "C1",
-      "tipo": "EV",
-      "tema": "Evaluación 1 · Límites por definición ε-δ y álgebra de límites",
-      "objetivo": "Demostrar y calcular límites (clases 1 y 2 de Cálculo).",
-      "material": [],
-      "agenda": [],
-      "archivo": "",
-      "guia": false,
-      "pres": false,
-      "linea": "CAL",
-      "asinc": true,
-      "fecha": "2026-12-22",
-      "inicio": "10:00",
-      "fin": "12:00",
-      "estado": "programada",
-      "ventana": "durante el día · máx. 2 h",
-      "proximaEval": true,
-      "nl": 1,
-      "totl": 11
-    },
-    {
-      "n": 7,
       "unidad": "A1",
       "tipo": "P",
       "tema": "Métodos de demostración; cuantificadores y su negación",
@@ -2682,7 +2660,7 @@ window.PLAN_ESTUDIANTE = {
       "totl": 22
     },
     {
-      "n": 8,
+      "n": 7,
       "unidad": "A1",
       "tipo": "T",
       "tema": "Conjuntos: inclusión, igualdad y demostración de propiedades",
@@ -2727,6 +2705,28 @@ window.PLAN_ESTUDIANTE = {
       "totl": 22
     },
     {
+      "n": 8,
+      "unidad": "C1",
+      "tipo": "EV",
+      "tema": "Evaluación 1 · Límites por definición ε-δ y álgebra de límites",
+      "objetivo": "Demostrar y calcular límites (clases 1 y 2 de Cálculo).",
+      "material": [],
+      "agenda": [],
+      "archivo": "",
+      "guia": false,
+      "pres": false,
+      "linea": "CAL",
+      "asinc": true,
+      "fecha": "2026-12-23",
+      "inicio": "18:00",
+      "fin": "20:00",
+      "estado": "programada",
+      "ventana": "18:00 hrs · máx. 2 h",
+      "proximaEval": true,
+      "nl": 1,
+      "totl": 11
+    },
+    {
       "n": 9,
       "unidad": "A1",
       "tipo": "EV",
@@ -2739,11 +2739,11 @@ window.PLAN_ESTUDIANTE = {
       "pres": false,
       "linea": "ALG",
       "asinc": true,
-      "fecha": "2026-12-23",
-      "inicio": "09:00",
-      "fin": "11:00",
+      "fecha": "2026-12-24",
+      "inicio": "18:00",
+      "fin": "20:00",
       "estado": "programada",
-      "ventana": "en la mañana · máx. 2 h",
+      "ventana": "18:00 hrs · máx. 2 h",
       "proximaEval": false,
       "nl": 2,
       "totl": 11
