@@ -1,7 +1,7 @@
-/* Generado por la Planificación General el 2026-12-22 14:00.
+/* Generado por la Planificación General el 2026-12-22 20:25.
    NO editar a mano: se reescribe al publicar. */
 window.PLAN_ESTUDIANTE = {
-  "generado": "2026-12-22T14:00",
+  "generado": "2026-12-22T20:25",
   "estudiante": {
     "nombre": "Fernando Ramirez",
     "asignatura": "2° año Ingeniería en Informática"
@@ -78,14 +78,16 @@ window.PLAN_ESTUDIANTE = {
           "id": "CAL",
           "nombre": "Cálculo Diferencial e Integral",
           "color": "#1f4e9c",
-          "objetivoGeneral": "Comprender y aplicar los conceptos de límite, derivada e integral de funciones reales de una variable, con rigor formal y en la resolución de problemas de razón de cambio, optimización, áreas y volúmenes.",
+          "objetivoGeneral": "Comprender y aplicar los conceptos de límite, derivada e integral de funciones reales de una variable, con rigor formal y en la resolución de problemas de razón de cambio, optimización, áreas, volúmenes y longitud de arco.",
           "habilidades": [
             "Argumentar formalmente: demostrar límites con la definición ε-δ y derivadas por definición.",
             "Calcular con fluidez límites, derivadas e integrales, eligiendo la técnica adecuada.",
             "Interpretar gráfica y físicamente límites, derivadas e integrales.",
             "Modelar situaciones de cambio y de optimización con derivadas.",
             "Analizar y graficar funciones a partir de su primera y segunda derivada.",
-            "Calcular áreas de regiones planas y volúmenes y áreas de sólidos de revolución.",
+            "Trabajar con curvas implícitas, paramétricas y polares.",
+            "Calcular áreas, volúmenes de revolución, longitudes de arco, centroides y trabajo.",
+            "Decidir la convergencia de integrales impropias.",
             "Verificar resultados y detectar errores en un desarrollo."
           ],
           "actitudes": [
@@ -122,6 +124,7 @@ window.PLAN_ESTUDIANTE = {
           "Clases en vivo de 60 minutos con estructura fija: activación (5–10 min), modelamiento con ejemplos resueltos (20–25 min), práctica guiada (20 min) y cierre con ticket de salida (5 min).",
           "Práctica deliberada: ejercicios graduados de menor a mayor complejidad y problemas contextualizados en ingeniería.",
           "Coordinación entre asignaturas: lo que se necesita en Cálculo se trabaja antes en Álgebra (p. ej. fracciones parciales antes de integrarlas).",
+          "Desde la unidad de derivadas, Cálculo sigue el orden, los contenidos y la notación del curso de su universidad.",
           "Evaluación asincrónica semanal por asignatura, resuelta a mano y enviada como foto o PDF desde la sección Dudas de su página.",
           "Dudas entre clases por la sección Dudas (texto, fórmulas e imágenes)."
         ],
@@ -277,174 +280,170 @@ window.PLAN_ESTUDIANTE = {
         },
         {
           "id": "C3",
-          "nombre": "Derivada por definición; recta tangente y normal",
+          "nombre": "Derivada por definición y reglas de derivación",
           "color": "#0e7490",
-          "descripcion": "Calcular la derivada mediante el límite del cociente incremental e interpretarla como pendiente de la recta tangente y como razón de cambio instantánea.",
+          "descripcion": "Comprender la derivada como límite y como pendiente, decidir la derivabilidad y derivar con fluidez usando las reglas y la regla de la cadena.",
           "contenidos": [
-            "Cociente incremental y definición de derivada.",
-            "Derivabilidad y continuidad.",
-            "Ecuaciones de la recta tangente y de la recta normal.",
-            "La derivada como razón de cambio."
+            "Interpretación geométrica; derivada en un punto y derivadas laterales.",
+            "Derivabilidad y continuidad; función derivada y funciones por tramos.",
+            "Rectas tangente y normal.",
+            "Reglas: constante, potencia, suma, producto y cociente; regla de la cadena.",
+            "Derivadas trigonométricas, exponenciales y logarítmicas."
           ],
           "linea": "CAL",
           "habilidades": [
             "Calcular derivadas por definición.",
-            "Interpretar geométricamente la derivada."
+            "Decidir la derivabilidad de funciones por tramos y hallar parámetros.",
+            "Derivar sin tabla y con notación correcta."
           ]
         },
         {
           "id": "C4",
-          "nombre": "Propiedades y álgebra de derivadas",
+          "nombre": "Derivación implícita, curvas paramétricas y razones de cambio",
           "color": "#0f766e",
-          "descripcion": "Aplicar el álgebra de derivadas y la regla de la cadena a funciones algebraicas, exponenciales, logarítmicas y trigonométricas.",
+          "descripcion": "Derivar relaciones implícitas y curvas paramétricas, y usarlas para modelar problemas de razones de cambio relacionadas.",
           "contenidos": [
-            "Derivadas de funciones elementales.",
-            "Derivada de suma, producto y cociente.",
-            "Regla de la cadena.",
-            "Derivadas exponenciales, logarítmicas, trigonométricas e inversas; derivación logarítmica."
+            "Función implícita y derivación implícita; rectas tangente y normal.",
+            "Curvas paramétricas: gráfica, orientación y ecuación cartesiana.",
+            "Derivada de curvas paramétricas; tangentes horizontales y verticales.",
+            "Razones de cambio relacionadas: figuras, distancias y depósitos.",
+            "Ley de Boyle y expansión adiabática."
           ],
           "linea": "CAL",
           "habilidades": [
-            "Derivar con fluidez y sin errores de notación.",
-            "Reconocer la estructura de una función compuesta."
+            "Aplicar la regla de la cadena en contextos implícitos.",
+            "Pasar de forma paramétrica a cartesiana.",
+            "Modelar un problema y derivar respecto del tiempo."
           ]
         },
         {
           "id": "C5",
-          "nombre": "Derivación implícita",
+          "nombre": "Orden superior, funciones inversas e hiperbólicas",
           "color": "#047857",
-          "descripcion": "Derivar funciones definidas implícitamente y aplicar la técnica a rectas tangentes y derivadas de orden superior.",
+          "descripcion": "Calcular derivadas de orden superior y de funciones trigonométricas inversas e hiperbólicas, e interpretar velocidad y aceleración.",
           "contenidos": [
-            "Funciones definidas implícitamente.",
-            "Técnica de derivación implícita.",
-            "Recta tangente a curvas implícitas.",
-            "Derivadas de orden superior."
+            "Derivadas de orden superior y derivada n-ésima.",
+            "Segunda derivada implícita y paramétrica.",
+            "Movimiento rectilíneo: velocidad media e instantánea, aceleración y rapidez.",
+            "Derivadas de arcoseno, arcocoseno, arcotangente y arcocotangente.",
+            "Funciones hiperbólicas y sus derivadas.",
+            "Derivación logarítmica."
           ],
           "linea": "CAL",
           "habilidades": [
-            "Aplicar la regla de la cadena en contextos implícitos."
+            "Verificar que una función satisface una ecuación diferencial.",
+            "Interpretar el signo de la velocidad y de la aceleración.",
+            "Deducir la derivada de una función inversa."
           ]
         },
         {
           "id": "C6",
-          "nombre": "Tasas de cambio y optimización",
+          "nombre": "Teoremas del valor medio y trazado de curvas",
           "color": "#4338ca",
-          "descripcion": "Modelar y resolver problemas de razones de cambio relacionadas y de optimización, justificando la solución.",
+          "descripcion": "Aplicar los teoremas de Rolle y del valor medio y analizar una función con sus dos primeras derivadas hasta trazar su gráfica.",
           "contenidos": [
-            "Razones de cambio relacionadas.",
-            "Máximos y mínimos absolutos en intervalos cerrados.",
-            "Problemas de optimización contextualizados."
-          ],
-          "linea": "CAL",
-          "habilidades": [
-            "Modelar una situación con funciones.",
-            "Justificar que un valor es óptimo."
-          ]
-        },
-        {
-          "id": "C7",
-          "nombre": "Gráfica con criterios de 1.ª y 2.ª derivada",
-          "color": "#6d28d9",
-          "descripcion": "Analizar y graficar funciones usando los criterios de la primera y de la segunda derivada.",
-          "contenidos": [
-            "Crecimiento, decrecimiento y criterio de la primera derivada.",
+            "Extremos absolutos y relativos; teorema del valor extremo.",
+            "Teorema de Rolle y teorema del valor medio.",
+            "Puntos críticos, monotonía y criterio de la primera derivada.",
             "Concavidad, puntos de inflexión y criterio de la segunda derivada.",
-            "Análisis completo y gráfica: dominio, asíntotas, extremos e inflexión."
+            "Trazado completo: dominio, asíntotas, extremos e inflexión."
           ],
           "linea": "CAL",
           "habilidades": [
+            "Verificar las hipótesis de un teorema.",
             "Integrar información analítica en una gráfica coherente."
           ]
         },
         {
-          "id": "C8",
-          "nombre": "Integrales indefinidas inmediatas",
-          "color": "#7c3aed",
-          "descripcion": "Comprender la antiderivada y calcular integrales indefinidas inmediatas.",
+          "id": "C7",
+          "nombre": "Optimización y regla de L'Hôpital",
+          "color": "#6d28d9",
+          "descripcion": "Resolver problemas de optimización en contexto y calcular límites indeterminados con la regla de L'Hôpital.",
           "contenidos": [
-            "Antiderivada e integral indefinida.",
-            "Tabla de integrales inmediatas y linealidad.",
-            "Problemas con condición inicial."
+            "Función objetivo, relación entre variables y dominio.",
+            "Optimización en geometría, economía, física y salud.",
+            "Regla de L'Hôpital: formas 0/0 e ∞/∞.",
+            "Producto, diferencia y potencias indeterminadas.",
+            "Aplicaciones: interés compuesto y asíntotas."
           ],
           "linea": "CAL",
           "habilidades": [
-            "Reconocer antiderivadas inmediatas."
+            "Modelar una situación con una función de una variable.",
+            "Justificar que un valor es óptimo.",
+            "Reconocer cuándo la regla no se puede aplicar."
+          ]
+        },
+        {
+          "id": "C8",
+          "nombre": "Integral indefinida: inmediatas, sustitución y partes",
+          "color": "#7c3aed",
+          "descripcion": "Comprender la antiderivada y calcular integrales indefinidas inmediatas, por sustitución y por partes.",
+          "contenidos": [
+            "Antiderivada, familia de primitivas y constante de integración.",
+            "Tabla de integrales, linealidad e identidades trigonométricas.",
+            "Problemas con condición inicial y aplicaciones.",
+            "Método de sustitución.",
+            "Integración por partes, tabulación e integrales cíclicas."
+          ],
+          "linea": "CAL",
+          "habilidades": [
+            "Reconocer la estructura de una integral.",
+            "Comprobar una primitiva derivando."
           ]
         },
         {
           "id": "C9",
-          "nombre": "Métodos de integración",
+          "nombre": "Fracciones parciales y sustitución trigonométrica",
           "color": "#1d4ed8",
-          "descripcion": "Seleccionar y aplicar el método de integración adecuado a cada integral.",
+          "descripcion": "Integrar funciones racionales y expresiones con raíces cuadráticas, eligiendo y combinando métodos.",
           "contenidos": [
-            "Integración por sustitución.",
-            "Integración por partes (incluidas las cíclicas).",
-            "Integrales trigonométricas y sustitución trigonométrica.",
-            "Integración por fracciones parciales (se apoya en Álgebra, U3)."
+            "Fracciones propias e impropias; los cinco casos de descomposición (se apoya en Álgebra, U3).",
+            "Integrales de potencias y productos de funciones trigonométricas.",
+            "Sustitución trigonométrica: a² − x², a² + x² y x² − a².",
+            "Completación de cuadrados.",
+            "Integrales que combinan métodos."
           ],
           "linea": "CAL",
           "habilidades": [
-            "Reconocer la estructura de una integral y elegir el método."
+            "Elegir el método y justificar la elección.",
+            "Volver a la variable original con un triángulo rectángulo."
           ]
         },
         {
           "id": "C10",
-          "nombre": "Integral de Riemann por definición",
+          "nombre": "Integral definida, áreas y volúmenes",
           "color": "#0369a1",
-          "descripcion": "Comprender la integral definida como límite de sumas de Riemann y calcularla por definición.",
+          "descripcion": "Comprender la integral definida como límite de sumas, evaluarla con el teorema fundamental y aplicarla a áreas y volúmenes.",
           "contenidos": [
-            "Particiones y sumas de Riemann.",
-            "Notación sigma y fórmulas de sumas.",
-            "Integral definida como límite de sumas."
+            "Sumatorias y sumas de Riemann; integral definida como límite.",
+            "Teorema fundamental del cálculo y propiedades de la integral definida.",
+            "Área bajo una curva y entre curvas, respecto de x y de y.",
+            "Volúmenes de revolución: discos, arandelas y giro en torno a otras rectas.",
+            "Capas cilíndricas."
           ],
           "linea": "CAL",
           "habilidades": [
-            "Relacionar área y suma de Riemann."
+            "Dibujar la región y elegir la variable de integración.",
+            "Distinguir área e integral con signo.",
+            "Visualizar un sólido e identificar sus radios."
           ]
         },
         {
           "id": "C11",
-          "nombre": "Teoremas fundamentales del cálculo",
+          "nombre": "Longitud de arco, aplicaciones e integrales impropias",
           "color": "#155e75",
-          "descripcion": "Aplicar el primer y el segundo teorema fundamental del cálculo (regla de Barrow) para derivar funciones integrales y evaluar integrales definidas.",
+          "descripcion": "Aplicar la integral a longitudes, áreas en paramétricas y polares, centros de masa y trabajo, y estudiar integrales impropias.",
           "contenidos": [
-            "Propiedades de la integral definida.",
-            "Primer TFC: derivada de una función integral.",
-            "Segundo TFC: regla de Barrow.",
-            "Integrales definidas con cambio de variable."
+            "Longitud de arco en coordenadas cartesianas, paramétricas y polares.",
+            "Áreas en paramétricas y polares.",
+            "Centro de masa, centroide y trabajo.",
+            "Integrales impropias de tipo I y tipo II; integral p.",
+            "Criterios de comparación."
           ],
           "linea": "CAL",
           "habilidades": [
-            "Conectar derivada e integral."
-          ]
-        },
-        {
-          "id": "C12",
-          "nombre": "Área bajo la curva y entre funciones",
-          "color": "#3730a3",
-          "descripcion": "Calcular áreas de regiones planas bajo una curva y entre funciones.",
-          "contenidos": [
-            "Área bajo una curva y área con signo.",
-            "Área entre dos funciones respecto de x y de y."
-          ],
-          "linea": "CAL",
-          "habilidades": [
-            "Dibujar la región y elegir la variable de integración."
-          ]
-        },
-        {
-          "id": "C13",
-          "nombre": "Área y volumen de sólidos de revolución",
-          "color": "#5b21b6",
-          "descripcion": "Calcular volúmenes y áreas de superficie de sólidos de revolución.",
-          "contenidos": [
-            "Volumen por discos y arandelas.",
-            "Volumen por capas cilíndricas.",
-            "Área de una superficie de revolución."
-          ],
-          "linea": "CAL",
-          "habilidades": [
-            "Visualizar sólidos y elegir el método."
+            "Determinar el intervalo de recorrido de una curva polar.",
+            "Decidir y justificar la convergencia de una integral."
           ]
         }
       ],
@@ -892,8 +891,8 @@ window.PLAN_ESTUDIANTE = {
           "n": 13,
           "unidad": "C3",
           "tipo": "T",
-          "tema": "Derivada por definición: cociente incremental y derivabilidad",
-          "objetivo": "Calcular derivadas por definición y relacionar derivabilidad con continuidad.",
+          "tema": "Derivada en un punto y función derivada: derivadas laterales, derivabilidad, recta tangente y normal",
+          "objetivo": "Calcular derivadas por definición, decidir la derivabilidad con derivadas laterales y obtener las rectas tangente y normal.",
           "material": [],
           "agenda": [],
           "archivo": "",
@@ -953,9 +952,9 @@ window.PLAN_ESTUDIANTE = {
         {
           "n": 16,
           "unidad": "C3",
-          "tipo": "P",
-          "tema": "Recta tangente y recta normal; la derivada como razón de cambio",
-          "objetivo": "Obtener las rectas tangente y normal e interpretar la derivada como tasa instantánea.",
+          "tipo": "T",
+          "tema": "Reglas de derivación y regla de la cadena; derivadas trigonométricas, exponenciales y logarítmicas",
+          "objetivo": "Derivar sumas, productos, cocientes y funciones compuestas con todas las funciones elementales, y aplicarlo a rectas tangentes y normales.",
           "material": [],
           "agenda": [],
           "archivo": "",
@@ -994,8 +993,8 @@ window.PLAN_ESTUDIANTE = {
           "n": 18,
           "unidad": "C3",
           "tipo": "EV",
-          "tema": "Evaluación 3 · Derivada por definición, recta tangente y normal",
-          "objetivo": "Calcular derivadas por definición y rectas tangente y normal.",
+          "tema": "Evaluación 3 · Derivada por definición, reglas de derivación, recta tangente y normal",
+          "objetivo": "Derivar por definición y con reglas, estudiar la derivabilidad por tramos y hallar rectas tangentes y normales.",
           "material": [],
           "agenda": [],
           "archivo": "",
@@ -1016,8 +1015,8 @@ window.PLAN_ESTUDIANTE = {
           "n": 19,
           "unidad": "C4",
           "tipo": "T",
-          "tema": "Álgebra de derivadas y regla de la cadena",
-          "objetivo": "Derivar sumas, productos, cocientes y funciones compuestas aplicando correctamente las reglas.",
+          "tema": "Derivación implícita y curvas paramétricas",
+          "objetivo": "Derivar relaciones implícitas y curvas paramétricas, hallar sus rectas tangentes y pasar de paramétrica a cartesiana.",
           "material": [],
           "agenda": [],
           "archivo": "",
@@ -1078,8 +1077,8 @@ window.PLAN_ESTUDIANTE = {
           "n": 22,
           "unidad": "C4",
           "tipo": "P",
-          "tema": "Derivadas exponenciales, logarítmicas, trigonométricas e inversas; derivación logarítmica",
-          "objetivo": "Derivar con fluidez cualquier función elemental.",
+          "tema": "Razones de cambio relacionadas: geometría, movimiento, ley de Boyle y expansión adiabática",
+          "objetivo": "Modelar y resolver problemas de razones de cambio relacionadas derivando implícitamente respecto del tiempo.",
           "material": [],
           "agenda": [],
           "archivo": "",
@@ -1118,8 +1117,8 @@ window.PLAN_ESTUDIANTE = {
           "n": 24,
           "unidad": "C4",
           "tipo": "EV",
-          "tema": "Evaluación 4 · Reglas de derivación y regla de la cadena",
-          "objetivo": "Derivar funciones elementales y compuestas.",
+          "tema": "Evaluación 4 · Derivación implícita y paramétrica; razones de cambio relacionadas",
+          "objetivo": "Derivar curvas implícitas y paramétricas y resolver problemas de razones de cambio relacionadas.",
           "material": [],
           "agenda": [],
           "archivo": "",
@@ -1140,8 +1139,8 @@ window.PLAN_ESTUDIANTE = {
           "n": 25,
           "unidad": "C5",
           "tipo": "T",
-          "tema": "Derivación implícita, tangentes a curvas implícitas y derivadas de orden superior",
-          "objetivo": "Aplicar derivación implícita para obtener pendientes y derivadas sucesivas.",
+          "tema": "Derivadas de orden superior (explícitas, implícitas y paramétricas) y movimiento rectilíneo",
+          "objetivo": "Calcular derivadas sucesivas, incluida la n-ésima, e interpretar velocidad y aceleración en el movimiento rectilíneo.",
           "material": [],
           "agenda": [],
           "archivo": "",
@@ -1200,10 +1199,10 @@ window.PLAN_ESTUDIANTE = {
         },
         {
           "n": 28,
-          "unidad": "C6",
-          "tipo": "P",
-          "tema": "Razones de cambio relacionadas",
-          "objetivo": "Modelar y resolver problemas de tasas relacionadas con un procedimiento sistemático.",
+          "unidad": "C5",
+          "tipo": "T",
+          "tema": "Derivadas de funciones trigonométricas inversas e hiperbólicas; derivación logarítmica",
+          "objetivo": "Deducir y aplicar las derivadas de arcsen, arccos, arctan, arccot, senh, cosh y tanh, y derivar funciones del tipo f(x) elevado a g(x).",
           "material": [],
           "agenda": [],
           "archivo": "",
@@ -1242,8 +1241,8 @@ window.PLAN_ESTUDIANTE = {
           "n": 30,
           "unidad": "C5",
           "tipo": "EV",
-          "tema": "Evaluación 5 · Derivación implícita y razones de cambio relacionadas",
-          "objetivo": "Aplicar derivación implícita y resolver problemas de tasas relacionadas.",
+          "tema": "Evaluación 5 · Orden superior, movimiento rectilíneo, funciones inversas e hiperbólicas",
+          "objetivo": "Calcular derivadas de orden superior y de funciones inversas e hiperbólicas, e interpretar el movimiento de una partícula.",
           "material": [],
           "agenda": [],
           "archivo": "",
@@ -1263,9 +1262,9 @@ window.PLAN_ESTUDIANTE = {
         {
           "n": 31,
           "unidad": "C6",
-          "tipo": "P",
-          "tema": "Máximos y mínimos absolutos y problemas de optimización",
-          "objetivo": "Plantear y resolver problemas de optimización justificando el valor óptimo.",
+          "tipo": "T",
+          "tema": "Extremos absolutos, teoremas de Rolle y del valor medio; crecimiento y criterio de la primera derivada",
+          "objetivo": "Aplicar los teoremas de Rolle y del valor medio y determinar monotonía y extremos de una función.",
           "material": [],
           "agenda": [],
           "archivo": "",
@@ -1324,10 +1323,10 @@ window.PLAN_ESTUDIANTE = {
         },
         {
           "n": 34,
-          "unidad": "C7",
-          "tipo": "T",
-          "tema": "Crecimiento, extremos relativos y criterio de la primera derivada",
-          "objetivo": "Determinar intervalos de monotonía y extremos relativos.",
+          "unidad": "C6",
+          "tipo": "P",
+          "tema": "Concavidad, criterio de la segunda derivada y trazado completo de curvas",
+          "objetivo": "Trazar la gráfica de una función a partir de dominio, asíntotas, monotonía, extremos, concavidad e inflexión.",
           "material": [],
           "agenda": [],
           "archivo": "",
@@ -1366,8 +1365,8 @@ window.PLAN_ESTUDIANTE = {
           "n": 36,
           "unidad": "C6",
           "tipo": "EV",
-          "tema": "Evaluación 6 · Optimización y criterio de la primera derivada",
-          "objetivo": "Resolver problemas de optimización y estudiar la monotonía.",
+          "tema": "Evaluación 6 · Teoremas de Rolle y del valor medio; análisis y trazado de curvas",
+          "objetivo": "Aplicar los teoremas y construir la gráfica completa de una función.",
           "material": [],
           "agenda": [],
           "archivo": "",
@@ -1388,8 +1387,8 @@ window.PLAN_ESTUDIANTE = {
           "n": 37,
           "unidad": "C7",
           "tipo": "P",
-          "tema": "Concavidad, inflexión, criterio de la segunda derivada y gráfica completa",
-          "objetivo": "Construir la gráfica de una función a partir de su análisis completo.",
+          "tema": "Problemas de optimización en geometría, economía, física y salud",
+          "objetivo": "Plantear una función objetivo de una variable y justificar con derivadas su valor óptimo.",
           "material": [],
           "agenda": [],
           "archivo": "",
@@ -1448,10 +1447,10 @@ window.PLAN_ESTUDIANTE = {
         },
         {
           "n": 40,
-          "unidad": "C8",
+          "unidad": "C7",
           "tipo": "T",
-          "tema": "Antiderivada e integrales indefinidas inmediatas",
-          "objetivo": "Calcular integrales inmediatas y resolver problemas con condición inicial.",
+          "tema": "Regla de L'Hôpital y formas indeterminadas",
+          "objetivo": "Resolver las siete formas indeterminadas con la regla de L'Hôpital, verificando antes sus hipótesis.",
           "material": [],
           "agenda": [],
           "archivo": "",
@@ -1490,8 +1489,8 @@ window.PLAN_ESTUDIANTE = {
           "n": 42,
           "unidad": "C7",
           "tipo": "EV",
-          "tema": "Evaluación 7 · Gráfica de funciones e integrales inmediatas",
-          "objetivo": "Graficar con criterios de derivadas y calcular integrales inmediatas.",
+          "tema": "Evaluación 7 · Optimización y regla de L'Hôpital",
+          "objetivo": "Resolver problemas de optimización y calcular límites con la regla de L'Hôpital.",
           "material": [],
           "agenda": [],
           "archivo": "",
@@ -1510,10 +1509,10 @@ window.PLAN_ESTUDIANTE = {
         },
         {
           "n": 43,
-          "unidad": "C9",
+          "unidad": "C8",
           "tipo": "T",
-          "tema": "Integración por sustitución",
-          "objetivo": "Reconocer y aplicar el cambio de variable adecuado.",
+          "tema": "Antiderivada, integrales inmediatas, condición inicial y método de sustitución",
+          "objetivo": "Calcular integrales inmediatas usando identidades, resolver problemas de valor inicial y aplicar el cambio de variable.",
           "material": [],
           "agenda": [],
           "archivo": "",
@@ -1572,10 +1571,10 @@ window.PLAN_ESTUDIANTE = {
         },
         {
           "n": 46,
-          "unidad": "C9",
+          "unidad": "C8",
           "tipo": "P",
-          "tema": "Integración por partes",
-          "objetivo": "Aplicar integración por partes, incluidas las integrales cíclicas.",
+          "tema": "Integración por partes, método de tabulación e integrales cíclicas",
+          "objetivo": "Aplicar integración por partes eligiendo u con la regla ILATE, usar tabulación y resolver integrales cíclicas.",
           "material": [],
           "agenda": [],
           "archivo": "",
@@ -1612,10 +1611,10 @@ window.PLAN_ESTUDIANTE = {
         },
         {
           "n": 48,
-          "unidad": "C9",
+          "unidad": "C8",
           "tipo": "EV",
-          "tema": "Evaluación 8 · Sustitución e integración por partes",
-          "objetivo": "Aplicar sustitución e integración por partes.",
+          "tema": "Evaluación 8 · Integrales inmediatas, sustitución e integración por partes",
+          "objetivo": "Elegir y aplicar integrales inmediatas, sustitución o integración por partes, también en problemas con condición inicial.",
           "material": [],
           "agenda": [],
           "archivo": "",
@@ -1636,8 +1635,8 @@ window.PLAN_ESTUDIANTE = {
           "n": 49,
           "unidad": "C9",
           "tipo": "P",
-          "tema": "Integrales trigonométricas, sustitución trigonométrica y fracciones parciales",
-          "objetivo": "Elegir el método de integración pertinente para cada integral.",
+          "tema": "Integración por fracciones parciales e integrales trigonométricas",
+          "objetivo": "Integrar funciones racionales en sus cinco casos y potencias de funciones trigonométricas.",
           "material": [],
           "agenda": [],
           "archivo": "",
@@ -1696,10 +1695,10 @@ window.PLAN_ESTUDIANTE = {
         },
         {
           "n": 52,
-          "unidad": "C10",
-          "tipo": "T",
-          "tema": "Sumas de Riemann e integral definida por definición",
-          "objetivo": "Calcular una integral definida como límite de sumas de Riemann.",
+          "unidad": "C9",
+          "tipo": "P",
+          "tema": "Sustitución trigonométrica y completación de cuadrados",
+          "objetivo": "Resolver integrales con √(a² − x²), √(a² + x²) y √(x² − a²), incluidos los trinomios, y volver a la variable original.",
           "material": [],
           "agenda": [],
           "archivo": "",
@@ -1736,10 +1735,10 @@ window.PLAN_ESTUDIANTE = {
         },
         {
           "n": 54,
-          "unidad": "C10",
+          "unidad": "C9",
           "tipo": "EV",
-          "tema": "Evaluación 9 · Técnicas de integración e integral de Riemann",
-          "objetivo": "Elegir técnicas de integración y calcular integrales por definición.",
+          "tema": "Evaluación 9 · Fracciones parciales, integrales trigonométricas y sustitución trigonométrica",
+          "objetivo": "Elegir y combinar métodos de integración justificando la elección.",
           "material": [],
           "agenda": [],
           "archivo": "",
@@ -1758,10 +1757,10 @@ window.PLAN_ESTUDIANTE = {
         },
         {
           "n": 55,
-          "unidad": "C11",
+          "unidad": "C10",
           "tipo": "T",
-          "tema": "Propiedades de la integral definida y primer teorema fundamental",
-          "objetivo": "Derivar funciones definidas por integrales.",
+          "tema": "Sumas de Riemann, teorema fundamental del cálculo y propiedades de la integral definida",
+          "objetivo": "Calcular una integral definida como límite de sumas de Riemann y evaluarla con el teorema fundamental del cálculo.",
           "material": [],
           "agenda": [],
           "archivo": "",
@@ -1820,10 +1819,10 @@ window.PLAN_ESTUDIANTE = {
         },
         {
           "n": 58,
-          "unidad": "C11",
+          "unidad": "C10",
           "tipo": "P",
-          "tema": "Segundo teorema fundamental (regla de Barrow) y cambio de variable en integrales definidas",
-          "objetivo": "Evaluar integrales definidas con la regla de Barrow.",
+          "tema": "Áreas bajo una curva y entre curvas; volúmenes por discos y arandelas",
+          "objetivo": "Calcular áreas integrando respecto de x o de y, y volúmenes de sólidos de revolución en torno a los ejes y a otras rectas.",
           "material": [],
           "agenda": [],
           "archivo": "",
@@ -1860,10 +1859,10 @@ window.PLAN_ESTUDIANTE = {
         },
         {
           "n": 60,
-          "unidad": "C11",
+          "unidad": "C10",
           "tipo": "EV",
-          "tema": "Evaluación 10 · Teoremas fundamentales del cálculo",
-          "objetivo": "Aplicar el primer y el segundo teorema fundamental.",
+          "tema": "Evaluación 10 · Integral definida, áreas y volúmenes",
+          "objetivo": "Calcular integrales definidas por definición y con el teorema fundamental, y aplicarlas a áreas y volúmenes.",
           "material": [],
           "agenda": [],
           "archivo": "",
@@ -1882,10 +1881,10 @@ window.PLAN_ESTUDIANTE = {
         },
         {
           "n": 61,
-          "unidad": "C12",
-          "tipo": "P",
-          "tema": "Área bajo la curva y área entre funciones",
-          "objetivo": "Calcular áreas de regiones planas eligiendo la variable de integración adecuada.",
+          "unidad": "C11",
+          "tipo": "T",
+          "tema": "Longitud de arco y áreas en coordenadas cartesianas, paramétricas y polares",
+          "objetivo": "Calcular longitudes de arco y áreas de curvas cartesianas, paramétricas y polares, eligiendo el intervalo de recorrido.",
           "material": [],
           "agenda": [],
           "archivo": "",
@@ -1944,10 +1943,10 @@ window.PLAN_ESTUDIANTE = {
         },
         {
           "n": 64,
-          "unidad": "C13",
-          "tipo": "P",
-          "tema": "Volumen y área de superficie de sólidos de revolución",
-          "objetivo": "Calcular volúmenes por discos, arandelas y capas, y áreas de superficies de revolución.",
+          "unidad": "C11",
+          "tipo": "T",
+          "tema": "Centro de masa, centroide y trabajo; integrales impropias",
+          "objetivo": "Aplicar la integral a centros de masa y trabajo, y determinar la convergencia de integrales impropias.",
           "material": [],
           "agenda": [],
           "archivo": "",
@@ -1984,9 +1983,9 @@ window.PLAN_ESTUDIANTE = {
         },
         {
           "n": 66,
-          "unidad": "C13",
+          "unidad": "C11",
           "tipo": "EV",
-          "tema": "Evaluación 11 (integradora) · Áreas, sólidos de revolución y repaso del programa",
+          "tema": "Evaluación 11 (integradora) · Aplicaciones de la integral, integrales impropias y repaso del programa",
           "objetivo": "Demostrar el logro de los objetivos de Cálculo de todo el programa.",
           "material": [],
           "agenda": [],
@@ -2204,174 +2203,170 @@ window.PLAN_ESTUDIANTE = {
     },
     {
       "id": "C3",
-      "nombre": "Derivada por definición; recta tangente y normal",
+      "nombre": "Derivada por definición y reglas de derivación",
       "color": "#0e7490",
-      "descripcion": "Calcular la derivada mediante el límite del cociente incremental e interpretarla como pendiente de la recta tangente y como razón de cambio instantánea.",
+      "descripcion": "Comprender la derivada como límite y como pendiente, decidir la derivabilidad y derivar con fluidez usando las reglas y la regla de la cadena.",
       "contenidos": [
-        "Cociente incremental y definición de derivada.",
-        "Derivabilidad y continuidad.",
-        "Ecuaciones de la recta tangente y de la recta normal.",
-        "La derivada como razón de cambio."
+        "Interpretación geométrica; derivada en un punto y derivadas laterales.",
+        "Derivabilidad y continuidad; función derivada y funciones por tramos.",
+        "Rectas tangente y normal.",
+        "Reglas: constante, potencia, suma, producto y cociente; regla de la cadena.",
+        "Derivadas trigonométricas, exponenciales y logarítmicas."
       ],
       "linea": "CAL",
       "habilidades": [
         "Calcular derivadas por definición.",
-        "Interpretar geométricamente la derivada."
+        "Decidir la derivabilidad de funciones por tramos y hallar parámetros.",
+        "Derivar sin tabla y con notación correcta."
       ]
     },
     {
       "id": "C4",
-      "nombre": "Propiedades y álgebra de derivadas",
+      "nombre": "Derivación implícita, curvas paramétricas y razones de cambio",
       "color": "#0f766e",
-      "descripcion": "Aplicar el álgebra de derivadas y la regla de la cadena a funciones algebraicas, exponenciales, logarítmicas y trigonométricas.",
+      "descripcion": "Derivar relaciones implícitas y curvas paramétricas, y usarlas para modelar problemas de razones de cambio relacionadas.",
       "contenidos": [
-        "Derivadas de funciones elementales.",
-        "Derivada de suma, producto y cociente.",
-        "Regla de la cadena.",
-        "Derivadas exponenciales, logarítmicas, trigonométricas e inversas; derivación logarítmica."
+        "Función implícita y derivación implícita; rectas tangente y normal.",
+        "Curvas paramétricas: gráfica, orientación y ecuación cartesiana.",
+        "Derivada de curvas paramétricas; tangentes horizontales y verticales.",
+        "Razones de cambio relacionadas: figuras, distancias y depósitos.",
+        "Ley de Boyle y expansión adiabática."
       ],
       "linea": "CAL",
       "habilidades": [
-        "Derivar con fluidez y sin errores de notación.",
-        "Reconocer la estructura de una función compuesta."
+        "Aplicar la regla de la cadena en contextos implícitos.",
+        "Pasar de forma paramétrica a cartesiana.",
+        "Modelar un problema y derivar respecto del tiempo."
       ]
     },
     {
       "id": "C5",
-      "nombre": "Derivación implícita",
+      "nombre": "Orden superior, funciones inversas e hiperbólicas",
       "color": "#047857",
-      "descripcion": "Derivar funciones definidas implícitamente y aplicar la técnica a rectas tangentes y derivadas de orden superior.",
+      "descripcion": "Calcular derivadas de orden superior y de funciones trigonométricas inversas e hiperbólicas, e interpretar velocidad y aceleración.",
       "contenidos": [
-        "Funciones definidas implícitamente.",
-        "Técnica de derivación implícita.",
-        "Recta tangente a curvas implícitas.",
-        "Derivadas de orden superior."
+        "Derivadas de orden superior y derivada n-ésima.",
+        "Segunda derivada implícita y paramétrica.",
+        "Movimiento rectilíneo: velocidad media e instantánea, aceleración y rapidez.",
+        "Derivadas de arcoseno, arcocoseno, arcotangente y arcocotangente.",
+        "Funciones hiperbólicas y sus derivadas.",
+        "Derivación logarítmica."
       ],
       "linea": "CAL",
       "habilidades": [
-        "Aplicar la regla de la cadena en contextos implícitos."
+        "Verificar que una función satisface una ecuación diferencial.",
+        "Interpretar el signo de la velocidad y de la aceleración.",
+        "Deducir la derivada de una función inversa."
       ]
     },
     {
       "id": "C6",
-      "nombre": "Tasas de cambio y optimización",
+      "nombre": "Teoremas del valor medio y trazado de curvas",
       "color": "#4338ca",
-      "descripcion": "Modelar y resolver problemas de razones de cambio relacionadas y de optimización, justificando la solución.",
+      "descripcion": "Aplicar los teoremas de Rolle y del valor medio y analizar una función con sus dos primeras derivadas hasta trazar su gráfica.",
       "contenidos": [
-        "Razones de cambio relacionadas.",
-        "Máximos y mínimos absolutos en intervalos cerrados.",
-        "Problemas de optimización contextualizados."
-      ],
-      "linea": "CAL",
-      "habilidades": [
-        "Modelar una situación con funciones.",
-        "Justificar que un valor es óptimo."
-      ]
-    },
-    {
-      "id": "C7",
-      "nombre": "Gráfica con criterios de 1.ª y 2.ª derivada",
-      "color": "#6d28d9",
-      "descripcion": "Analizar y graficar funciones usando los criterios de la primera y de la segunda derivada.",
-      "contenidos": [
-        "Crecimiento, decrecimiento y criterio de la primera derivada.",
+        "Extremos absolutos y relativos; teorema del valor extremo.",
+        "Teorema de Rolle y teorema del valor medio.",
+        "Puntos críticos, monotonía y criterio de la primera derivada.",
         "Concavidad, puntos de inflexión y criterio de la segunda derivada.",
-        "Análisis completo y gráfica: dominio, asíntotas, extremos e inflexión."
+        "Trazado completo: dominio, asíntotas, extremos e inflexión."
       ],
       "linea": "CAL",
       "habilidades": [
+        "Verificar las hipótesis de un teorema.",
         "Integrar información analítica en una gráfica coherente."
       ]
     },
     {
-      "id": "C8",
-      "nombre": "Integrales indefinidas inmediatas",
-      "color": "#7c3aed",
-      "descripcion": "Comprender la antiderivada y calcular integrales indefinidas inmediatas.",
+      "id": "C7",
+      "nombre": "Optimización y regla de L'Hôpital",
+      "color": "#6d28d9",
+      "descripcion": "Resolver problemas de optimización en contexto y calcular límites indeterminados con la regla de L'Hôpital.",
       "contenidos": [
-        "Antiderivada e integral indefinida.",
-        "Tabla de integrales inmediatas y linealidad.",
-        "Problemas con condición inicial."
+        "Función objetivo, relación entre variables y dominio.",
+        "Optimización en geometría, economía, física y salud.",
+        "Regla de L'Hôpital: formas 0/0 e ∞/∞.",
+        "Producto, diferencia y potencias indeterminadas.",
+        "Aplicaciones: interés compuesto y asíntotas."
       ],
       "linea": "CAL",
       "habilidades": [
-        "Reconocer antiderivadas inmediatas."
+        "Modelar una situación con una función de una variable.",
+        "Justificar que un valor es óptimo.",
+        "Reconocer cuándo la regla no se puede aplicar."
+      ]
+    },
+    {
+      "id": "C8",
+      "nombre": "Integral indefinida: inmediatas, sustitución y partes",
+      "color": "#7c3aed",
+      "descripcion": "Comprender la antiderivada y calcular integrales indefinidas inmediatas, por sustitución y por partes.",
+      "contenidos": [
+        "Antiderivada, familia de primitivas y constante de integración.",
+        "Tabla de integrales, linealidad e identidades trigonométricas.",
+        "Problemas con condición inicial y aplicaciones.",
+        "Método de sustitución.",
+        "Integración por partes, tabulación e integrales cíclicas."
+      ],
+      "linea": "CAL",
+      "habilidades": [
+        "Reconocer la estructura de una integral.",
+        "Comprobar una primitiva derivando."
       ]
     },
     {
       "id": "C9",
-      "nombre": "Métodos de integración",
+      "nombre": "Fracciones parciales y sustitución trigonométrica",
       "color": "#1d4ed8",
-      "descripcion": "Seleccionar y aplicar el método de integración adecuado a cada integral.",
+      "descripcion": "Integrar funciones racionales y expresiones con raíces cuadráticas, eligiendo y combinando métodos.",
       "contenidos": [
-        "Integración por sustitución.",
-        "Integración por partes (incluidas las cíclicas).",
-        "Integrales trigonométricas y sustitución trigonométrica.",
-        "Integración por fracciones parciales (se apoya en Álgebra, U3)."
+        "Fracciones propias e impropias; los cinco casos de descomposición (se apoya en Álgebra, U3).",
+        "Integrales de potencias y productos de funciones trigonométricas.",
+        "Sustitución trigonométrica: a² − x², a² + x² y x² − a².",
+        "Completación de cuadrados.",
+        "Integrales que combinan métodos."
       ],
       "linea": "CAL",
       "habilidades": [
-        "Reconocer la estructura de una integral y elegir el método."
+        "Elegir el método y justificar la elección.",
+        "Volver a la variable original con un triángulo rectángulo."
       ]
     },
     {
       "id": "C10",
-      "nombre": "Integral de Riemann por definición",
+      "nombre": "Integral definida, áreas y volúmenes",
       "color": "#0369a1",
-      "descripcion": "Comprender la integral definida como límite de sumas de Riemann y calcularla por definición.",
+      "descripcion": "Comprender la integral definida como límite de sumas, evaluarla con el teorema fundamental y aplicarla a áreas y volúmenes.",
       "contenidos": [
-        "Particiones y sumas de Riemann.",
-        "Notación sigma y fórmulas de sumas.",
-        "Integral definida como límite de sumas."
+        "Sumatorias y sumas de Riemann; integral definida como límite.",
+        "Teorema fundamental del cálculo y propiedades de la integral definida.",
+        "Área bajo una curva y entre curvas, respecto de x y de y.",
+        "Volúmenes de revolución: discos, arandelas y giro en torno a otras rectas.",
+        "Capas cilíndricas."
       ],
       "linea": "CAL",
       "habilidades": [
-        "Relacionar área y suma de Riemann."
+        "Dibujar la región y elegir la variable de integración.",
+        "Distinguir área e integral con signo.",
+        "Visualizar un sólido e identificar sus radios."
       ]
     },
     {
       "id": "C11",
-      "nombre": "Teoremas fundamentales del cálculo",
+      "nombre": "Longitud de arco, aplicaciones e integrales impropias",
       "color": "#155e75",
-      "descripcion": "Aplicar el primer y el segundo teorema fundamental del cálculo (regla de Barrow) para derivar funciones integrales y evaluar integrales definidas.",
+      "descripcion": "Aplicar la integral a longitudes, áreas en paramétricas y polares, centros de masa y trabajo, y estudiar integrales impropias.",
       "contenidos": [
-        "Propiedades de la integral definida.",
-        "Primer TFC: derivada de una función integral.",
-        "Segundo TFC: regla de Barrow.",
-        "Integrales definidas con cambio de variable."
+        "Longitud de arco en coordenadas cartesianas, paramétricas y polares.",
+        "Áreas en paramétricas y polares.",
+        "Centro de masa, centroide y trabajo.",
+        "Integrales impropias de tipo I y tipo II; integral p.",
+        "Criterios de comparación."
       ],
       "linea": "CAL",
       "habilidades": [
-        "Conectar derivada e integral."
-      ]
-    },
-    {
-      "id": "C12",
-      "nombre": "Área bajo la curva y entre funciones",
-      "color": "#3730a3",
-      "descripcion": "Calcular áreas de regiones planas bajo una curva y entre funciones.",
-      "contenidos": [
-        "Área bajo una curva y área con signo.",
-        "Área entre dos funciones respecto de x y de y."
-      ],
-      "linea": "CAL",
-      "habilidades": [
-        "Dibujar la región y elegir la variable de integración."
-      ]
-    },
-    {
-      "id": "C13",
-      "nombre": "Área y volumen de sólidos de revolución",
-      "color": "#5b21b6",
-      "descripcion": "Calcular volúmenes y áreas de superficie de sólidos de revolución.",
-      "contenidos": [
-        "Volumen por discos y arandelas.",
-        "Volumen por capas cilíndricas.",
-        "Área de una superficie de revolución."
-      ],
-      "linea": "CAL",
-      "habilidades": [
-        "Visualizar sólidos y elegir el método."
+        "Determinar el intervalo de recorrido de una curva polar.",
+        "Decidir y justificar la convergencia de una integral."
       ]
     }
   ],
@@ -2819,8 +2814,8 @@ window.PLAN_ESTUDIANTE = {
       "n": 13,
       "unidad": "C3",
       "tipo": "T",
-      "tema": "Derivada por definición: cociente incremental y derivabilidad",
-      "objetivo": "Calcular derivadas por definición y relacionar derivabilidad con continuidad.",
+      "tema": "Derivada en un punto y función derivada: derivadas laterales, derivabilidad, recta tangente y normal",
+      "objetivo": "Calcular derivadas por definición, decidir la derivabilidad con derivadas laterales y obtener las rectas tangente y normal.",
       "material": [],
       "agenda": [],
       "archivo": "",
@@ -2880,9 +2875,9 @@ window.PLAN_ESTUDIANTE = {
     {
       "n": 16,
       "unidad": "C3",
-      "tipo": "P",
-      "tema": "Recta tangente y recta normal; la derivada como razón de cambio",
-      "objetivo": "Obtener las rectas tangente y normal e interpretar la derivada como tasa instantánea.",
+      "tipo": "T",
+      "tema": "Reglas de derivación y regla de la cadena; derivadas trigonométricas, exponenciales y logarítmicas",
+      "objetivo": "Derivar sumas, productos, cocientes y funciones compuestas con todas las funciones elementales, y aplicarlo a rectas tangentes y normales.",
       "material": [],
       "agenda": [],
       "archivo": "",
@@ -2921,8 +2916,8 @@ window.PLAN_ESTUDIANTE = {
       "n": 18,
       "unidad": "C3",
       "tipo": "EV",
-      "tema": "Evaluación 3 · Derivada por definición, recta tangente y normal",
-      "objetivo": "Calcular derivadas por definición y rectas tangente y normal.",
+      "tema": "Evaluación 3 · Derivada por definición, reglas de derivación, recta tangente y normal",
+      "objetivo": "Derivar por definición y con reglas, estudiar la derivabilidad por tramos y hallar rectas tangentes y normales.",
       "material": [],
       "agenda": [],
       "archivo": "",
@@ -2943,8 +2938,8 @@ window.PLAN_ESTUDIANTE = {
       "n": 19,
       "unidad": "C4",
       "tipo": "T",
-      "tema": "Álgebra de derivadas y regla de la cadena",
-      "objetivo": "Derivar sumas, productos, cocientes y funciones compuestas aplicando correctamente las reglas.",
+      "tema": "Derivación implícita y curvas paramétricas",
+      "objetivo": "Derivar relaciones implícitas y curvas paramétricas, hallar sus rectas tangentes y pasar de paramétrica a cartesiana.",
       "material": [],
       "agenda": [],
       "archivo": "",
@@ -3005,8 +3000,8 @@ window.PLAN_ESTUDIANTE = {
       "n": 22,
       "unidad": "C4",
       "tipo": "P",
-      "tema": "Derivadas exponenciales, logarítmicas, trigonométricas e inversas; derivación logarítmica",
-      "objetivo": "Derivar con fluidez cualquier función elemental.",
+      "tema": "Razones de cambio relacionadas: geometría, movimiento, ley de Boyle y expansión adiabática",
+      "objetivo": "Modelar y resolver problemas de razones de cambio relacionadas derivando implícitamente respecto del tiempo.",
       "material": [],
       "agenda": [],
       "archivo": "",
@@ -3045,8 +3040,8 @@ window.PLAN_ESTUDIANTE = {
       "n": 24,
       "unidad": "C4",
       "tipo": "EV",
-      "tema": "Evaluación 4 · Reglas de derivación y regla de la cadena",
-      "objetivo": "Derivar funciones elementales y compuestas.",
+      "tema": "Evaluación 4 · Derivación implícita y paramétrica; razones de cambio relacionadas",
+      "objetivo": "Derivar curvas implícitas y paramétricas y resolver problemas de razones de cambio relacionadas.",
       "material": [],
       "agenda": [],
       "archivo": "",
@@ -3067,8 +3062,8 @@ window.PLAN_ESTUDIANTE = {
       "n": 25,
       "unidad": "C5",
       "tipo": "T",
-      "tema": "Derivación implícita, tangentes a curvas implícitas y derivadas de orden superior",
-      "objetivo": "Aplicar derivación implícita para obtener pendientes y derivadas sucesivas.",
+      "tema": "Derivadas de orden superior (explícitas, implícitas y paramétricas) y movimiento rectilíneo",
+      "objetivo": "Calcular derivadas sucesivas, incluida la n-ésima, e interpretar velocidad y aceleración en el movimiento rectilíneo.",
       "material": [],
       "agenda": [],
       "archivo": "",
@@ -3127,10 +3122,10 @@ window.PLAN_ESTUDIANTE = {
     },
     {
       "n": 28,
-      "unidad": "C6",
-      "tipo": "P",
-      "tema": "Razones de cambio relacionadas",
-      "objetivo": "Modelar y resolver problemas de tasas relacionadas con un procedimiento sistemático.",
+      "unidad": "C5",
+      "tipo": "T",
+      "tema": "Derivadas de funciones trigonométricas inversas e hiperbólicas; derivación logarítmica",
+      "objetivo": "Deducir y aplicar las derivadas de arcsen, arccos, arctan, arccot, senh, cosh y tanh, y derivar funciones del tipo f(x) elevado a g(x).",
       "material": [],
       "agenda": [],
       "archivo": "",
@@ -3169,8 +3164,8 @@ window.PLAN_ESTUDIANTE = {
       "n": 30,
       "unidad": "C5",
       "tipo": "EV",
-      "tema": "Evaluación 5 · Derivación implícita y razones de cambio relacionadas",
-      "objetivo": "Aplicar derivación implícita y resolver problemas de tasas relacionadas.",
+      "tema": "Evaluación 5 · Orden superior, movimiento rectilíneo, funciones inversas e hiperbólicas",
+      "objetivo": "Calcular derivadas de orden superior y de funciones inversas e hiperbólicas, e interpretar el movimiento de una partícula.",
       "material": [],
       "agenda": [],
       "archivo": "",
@@ -3190,9 +3185,9 @@ window.PLAN_ESTUDIANTE = {
     {
       "n": 31,
       "unidad": "C6",
-      "tipo": "P",
-      "tema": "Máximos y mínimos absolutos y problemas de optimización",
-      "objetivo": "Plantear y resolver problemas de optimización justificando el valor óptimo.",
+      "tipo": "T",
+      "tema": "Extremos absolutos, teoremas de Rolle y del valor medio; crecimiento y criterio de la primera derivada",
+      "objetivo": "Aplicar los teoremas de Rolle y del valor medio y determinar monotonía y extremos de una función.",
       "material": [],
       "agenda": [],
       "archivo": "",
@@ -3251,10 +3246,10 @@ window.PLAN_ESTUDIANTE = {
     },
     {
       "n": 34,
-      "unidad": "C7",
-      "tipo": "T",
-      "tema": "Crecimiento, extremos relativos y criterio de la primera derivada",
-      "objetivo": "Determinar intervalos de monotonía y extremos relativos.",
+      "unidad": "C6",
+      "tipo": "P",
+      "tema": "Concavidad, criterio de la segunda derivada y trazado completo de curvas",
+      "objetivo": "Trazar la gráfica de una función a partir de dominio, asíntotas, monotonía, extremos, concavidad e inflexión.",
       "material": [],
       "agenda": [],
       "archivo": "",
@@ -3293,8 +3288,8 @@ window.PLAN_ESTUDIANTE = {
       "n": 36,
       "unidad": "C6",
       "tipo": "EV",
-      "tema": "Evaluación 6 · Optimización y criterio de la primera derivada",
-      "objetivo": "Resolver problemas de optimización y estudiar la monotonía.",
+      "tema": "Evaluación 6 · Teoremas de Rolle y del valor medio; análisis y trazado de curvas",
+      "objetivo": "Aplicar los teoremas y construir la gráfica completa de una función.",
       "material": [],
       "agenda": [],
       "archivo": "",
@@ -3315,8 +3310,8 @@ window.PLAN_ESTUDIANTE = {
       "n": 37,
       "unidad": "C7",
       "tipo": "P",
-      "tema": "Concavidad, inflexión, criterio de la segunda derivada y gráfica completa",
-      "objetivo": "Construir la gráfica de una función a partir de su análisis completo.",
+      "tema": "Problemas de optimización en geometría, economía, física y salud",
+      "objetivo": "Plantear una función objetivo de una variable y justificar con derivadas su valor óptimo.",
       "material": [],
       "agenda": [],
       "archivo": "",
@@ -3375,10 +3370,10 @@ window.PLAN_ESTUDIANTE = {
     },
     {
       "n": 40,
-      "unidad": "C8",
+      "unidad": "C7",
       "tipo": "T",
-      "tema": "Antiderivada e integrales indefinidas inmediatas",
-      "objetivo": "Calcular integrales inmediatas y resolver problemas con condición inicial.",
+      "tema": "Regla de L'Hôpital y formas indeterminadas",
+      "objetivo": "Resolver las siete formas indeterminadas con la regla de L'Hôpital, verificando antes sus hipótesis.",
       "material": [],
       "agenda": [],
       "archivo": "",
@@ -3417,8 +3412,8 @@ window.PLAN_ESTUDIANTE = {
       "n": 42,
       "unidad": "C7",
       "tipo": "EV",
-      "tema": "Evaluación 7 · Gráfica de funciones e integrales inmediatas",
-      "objetivo": "Graficar con criterios de derivadas y calcular integrales inmediatas.",
+      "tema": "Evaluación 7 · Optimización y regla de L'Hôpital",
+      "objetivo": "Resolver problemas de optimización y calcular límites con la regla de L'Hôpital.",
       "material": [],
       "agenda": [],
       "archivo": "",
@@ -3437,10 +3432,10 @@ window.PLAN_ESTUDIANTE = {
     },
     {
       "n": 43,
-      "unidad": "C9",
+      "unidad": "C8",
       "tipo": "T",
-      "tema": "Integración por sustitución",
-      "objetivo": "Reconocer y aplicar el cambio de variable adecuado.",
+      "tema": "Antiderivada, integrales inmediatas, condición inicial y método de sustitución",
+      "objetivo": "Calcular integrales inmediatas usando identidades, resolver problemas de valor inicial y aplicar el cambio de variable.",
       "material": [],
       "agenda": [],
       "archivo": "",
@@ -3499,10 +3494,10 @@ window.PLAN_ESTUDIANTE = {
     },
     {
       "n": 46,
-      "unidad": "C9",
+      "unidad": "C8",
       "tipo": "P",
-      "tema": "Integración por partes",
-      "objetivo": "Aplicar integración por partes, incluidas las integrales cíclicas.",
+      "tema": "Integración por partes, método de tabulación e integrales cíclicas",
+      "objetivo": "Aplicar integración por partes eligiendo u con la regla ILATE, usar tabulación y resolver integrales cíclicas.",
       "material": [],
       "agenda": [],
       "archivo": "",
@@ -3539,10 +3534,10 @@ window.PLAN_ESTUDIANTE = {
     },
     {
       "n": 48,
-      "unidad": "C9",
+      "unidad": "C8",
       "tipo": "EV",
-      "tema": "Evaluación 8 · Sustitución e integración por partes",
-      "objetivo": "Aplicar sustitución e integración por partes.",
+      "tema": "Evaluación 8 · Integrales inmediatas, sustitución e integración por partes",
+      "objetivo": "Elegir y aplicar integrales inmediatas, sustitución o integración por partes, también en problemas con condición inicial.",
       "material": [],
       "agenda": [],
       "archivo": "",
@@ -3563,8 +3558,8 @@ window.PLAN_ESTUDIANTE = {
       "n": 49,
       "unidad": "C9",
       "tipo": "P",
-      "tema": "Integrales trigonométricas, sustitución trigonométrica y fracciones parciales",
-      "objetivo": "Elegir el método de integración pertinente para cada integral.",
+      "tema": "Integración por fracciones parciales e integrales trigonométricas",
+      "objetivo": "Integrar funciones racionales en sus cinco casos y potencias de funciones trigonométricas.",
       "material": [],
       "agenda": [],
       "archivo": "",
@@ -3623,10 +3618,10 @@ window.PLAN_ESTUDIANTE = {
     },
     {
       "n": 52,
-      "unidad": "C10",
-      "tipo": "T",
-      "tema": "Sumas de Riemann e integral definida por definición",
-      "objetivo": "Calcular una integral definida como límite de sumas de Riemann.",
+      "unidad": "C9",
+      "tipo": "P",
+      "tema": "Sustitución trigonométrica y completación de cuadrados",
+      "objetivo": "Resolver integrales con √(a² − x²), √(a² + x²) y √(x² − a²), incluidos los trinomios, y volver a la variable original.",
       "material": [],
       "agenda": [],
       "archivo": "",
@@ -3663,10 +3658,10 @@ window.PLAN_ESTUDIANTE = {
     },
     {
       "n": 54,
-      "unidad": "C10",
+      "unidad": "C9",
       "tipo": "EV",
-      "tema": "Evaluación 9 · Técnicas de integración e integral de Riemann",
-      "objetivo": "Elegir técnicas de integración y calcular integrales por definición.",
+      "tema": "Evaluación 9 · Fracciones parciales, integrales trigonométricas y sustitución trigonométrica",
+      "objetivo": "Elegir y combinar métodos de integración justificando la elección.",
       "material": [],
       "agenda": [],
       "archivo": "",
@@ -3685,10 +3680,10 @@ window.PLAN_ESTUDIANTE = {
     },
     {
       "n": 55,
-      "unidad": "C11",
+      "unidad": "C10",
       "tipo": "T",
-      "tema": "Propiedades de la integral definida y primer teorema fundamental",
-      "objetivo": "Derivar funciones definidas por integrales.",
+      "tema": "Sumas de Riemann, teorema fundamental del cálculo y propiedades de la integral definida",
+      "objetivo": "Calcular una integral definida como límite de sumas de Riemann y evaluarla con el teorema fundamental del cálculo.",
       "material": [],
       "agenda": [],
       "archivo": "",
@@ -3747,10 +3742,10 @@ window.PLAN_ESTUDIANTE = {
     },
     {
       "n": 58,
-      "unidad": "C11",
+      "unidad": "C10",
       "tipo": "P",
-      "tema": "Segundo teorema fundamental (regla de Barrow) y cambio de variable en integrales definidas",
-      "objetivo": "Evaluar integrales definidas con la regla de Barrow.",
+      "tema": "Áreas bajo una curva y entre curvas; volúmenes por discos y arandelas",
+      "objetivo": "Calcular áreas integrando respecto de x o de y, y volúmenes de sólidos de revolución en torno a los ejes y a otras rectas.",
       "material": [],
       "agenda": [],
       "archivo": "",
@@ -3787,10 +3782,10 @@ window.PLAN_ESTUDIANTE = {
     },
     {
       "n": 60,
-      "unidad": "C11",
+      "unidad": "C10",
       "tipo": "EV",
-      "tema": "Evaluación 10 · Teoremas fundamentales del cálculo",
-      "objetivo": "Aplicar el primer y el segundo teorema fundamental.",
+      "tema": "Evaluación 10 · Integral definida, áreas y volúmenes",
+      "objetivo": "Calcular integrales definidas por definición y con el teorema fundamental, y aplicarlas a áreas y volúmenes.",
       "material": [],
       "agenda": [],
       "archivo": "",
@@ -3809,10 +3804,10 @@ window.PLAN_ESTUDIANTE = {
     },
     {
       "n": 61,
-      "unidad": "C12",
-      "tipo": "P",
-      "tema": "Área bajo la curva y área entre funciones",
-      "objetivo": "Calcular áreas de regiones planas eligiendo la variable de integración adecuada.",
+      "unidad": "C11",
+      "tipo": "T",
+      "tema": "Longitud de arco y áreas en coordenadas cartesianas, paramétricas y polares",
+      "objetivo": "Calcular longitudes de arco y áreas de curvas cartesianas, paramétricas y polares, eligiendo el intervalo de recorrido.",
       "material": [],
       "agenda": [],
       "archivo": "",
@@ -3871,10 +3866,10 @@ window.PLAN_ESTUDIANTE = {
     },
     {
       "n": 64,
-      "unidad": "C13",
-      "tipo": "P",
-      "tema": "Volumen y área de superficie de sólidos de revolución",
-      "objetivo": "Calcular volúmenes por discos, arandelas y capas, y áreas de superficies de revolución.",
+      "unidad": "C11",
+      "tipo": "T",
+      "tema": "Centro de masa, centroide y trabajo; integrales impropias",
+      "objetivo": "Aplicar la integral a centros de masa y trabajo, y determinar la convergencia de integrales impropias.",
       "material": [],
       "agenda": [],
       "archivo": "",
@@ -3911,9 +3906,9 @@ window.PLAN_ESTUDIANTE = {
     },
     {
       "n": 66,
-      "unidad": "C13",
+      "unidad": "C11",
       "tipo": "EV",
-      "tema": "Evaluación 11 (integradora) · Áreas, sólidos de revolución y repaso del programa",
+      "tema": "Evaluación 11 (integradora) · Aplicaciones de la integral, integrales impropias y repaso del programa",
       "objetivo": "Demostrar el logro de los objetivos de Cálculo de todo el programa.",
       "material": [],
       "agenda": [],
