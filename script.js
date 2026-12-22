@@ -73,6 +73,14 @@ const DOCS = [
   {
     etapa: "actual",
     tipo: "pdf",
+    titulo: "Apuntes · Clases 02 y 03 de Cálculo",
+    descripcion: "(21-DIC) Ejercicios 7(a), 15(a) y 15(b) del Listado 1, y la derivada por definición como indeterminación 0/0: (x²)′ = 2x, (axⁿ)′ = anxⁿ⁻¹ y el número e.",
+    meta: "Cálculo · Apuntes de la clase (PDF)",
+    url: "material/APUNTES/APUNTES_CAL_02_2026-12-21.pdf"
+  },
+  {
+    etapa: "actual",
+    tipo: "pdf",
     titulo: "Apuntes · Clase 01 de Álgebra",
     descripcion: "(15-DIC) Desarrollo en clase del ejercicio 10 del Listado 1: demostraciones por método directo con divisibilidad.",
     meta: "Álgebra · Apuntes de la clase (PDF)",

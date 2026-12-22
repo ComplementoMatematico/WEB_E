@@ -1,7 +1,7 @@
-/* Generado por la Planificación General el 2026-12-21 20:59.
+/* Generado por la Planificación General el 2026-12-22 14:00.
    NO editar a mano: se reescribe al publicar. */
 window.PLAN_ESTUDIANTE = {
-  "generado": "2026-12-21T20:59",
+  "generado": "2026-12-22T14:00",
   "estudiante": {
     "nombre": "Fernando Ramirez",
     "asignatura": "2° año Ingeniería en Informática"
@@ -586,7 +586,12 @@ window.PLAN_ESTUDIANTE = {
           "tipo": "P",
           "tema": "Demostraciones ε-δ y álgebra de límites",
           "objetivo": "Demostrar límites con ε-δ y calcular límites con sus propiedades y el límite notable sen x / x.",
-          "material": [],
+          "material": [
+            {
+              "titulo": "Apuntes de la clase",
+              "url": "material/APUNTES/APUNTES_CAL_02_2026-12-21.pdf"
+            }
+          ],
           "agenda": [
             {
               "texto": "Activación: repaso del ejercicio 7(b)",
@@ -625,7 +630,7 @@ window.PLAN_ESTUDIANTE = {
           "fecha": "2026-12-21",
           "inicio": "21:00",
           "fin": "22:00",
-          "estado": "proxima",
+          "estado": "por_confirmar",
           "nl": 2,
           "totl": 22
         },
@@ -635,7 +640,12 @@ window.PLAN_ESTUDIANTE = {
           "tipo": "T",
           "tema": "Indeterminaciones 0/0 e ∞/∞: factorización y racionalización",
           "objetivo": "Resolver indeterminaciones algebraicas eligiendo la técnica adecuada.",
-          "material": [],
+          "material": [
+            {
+              "titulo": "Apuntes de la clase",
+              "url": "material/APUNTES/APUNTES_CAL_02_2026-12-21.pdf"
+            }
+          ],
           "agenda": [
             {
               "texto": "Activación: ¿basta con sustituir?",
@@ -674,7 +684,7 @@ window.PLAN_ESTUDIANTE = {
           "fecha": "2026-12-21",
           "inicio": "22:00",
           "fin": "23:00",
-          "estado": "programada",
+          "estado": "por_confirmar",
           "nl": 3,
           "totl": 22
         },
@@ -745,7 +755,7 @@ window.PLAN_ESTUDIANTE = {
           "fecha": "2026-12-22",
           "inicio": "21:00",
           "fin": "22:00",
-          "estado": "programada",
+          "estado": "proxima",
           "nl": 2,
           "totl": 22
         },
@@ -2503,7 +2513,12 @@ window.PLAN_ESTUDIANTE = {
       "tipo": "P",
       "tema": "Demostraciones ε-δ y álgebra de límites",
       "objetivo": "Demostrar límites con ε-δ y calcular límites con sus propiedades y el límite notable sen x / x.",
-      "material": [],
+      "material": [
+        {
+          "titulo": "Apuntes de la clase",
+          "url": "material/APUNTES/APUNTES_CAL_02_2026-12-21.pdf"
+        }
+      ],
       "agenda": [
         {
           "texto": "Activación: repaso del ejercicio 7(b)",
@@ -2542,7 +2557,7 @@ window.PLAN_ESTUDIANTE = {
       "fecha": "2026-12-21",
       "inicio": "21:00",
       "fin": "22:00",
-      "estado": "proxima",
+      "estado": "por_confirmar",
       "nl": 2,
       "totl": 22
     },
@@ -2552,7 +2567,12 @@ window.PLAN_ESTUDIANTE = {
       "tipo": "T",
       "tema": "Indeterminaciones 0/0 e ∞/∞: factorización y racionalización",
       "objetivo": "Resolver indeterminaciones algebraicas eligiendo la técnica adecuada.",
-      "material": [],
+      "material": [
+        {
+          "titulo": "Apuntes de la clase",
+          "url": "material/APUNTES/APUNTES_CAL_02_2026-12-21.pdf"
+        }
+      ],
       "agenda": [
         {
           "texto": "Activación: ¿basta con sustituir?",
@@ -2591,7 +2611,7 @@ window.PLAN_ESTUDIANTE = {
       "fecha": "2026-12-21",
       "inicio": "22:00",
       "fin": "23:00",
-      "estado": "programada",
+      "estado": "por_confirmar",
       "nl": 3,
       "totl": 22
     },
@@ -2662,7 +2682,7 @@ window.PLAN_ESTUDIANTE = {
       "fecha": "2026-12-22",
       "inicio": "21:00",
       "fin": "22:00",
-      "estado": "programada",
+      "estado": "proxima",
       "nl": 2,
       "totl": 22
     },
