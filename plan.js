@@ -1,7 +1,7 @@
-/* Generado por la Planificación General el 2026-12-22 20:35.
+/* Generado por la Planificación General el 2026-12-22 21:03.
    NO editar a mano: se reescribe al publicar. */
 window.PLAN_ESTUDIANTE = {
-  "generado": "2026-12-22T20:35",
+  "generado": "2026-12-22T21:03",
   "estudiante": {
     "nombre": "Fernando Ramirez",
     "asignatura": "2° año Ingeniería en Informática"
@@ -587,6 +587,10 @@ window.PLAN_ESTUDIANTE = {
           "objetivo": "Demostrar límites con ε-δ y calcular límites con sus propiedades y el límite notable sen x / x.",
           "material": [
             {
+              "titulo": "Clase grabada",
+              "url": "https://www.dropbox.com/scl/fi/dv3hf3nxw1yg7s8euuzi0/video1678654156.mp4?rlkey=yrqtdehlu3p2wkmlis6uqtmmw&st=2avvvt5b&dl=0"
+            },
+            {
               "titulo": "Apuntes de la clase",
               "url": "material/APUNTES/APUNTES_CAL_02_2026-12-21.pdf"
             }
@@ -640,6 +644,14 @@ window.PLAN_ESTUDIANTE = {
           "tema": "Indeterminaciones 0/0 e ∞/∞: factorización y racionalización",
           "objetivo": "Resolver indeterminaciones algebraicas eligiendo la técnica adecuada.",
           "material": [
+            {
+              "titulo": "Clase grabada · Parte I",
+              "url": "https://www.dropbox.com/scl/fi/ndk7qvxcbapyfockcdx5v/video1353372989.mp4?rlkey=dsvsgcdzuma2q33jxyh61rs9d&st=b5qa8imm&dl=0"
+            },
+            {
+              "titulo": "Clase grabada · Parte II",
+              "url": "https://www.dropbox.com/scl/fi/ebjxd4g6qsvcgcbdymu6a/video1025360386.mp4?rlkey=s13xxe7eupxsu7ukv16ibf131&st=jsdhb90g&dl=0"
+            },
             {
               "titulo": "Apuntes de la clase",
               "url": "material/APUNTES/APUNTES_CAL_02_2026-12-21.pdf"
@@ -2510,6 +2522,10 @@ window.PLAN_ESTUDIANTE = {
       "objetivo": "Demostrar límites con ε-δ y calcular límites con sus propiedades y el límite notable sen x / x.",
       "material": [
         {
+          "titulo": "Clase grabada",
+          "url": "https://www.dropbox.com/scl/fi/dv3hf3nxw1yg7s8euuzi0/video1678654156.mp4?rlkey=yrqtdehlu3p2wkmlis6uqtmmw&st=2avvvt5b&dl=0"
+        },
+        {
           "titulo": "Apuntes de la clase",
           "url": "material/APUNTES/APUNTES_CAL_02_2026-12-21.pdf"
         }
@@ -2563,6 +2579,14 @@ window.PLAN_ESTUDIANTE = {
       "tema": "Indeterminaciones 0/0 e ∞/∞: factorización y racionalización",
       "objetivo": "Resolver indeterminaciones algebraicas eligiendo la técnica adecuada.",
       "material": [
+        {
+          "titulo": "Clase grabada · Parte I",
+          "url": "https://www.dropbox.com/scl/fi/ndk7qvxcbapyfockcdx5v/video1353372989.mp4?rlkey=dsvsgcdzuma2q33jxyh61rs9d&st=b5qa8imm&dl=0"
+        },
+        {
+          "titulo": "Clase grabada · Parte II",
+          "url": "https://www.dropbox.com/scl/fi/ebjxd4g6qsvcgcbdymu6a/video1025360386.mp4?rlkey=s13xxe7eupxsu7ukv16ibf131&st=jsdhb90g&dl=0"
+        },
         {
           "titulo": "Apuntes de la clase",
           "url": "material/APUNTES/APUNTES_CAL_02_2026-12-21.pdf"

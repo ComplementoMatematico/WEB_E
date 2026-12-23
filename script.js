@@ -188,6 +188,30 @@ const DOCS = [
 const LESSONS = [
   {
     etapa: "actual",
+    modulo: "Cálculo",
+    titulo: "Clase 02 de Cálculo · Demostraciones por definición ε-δ",
+    duracion: "00:38:11",
+    descripcion: "(21-DIC) Demostración por definición de límites: ejercicio 7(a) del Listado 1 e inicio del 8(a), lím x² = 4, suponiendo δ ≤ 1.",
+    url: "https://www.dropbox.com/scl/fi/dv3hf3nxw1yg7s8euuzi0/video1678654156.mp4?rlkey=yrqtdehlu3p2wkmlis6uqtmmw&st=2avvvt5b&dl=0"
+  },
+  {
+    etapa: "actual",
+    modulo: "Cálculo",
+    titulo: "Clase 03 de Cálculo / Parte I · Límite notable sen x / x",
+    duracion: "00:39:52",
+    descripcion: "(21-DIC) Término del ejercicio 8(a), límites con sen x / x (ejercicios 15(a) y 15(b) del Listado 1) y primeras indeterminaciones.",
+    url: "https://www.dropbox.com/scl/fi/ndk7qvxcbapyfockcdx5v/video1353372989.mp4?rlkey=dsvsgcdzuma2q33jxyh61rs9d&st=b5qa8imm&dl=0"
+  },
+  {
+    etapa: "actual",
+    modulo: "Cálculo",
+    titulo: "Clase 03 de Cálculo / Parte II · Indeterminación 0/0 y derivadas",
+    duracion: "00:39:54",
+    descripcion: "(21-DIC) Qué significa «indeterminado», derivadas de x² y de axⁿ por definición, binomio de Newton y el número e como límite.",
+    url: "https://www.dropbox.com/scl/fi/ebjxd4g6qsvcgcbdymu6a/video1025360386.mp4?rlkey=s13xxe7eupxsu7ukv16ibf131&st=jsdhb90g&dl=0"
+  },
+  {
+    etapa: "actual",
     modulo: "Álgebra",
     titulo: "Clase 01 de Álgebra · Leyes lógicas y método directo",
     duracion: "00:58:52",
