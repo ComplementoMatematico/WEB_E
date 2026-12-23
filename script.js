@@ -354,6 +354,55 @@ const EXTRAS = [
   }
 ];
 
+/* ---------- 3b. MATERIAL DEL CURSO DE LA UNIVERSIDAD ----------
+   Se muestra al final de "Material Complementario", en grupos que se
+   abren y se cierran. Cada documento: [título, tema, archivo, páginas].
+   Los archivos están en material/CURSO_UNIVERSIDAD/. Para ocultar la
+   sección completa, deja la lista vacía:  const CURSO = [];
+---------------------------------------------------------------- */
+const CURSO = [
+  { titulo: "Teoría · Derivadas", docs: [
+    ["Unidad I · Clase 1", "Definición de derivada, derivadas laterales, recta tangente y normal", "U1_CLASE_1.pdf", 26],
+    ["Unidad I · Clase 2", "Reglas de derivación; exponencial y logarítmica", "U1_CLASE_2.pdf", 11],
+    ["Unidad I · Clase 3", "Derivada implícita y curvas paramétricas", "U1_CLASE_3.pdf", 24],
+    ["Unidad I · Clase 4", "Razones de cambio relacionadas", "U1_CLASE_4.pdf", 19],
+    ["Unidad I · Clase 5", "Derivadas de orden superior y movimiento rectilíneo", "U1_CLASE_5.pdf", 20],
+    ["Unidad I · Clase 6", "Trigonométricas inversas e hiperbólicas", "U1_CLASE_6.pdf", 16],
+    ["Unidad II · Clase 1", "Teoremas de Rolle y del valor medio, crecimiento y extremos", "U2_CLASE_1.pdf", 29],
+    ["Unidad II · Clase 2", "Problemas de optimización", "U2_CLASE_2.pdf", 21],
+    ["Unidad II · Clase 3", "Regla de L’Hôpital", "U2_CLASE_3.pdf", 12]
+  ] },
+  { titulo: "Teoría · Integrales", docs: [
+    ["Unidad III · Clase 1", "Antiderivada, integral indefinida y tabla de integrales", "U3_CLASE_1.pdf", 17],
+    ["Unidad III · Clase 2", "Sustitución e integración por partes", "U3_CLASE_2.pdf", 17],
+    ["Unidad III · Clase 3", "Fracciones parciales", "U3_CLASE_3.pdf", 14],
+    ["Unidad III · Clase 4", "Sustitución trigonométrica", "U3_CLASE_4.pdf", 19],
+    ["Unidad IV · Clase 1", "Suma de Riemann y teorema fundamental del cálculo", "U4_CLASE_1.pdf", 23],
+    ["Unidad IV · Clase 2", "Áreas y volúmenes de revolución", "U4_CLASE_2.pdf", 27],
+    ["Unidad IV · Clase 3", "Paramétricas, longitud de arco, centro de masa y trabajo", "U4_CLASE_3.pdf", 19],
+    ["Unidad IV · Clase 4", "Integrales impropias", "U4_CLASE_4.pdf", 17]
+  ] },
+  { titulo: "Colecciones de ejercicios", docs: [
+    ["Colección 1", "Derivada por definición, reglas y rectas tangentes", "COLECCION_01.pdf", 3],
+    ["Colección 2", "Derivación implícita y paramétrica", "COLECCION_02.pdf", 2],
+    ["Colección 3", "Movimiento y razones de cambio", "COLECCION_03.pdf", 4],
+    ["Colección 4", "Derivadas de orden superior", "COLECCION_04.pdf", 3],
+    ["Colección 5", "Trigonométricas inversas e hiperbólicas", "COLECCION_05.pdf", 5],
+    ["Colección 6", "Trazado de curvas y optimización", "COLECCION_06.pdf", 4],
+    ["Colección 7", "Regla de L’Hôpital", "COLECCION_07.pdf", 4],
+    ["Colección 8", "Integrales inmediatas, sustitución, partes y fracciones parciales", "COLECCION_08.pdf", 8],
+    ["Colección 9", "Sustitución trigonométrica e integrales trigonométricas", "COLECCION_09.pdf", 5],
+    ["Colección 10", "Áreas en coordenadas cartesianas", "COLECCION_10.pdf", 7],
+    ["Colección 10, parte II", "Áreas de regiones con circunferencias y otras curvas", "COLECCION_10_PARTE_II.pdf", 4],
+    ["Colección 11", "Longitud de arco, paramétricas y polares", "COLECCION_11.pdf", 7],
+    ["Guía de alta exigencia", "Unidades III y IV", "GUIA_U3_U4.pdf", 7]
+  ] },
+  { titulo: "Resoluciones", docs: [
+    ["Resolución de la Colección 1", "Desarrollo completo", "RESOLUCION_COLECCION_01.pdf", 18],
+    ["Resolución de la Colección 2", "Desarrollo completo", "RESOLUCION_COLECCION_02.pdf", 27]
+  ] }
+];
+
 /* =========================================================
    Lógica del carrusel 3D
    ========================================================= */
@@ -811,6 +860,21 @@ document.getElementById("nextLessonBtn")?.addEventListener("click", () => {
    Render: Material Complementario
    ========================================================= */
 
+// Material del curso de la universidad: grupos plegables con una lista de documentos.
+function cursoHTML(){
+  if (!CURSO.length) return "";
+  const total = CURSO.reduce((n, g) => n + g.docs.length, 0);
+  return `<div class="etapa-sep curso-sep" role="presentation">
+      <span class="etapa-t">Material de tu curso de Cálculo</span><span class="etapa-d">Documentos de tu curso en la universidad; no son del Prof. Bastiani</span><span class="etapa-n">${total} documentos</span>
+    </div>` + CURSO.map(g => `
+    <details class="curso-grupo">
+      <summary><span>${g.titulo}</span><small>${g.docs.length}</small></summary>
+      <ul>${g.docs.map(([t, d, f, n]) => `
+        <li><a href="${conVersion("material/CURSO_UNIVERSIDAD/" + f)}" target="_blank" rel="noopener"><b>${t}</b><span>${d}</span><small>${n} págs.</small></a></li>`).join("")}
+      </ul>
+    </details>`).join("");
+}
+
 // Tarjetas con tipo:"video" abren un reproductor grande embebido
 // (igual que en Clases Grabadas). El resto sigue abriendo "url" en
 // pestaña nueva, tal como funcionaba antes.
@@ -829,7 +893,7 @@ function renderExtras(){
       <p>${ex.descripcion}</p>
       ${accion}
     </div>`;
-  }).join("");
+  }).join("") + cursoHTML();
 
   // La tarjeta completa también es clickeable cuando es un video.
   grid.querySelectorAll(".extra-card.is-playable").forEach(card => {
