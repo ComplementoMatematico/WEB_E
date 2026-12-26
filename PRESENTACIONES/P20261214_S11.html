@@ -17,12 +17,30 @@
   .juego-barra button.pri { background: #001641; color: #fff; }
   .juego-msg { font-weight: 600; color: #001641; }
   table.data.pasos td:first-child { white-space: nowrap; }
+  /* Propiedades de la cardinalidad con su diagrama */
+  .cd-bot { display: flex; flex-wrap: wrap; gap: 7px; margin: 2px 0 10px; }
+  .cardi button { font: inherit; font-size: 19px; padding: 5px 13px; border-radius: 7px; border: 1px solid #001641; background: #fff; color: #001641; cursor: pointer; }
+  .cardi button.on, .cardi button.pri { background: #001641; color: #fff; }
+  .cardi button:disabled { opacity: .35; cursor: default; }
+  .cd-svg svg { display: block; width: 100%; max-width: 440px; margin: 0 auto; }
+  .cd-svg .z { transition: fill-opacity .35s; }
+  .cd-ley { text-align: center; margin: 4px 0 0; }
+  .cd-f { display: flex; flex-wrap: wrap; align-items: baseline; gap: 5px 4px; font-size: 1.12em; padding: 10px 12px; border: 1.5px solid #001641; border-radius: 8px; background: #f7f9fc; }
+  .cd-t { padding: 1px 6px; border-radius: 6px; opacity: .28; transition: opacity .3s, background .3s; }
+  .cd-t.si { opacity: 1; }
+  .cd-t.ya { background: #d6def0; }
+  .cd-m { min-height: 3.1em; margin-top: 10px; }
+  .cd-m p, .cd-cond { margin: 0 0 6px; }
+  .cd-fin { font-weight: 600; color: #001641; visibility: hidden; margin: 0 0 10px; }
+  .cd-p.fin .cd-fin { visibility: visible; }
+  .cd-nav { display: flex; gap: 9px; flex-wrap: wrap; }
+  .cardi [hidden] { display: none; }
 </style>
 </head>
 <body>
 
 <!-- ═══════════════════════════════════════════════════════════════════
-     CLASE 04 DE ÁLGEBRA (P20261214_S11) · Fernando Ramirez · Sábado 26 de diciembre · 22:00–23:00
+     CLASE 04 DE ÁLGEBRA (P20261214_S11) · Fernando Ramirez · Domingo 27 de diciembre · 22:00–23:00 (movida desde el sábado 26)
      Álgebra · Unidad 1: Lógica y teoría de conjuntos
      Ejercicios: Listado 1 (19(i), 21, 22, 24, 27 y 33)
      Portada, objetivo y agenda se llenan solos desde ../plan.js.
@@ -35,7 +53,7 @@
 
   <section class="slide indice" data-actual="Activación"></section>
 
-  <section class="slide denso" data-titulo="Retomamos · Op. 2: demostrar solo con propiedades" data-tiempo="5 min">
+  <section class="slide denso" data-titulo="Retomamos · Op. 2: demostrar solo con propiedades" data-tiempo="4 min">
 <p><strong>PDQ</strong> $(A-B)-C=A-(B\cup C)$ (ejercicio 19(i)). En la <strong>Op. 2</strong> no aparece ningún $x$: solo se usan P1 a P12. Elige la propiedad de cada paso.</p>
 <div class="juego"><table class="data pasos"><tbody>
   <tr><td>$(A-B)-C$</td><td>punto de partida</td></tr>
@@ -49,11 +67,28 @@
 
   <section class="slide indice" data-actual="Desarrollo"></section>
 
+  <section class="slide denso" data-titulo="Cardinalidad: cómo se escribe" data-escala="1.4" data-tiempo="2 min">
+<div class="definicion" data-titulo="Cardinalidad"><p>La <strong>cardinalidad</strong> de un conjunto finito $A$ es su cantidad de elementos <strong>distintos</strong>. En este curso se escribe $|A|$.</p></div>
+<div class="columnas" data-anchos="47,53"><div><table class="data"><thead><tr><th>Notación</th><th>Dónde la verás</th></tr></thead><tbody>
+  <tr><td><strong>$|A|$</strong></td><td><strong>la que usaremos nosotros</strong></td></tr>
+  <tr class="fragment"><td>$\#A$ &nbsp;o&nbsp; $\#(A)$</td><td>guías y apuntes</td></tr>
+  <tr class="fragment"><td>$n(A)$</td><td>textos escolares y probabilidades</td></tr>
+  <tr class="fragment"><td>$\operatorname{card}(A)$</td><td>libros de álgebra y análisis</td></tr>
+  <tr class="fragment"><td>$\overline{\overline{A}}$</td><td>la original de Cantor</td></tr>
+</tbody></table></div><div><table class="data fragment"><thead><tr><th>Mal escrito</th><th>Bien escrito</th><th>¿Por qué?</th></tr></thead><tbody>
+  <tr><td>$A=5$</td><td>$|A|=5$</td><td>$A$ es un conjunto; $|A|$, un número</td></tr>
+  <tr><td>$|A|\cup|B|$</td><td>$|A\cup B|$</td><td>se unen conjuntos, no números</td></tr>
+  <tr><td>$A+B$</td><td>$|A|+|B|$</td><td>se suman números, no conjuntos</td></tr>
+</tbody></table></div></div>
+<p class="fragment"><strong>Ejemplos.</strong> $|\{a,e,i,o,u\}|=5$, $\quad|\{1,1,2\}|=2$, $\quad|\emptyset|=0$, $\quad|\{\emptyset\}|=1$.</p>
+<p class="fragment"><span class="rojo">Con números, $|-3|=3$ es el valor absoluto. Con conjuntos, $|A|$ es la cardinalidad: mira qué hay dentro de las barras.</span></p>
+  </section>
+
   <section class="slide denso" data-titulo="Conjunto potencia" data-tiempo="3 min">
 <div class="definicion" data-titulo="Conjunto potencia"><p>$\mathcal P(A)=\{X: X\subseteq A\}$, el conjunto de <strong>todos los subconjuntos</strong> de $A$. &nbsp;Es decir, $\ X\in\mathcal P(A)\iff X\subseteq A$.</p></div>
 <p class="fragment"><strong>Ejemplo.</strong> Si $A=\{a,b,c\}$, se ordenan por cantidad de elementos:</p>
 <div class="fragment">$$\mathcal P(A)=\big\{\ \emptyset,\ \ \{a\},\{b\},\{c\},\ \ \{a,b\},\{a,c\},\{b,c\},\ \ \{a,b,c\}\ \big\}$$</div>
-<div class="propiedad fragment" data-titulo="¿Cuántos son?"><p>Si $\#A=n$, entonces $\ \#\mathcal P(A)=2^n$: para formar un subconjunto, cada elemento tiene <strong>2</strong> opciones (está o no está), y son $n$ decisiones independientes. Aquí $2^3=8$.</p></div>
+<div class="propiedad fragment" data-titulo="¿Cuántos son?"><p>Si $|A|=n$, entonces $\ |\mathcal P(A)|=2^n$: para formar un subconjunto, cada elemento tiene <strong>2</strong> opciones (está o no está), y son $n$ decisiones independientes. Aquí $2^3=8$.</p></div>
 <p class="fragment"><span class="rojo">$\emptyset\in\mathcal P(A)$ y $A\in\mathcal P(A)$ para todo conjunto $A$. Los elementos de $\mathcal P(A)$ son conjuntos.</span></p>
   </section>
 
@@ -121,7 +156,7 @@
 <p class="fragment"><strong>¿Dónde falla «$\iff$»?</strong> $\ p\Rightarrow(q\vee r)$ dentro de un $\forall$ no se reparte: cada $x\in X$ puede elegir un conjunto distinto.</p>
   </section>
 
-  <section class="slide denso" data-titulo="Diferencia simétrica" data-tiempo="3 min">
+  <section class="slide denso" data-titulo="Diferencia simétrica" data-tiempo="2 min">
 <div class="columnas" data-anchos="62,38"><div><div class="definicion" data-titulo="Diferencia simétrica"><p>$A\,\triangle\,B=(A-B)\cup(B-A)$: los elementos que están en <strong>exactamente uno</strong> de los dos.</p></div>
 <p class="fragment">En lógica es la disyunción <strong>exclusiva</strong>: $\ x\in A\,\triangle\,B\iff x\in A\ \veebar\ x\in B$.</p>
 <p class="fragment"><strong>Ejemplo.</strong> $\{1,2,3,4\}\,\triangle\,\{3,4,5\}=\{1,2\}\cup\{5\}=\{1,2,5\}$.</p>
@@ -130,7 +165,7 @@
 </div><div><div style="text-align:center"><svg viewBox="0 0 260 190" style="width:100%;max-width:300px" role="img" aria-label="Todo lo que está en A o en B, pero no en ambos"><rect x="2" y="2" width="256" height="186" fill="#fff" stroke="#001641" stroke-width="1.5"/><g fill="#001641" opacity=".5"><path fill-rule="evenodd" d="M95 30a58 58 0 1 0 .01 0ZM165 30a58 58 0 1 0 .01 0Z"/></g><g fill="none" stroke="#001641" stroke-width="2"><circle cx="95" cy="88" r="58"/><circle cx="165" cy="88" r="58"/></g><g fill="#001641" font-family="Georgia,serif" font-style="italic" font-size="17"><text x="32" y="38">A</text><text x="216" y="38">B</text><text x="238" y="178">U</text></g></svg><p><small>Todo lo que está en A o en B, pero no en ambos</small></p></div></div></div>
   </section>
 
-  <section class="slide denso" data-titulo="Ejercicio 21(a) · Otra forma de escribirla, con Op. 2" data-tiempo="4 min">
+  <section class="slide denso" data-titulo="Ejercicio 21(a) · Otra forma de escribirla, con Op. 2" data-tiempo="3 min">
 <p><strong>PDQ</strong> $\ (A\cup B)-(A\cap B)=A\,\triangle\,B$. &nbsp;<strong>Demostración</strong> con las propiedades P1 a P12:</p>
 <table class="data pasos"><tbody>
   <tr><td>$(A\cup B)-(A\cap B)$</td><td></td></tr>
@@ -169,7 +204,7 @@
   <section class="slide denso" data-titulo="Producto cartesiano" data-escala="1.45" data-tiempo="2 min">
 <div class="columnas" data-anchos="64,36"><div><div class="definicion" data-titulo="Producto cartesiano"><p>$A\times B=\{(x,y): x\in A\wedge y\in B\}$. &nbsp;Es decir, $\ (x,y)\in A\times B\iff x\in A\wedge y\in B$.</p></div>
 <p class="fragment"><strong>Ejemplo.</strong> $\{1,2\}\times\{a,b,c\}=\{(1,a),(1,b),(1,c),(2,a),(2,b),(2,c)\}$.</p>
-<p class="fragment"><strong>Cantidad:</strong> si son finitos, $\ \#(A\times B)=\#A\cdot\#B$. Aquí $2\cdot3=6$.</p>
+<p class="fragment"><strong>Cantidad:</strong> si son finitos, $\ |A\times B|=|A|\cdot|B|$. Aquí $2\cdot3=6$.</p>
 <p class="fragment"><strong>El orden importa:</strong> $(1,a)\neq(a,1)$; en general $\ A\times B\neq B\times A$.</p>
 <p class="fragment">$A\times\emptyset=\emptyset$: no hay ningún $y$ que elegir.</p>
 </div><div><table class="data" style="text-align:center"><thead><tr><th>$\times$</th><th>$a$</th><th>$b$</th><th>$c$</th></tr></thead><tbody><tr><td><strong>$1$</strong></td><td>$(1,a)$</td><td>$(1,b)$</td><td>$(1,c)$</td></tr><tr><td><strong>$2$</strong></td><td>$(2,a)$</td><td>$(2,b)$</td><td>$(2,c)$</td></tr></tbody></table>
@@ -192,7 +227,7 @@
 
   <section class="slide indice" data-actual="Ejercicios"></section>
 
-  <section class="slide denso" data-titulo="Ejercicio 24(b) y (c) · ¿Se reparte con ∩ y con ∪?" data-escala="1.4" data-tiempo="4 min">
+  <section class="slide denso" data-titulo="Ejercicio 24(b) y (c) · ¿Se reparte con ∩ y con ∪?" data-escala="1.4" data-tiempo="3 min">
 <p><strong>(b)</strong> <strong>PDQ</strong> $\ (A\times B)\cap(C\times D)=(A\cap C)\times(B\cap D)$. &nbsp;Sea $(x,y)$ un par arbitrario:</p>
 <table class="data pasos"><tbody>
   <tr><td>$(x,y)\in(A\times B)\cap(C\times D)$</td><td></td></tr>
@@ -207,7 +242,7 @@
 </div><div><div class="fragment"><div style="text-align:center"><svg viewBox="0 0 240 200" style="width:100%;max-width:270px" role="img" aria-label="Rellenos: la unión de los productos. Los cuatro: el producto de las uniones."><g stroke="#7d88a3" stroke-width="1.4"><line x1="35" y1="170" x2="225" y2="170"/><line x1="35" y1="170" x2="35" y2="12"/></g><g fill="#333" font-size="16"><text x="85" y="190" text-anchor="middle">1</text><text x="165" y="190" text-anchor="middle">2</text><text x="22" y="128" text-anchor="middle">1</text><text x="22" y="58" text-anchor="middle">2</text></g><circle cx="85" cy="122" r="10" fill="#001641" stroke="#001641" stroke-width="2.5"/><circle cx="85" cy="52" r="10" fill="#fff" stroke="#001641" stroke-width="2.5"/><circle cx="165" cy="122" r="10" fill="#fff" stroke="#001641" stroke-width="2.5"/><circle cx="165" cy="52" r="10" fill="#001641" stroke="#001641" stroke-width="2.5"/></svg><p><small>Rellenos: la unión de los productos. Los cuatro: el producto de las uniones.</small></p></div></div></div></div>
   </section>
 
-  <section class="slide denso" data-titulo="Ejercicio 24(d) · ¿Cuándo conmuta?" data-tiempo="4 min">
+  <section class="slide denso" data-titulo="Ejercicio 24(d) · ¿Cuándo conmuta?" data-tiempo="3 min">
 <p><strong>PDQ</strong> si $A\neq\emptyset$, $B\neq\emptyset$ y $A\times B=B\times A$, entonces $A=B$.</p>
 <p class="fragment"><strong>Demostración. Hip:</strong> $A\neq\emptyset$, $\ B\neq\emptyset$, $\ A\times B=B\times A$. &nbsp;<strong>(i)</strong> <strong>PDQ</strong> $A\subseteq B$. Sea $x\in A$. Como $B\neq\emptyset$, existe $b\in B$:</p>
 <table class="data pasos"><tbody>
@@ -220,40 +255,60 @@
 <p class="fragment">De (i) y (ii), $\ \therefore\ A=B$. $\ \square$ &nbsp;<span class="rojo">¿Para qué sirve «no vacíos»? Si $B=\emptyset$, $\ A\times\emptyset=\emptyset=\emptyset\times A$ aunque $A\neq\emptyset.$</span></p>
   </section>
 
-  <section class="slide denso" data-titulo="Conteo: inclusión y exclusión" data-escala="1.45" data-tiempo="3 min">
-<div class="propiedad" data-titulo="Cantidad de elementos de una unión"><p>$\#(A\cup B)=\#A+\#B-\#(A\cap B)$, &nbsp;pues los de $A\cap B$ se contaron dos veces.</p></div>
+  <section class="slide denso" data-titulo="Propiedades de la cardinalidad, con su diagrama" data-escala="1.4" data-tiempo="4 min">
+<div class="cardi" data-k="0"><div class="cd-bot"><button type="button" data-prop="comp">Complemento</button><button type="button" data-prop="dif">Diferencia</button><button type="button" data-prop="uni" class=on>Unión de dos</button><button type="button" data-prop="dis">Unión disjunta</button><button type="button" data-prop="sub">Subconjunto</button><button type="button" data-prop="sim">Diferencia simétrica</button><button type="button" data-prop="tri">Unión de tres</button><button type="button" data-prop="nin">Ninguno de los tres</button></div>
+<div class="columnas" data-anchos="44,56"><div><div class="cd-svg"></div><p class="cd-ley"><small>El número indica cuántas veces se ha contado esa zona.</small></p></div>
+<div><div class="cd-p" data-p="comp" data-e="1" hidden><div class="cd-f"><span class="cd-iz">$|A^c|\,=$</span><span class="cd-t" data-c="1" data-z="*">$|U|$</span><span class="cd-t" data-c="-1" data-z="A">$-\,|A|$</span></div><div class="cd-m"><p data-m="0">Presiona «Siguiente término» y mira cuántas veces se cuenta cada zona.</p><p data-m="1" hidden>Se cuentan todos los elementos de $U$.</p><p data-m="2" hidden>Se quitan los de $A$. Quedan los que están fuera.</p></div><p class="cd-fin">$|A^c|=|U|-|A|$: conviene cuando contar lo contrario es más fácil.</p></div>
+<div class="cd-p" data-p="dif" data-e="2" hidden><div class="cd-f"><span class="cd-iz">$|A-B|\,=$</span><span class="cd-t" data-c="1" data-z="A">$|A|$</span><span class="cd-t" data-c="-1" data-z="AB">$-\,|A\cap B|$</span></div><div class="cd-m"><p data-m="0">Presiona «Siguiente término» y mira cuántas veces se cuenta cada zona.</p><p data-m="1" hidden>Se cuentan todos los de $A$, también los que están en $B$.</p><p data-m="2" hidden>Se quitan los que también están en $B$.</p></div><p class="cd-fin">Se resta $|A\cap B|$ y no $|B|$: los que están solo en $B$ nunca se contaron.</p></div>
+<div class="cd-p" data-p="uni" data-e="2"><div class="cd-f"><span class="cd-iz">$|A\cup B|\,=$</span><span class="cd-t" data-c="1" data-z="A">$|A|$</span><span class="cd-t" data-c="1" data-z="B">$+\,|B|$</span><span class="cd-t" data-c="-1" data-z="AB">$-\,|A\cap B|$</span></div><div class="cd-m"><p data-m="0">Presiona «Siguiente término» y mira cuántas veces se cuenta cada zona.</p><p data-m="1" hidden>Se cuentan los de $A$.</p><p data-m="2" hidden>Se cuentan los de $B$. La zona $A\cap B$ quedó contada <strong>2 veces</strong>.</p><p data-m="3" hidden>Se resta una vez $|A\cap B|$ y todo queda contado una sola vez.</p></div><p class="cd-fin">Es la propiedad más usada: inclusión y exclusión.</p></div>
+<div class="cd-p" data-p="dis" data-e="d" hidden><p class="cd-cond">Si $A\cap B=\emptyset$:</p><div class="cd-f"><span class="cd-iz">$|A\cup B|\,=$</span><span class="cd-t" data-c="1" data-z="A">$|A|$</span><span class="cd-t" data-c="1" data-z="B">$+\,|B|$</span></div><div class="cd-m"><p data-m="0">Presiona «Siguiente término» y mira cuántas veces se cuenta cada zona.</p><p data-m="1" hidden>Se cuentan los de $A$.</p><p data-m="2" hidden>Se cuentan los de $B$. Nadie se repite.</p></div><p class="cd-fin">Solo aquí se suma sin restar, porque $|A\cap B|=0$.</p></div>
+<div class="cd-p" data-p="sub" data-e="n" hidden><p class="cd-cond">Si $A\subseteq B$:</p><div class="cd-f"><span class="cd-iz">$|B-A|\,=$</span><span class="cd-t" data-c="1" data-z="B">$|B|$</span><span class="cd-t" data-c="-1" data-z="A">$-\,|A|$</span></div><div class="cd-m"><p data-m="0">Presiona «Siguiente término» y mira cuántas veces se cuenta cada zona.</p><p data-m="1" hidden>Se cuentan todos los de $B$. Los de $A$ ya están incluidos.</p><p data-m="2" hidden>Se quitan los de $A$. Queda el anillo.</p></div><p class="cd-fin">Como $|B-A|\ge0$, se obtiene $\ |A|\le|B|$.</p></div>
+<div class="cd-p" data-p="sim" data-e="2" hidden><div class="cd-f"><span class="cd-iz">$|A\,\triangle\,B|\,=$</span><span class="cd-t" data-c="1" data-z="A">$|A|$</span><span class="cd-t" data-c="1" data-z="B">$+\,|B|$</span><span class="cd-t" data-c="-2" data-z="AB">$-2\,|A\cap B|$</span></div><div class="cd-m"><p data-m="0">Presiona «Siguiente término» y mira cuántas veces se cuenta cada zona.</p><p data-m="1" hidden>Se cuentan los de $A$.</p><p data-m="2" hidden>Se cuentan los de $B$. La zona $A\cap B$ quedó contada 2 veces.</p><p data-m="3" hidden>Se resta <strong>dos veces</strong>, porque esa zona no debe quedar.</p></div><p class="cd-fin">Compárala con la unión: allí se resta una sola vez.</p></div>
+<div class="cd-p" data-p="tri" data-e="3" hidden><div class="cd-f"><span class="cd-iz">$|A\cup B\cup C|\,=$</span><span class="cd-t" data-c="1" data-z="A">$|A|$</span><span class="cd-t" data-c="1" data-z="B">$+\,|B|$</span><span class="cd-t" data-c="1" data-z="C">$+\,|C|$</span><span class="cd-t" data-c="-1" data-z="AB">$-\,|A\cap B|$</span><span class="cd-t" data-c="-1" data-z="AC">$-\,|A\cap C|$</span><span class="cd-t" data-c="-1" data-z="BC">$-\,|B\cap C|$</span><span class="cd-t" data-c="1" data-z="ABC">$+\,|A\cap B\cap C|$</span></div><div class="cd-m"><p data-m="0">Presiona «Siguiente término» y mira cuántas veces se cuenta cada zona.</p><p data-m="1" hidden>Se cuentan los de $A$.</p><p data-m="2" hidden>Se cuentan los de $B$.</p><p data-m="3" hidden>El centro quedó contado <strong>3 veces</strong>, y las zonas de dos, 2 veces.</p><p data-m="4" hidden>Se resta $|A\cap B|$, que incluye al centro.</p><p data-m="5" hidden>Se resta $|A\cap C|$, que también incluye al centro.</p><p data-m="6" hidden>El centro quedó contado <strong>0 veces</strong>: se restó de más.</p><p data-m="7" hidden>Se devuelve el centro. Todo queda contado una sola vez.</p></div><p class="cd-fin">Se suman los solos, se restan los pares y se suma el triple.</p></div>
+<div class="cd-p" data-p="nin" data-e="3" hidden><div class="cd-f"><span class="cd-iz">$|(A\cup B\cup C)^c|\,=$</span><span class="cd-t" data-c="1" data-z="*">$|U|$</span><span class="cd-t" data-c="-1" data-z="A+B+C">$-\,|A\cup B\cup C|$</span></div><div class="cd-m"><p data-m="0">Presiona «Siguiente término» y mira cuántas veces se cuenta cada zona.</p><p data-m="1" hidden>Se cuentan todos los elementos de $U$.</p><p data-m="2" hidden>Se quitan los que están en al menos uno.</p></div><p class="cd-fin">Por De Morgan, $(A\cup B\cup C)^c=A^c\cap B^c\cap C^c$.</p></div>
+<div class="cd-nav"><button type="button" data-ir="-1">‹ Anterior</button><button type="button" class="pri" data-ir="1">Siguiente término ›</button><button type="button" data-ir="todo">Ver completa</button></div></div></div></div>
+  </section>
+
+  <section class="slide denso" data-titulo="Conteo: inclusión y exclusión" data-escala="1.45" data-tiempo="2 min">
+<div class="propiedad" data-titulo="Cantidad de elementos de una unión"><p>$|A\cup B|=|A|+|B|-|A\cap B|$, &nbsp;pues los de $A\cap B$ se contaron dos veces.</p></div>
 <p class="fragment"><strong>Ejercicio 27(a).</strong> <strong>PDQ</strong> la fórmula para tres conjuntos. Aplicamos la propiedad a $X=A\cup B$ e $Y=C$:</p>
 <table class="data pasos"><tbody>
-  <tr class="fragment"><td>$\#(A\cup B\cup C)=\#(A\cup B)+\#C-\#\big((A\cup B)\cap C\big)$</td><td>propiedad con $X$ e $Y$</td></tr>
-  <tr class="fragment"><td>$\#\big((A\cup B)\cap C\big)=\#\big((A\cap C)\cup(B\cap C)\big)$</td><td>P2 y P4 · distributividad</td></tr>
-  <tr class="fragment"><td>$\phantom{\#((A\cup B)\cap C)}=\#(A\cap C)+\#(B\cap C)-\#(A\cap B\cap C)$</td><td>propiedad; $(A\cap C)\cap(B\cap C)=A\cap B\cap C$</td></tr>
+  <tr class="fragment"><td>$|A\cup B\cup C|=|A\cup B|+|C|-\big|(A\cup B)\cap C\big|$</td><td>propiedad con $X$ e $Y$</td></tr>
+  <tr class="fragment"><td>$\big|(A\cup B)\cap C\big|=\big|(A\cap C)\cup(B\cap C)\big|$</td><td>P2 y P4 · distributividad</td></tr>
+  <tr class="fragment"><td>$\phantom{|(A\cup B)\cap C|}=|A\cap C|+|B\cap C|-|A\cap B\cap C|$</td><td>propiedad; $(A\cap C)\cap(B\cap C)=A\cap B\cap C$</td></tr>
 </tbody></table>
-<div class="fragment">$$\therefore\ \#(A\cup B\cup C)=\#A+\#B+\#C-\#(A\cap B)-\#(A\cap C)-\#(B\cap C)+\#(A\cap B\cap C)\quad\square$$</div>
-<p class="fragment">Los que no están en ninguno: $\ \#(A\cup B\cup C)^c=\#U-\#(A\cup B\cup C)$.</p>
+<div class="fragment">$$\therefore\ |A\cup B\cup C|=|A|+|B|+|C|-|A\cap B|-|A\cap C|-|B\cap C|+|A\cap B\cap C|\quad\square$$</div>
+<p class="fragment">Los que no están en ninguno: $\ |(A\cup B\cup C)^c|=|U|-|A\cup B\cup C|$.</p>
   </section>
 
-  <section class="slide denso" data-titulo="Ejercicio 27(b) · Cuando no dan las intersecciones" data-tiempo="4 min">
-<p>De 100 estudiantes, 60 cursan Álgebra, 55 Cálculo y 40 Física; 5 no cursan ninguna y exactamente 32 cursan justo dos. ¿Cuántos cursan las tres? ¿Cuántos exactamente una?</p>
-<p class="fragment">Sean $e_1,e_2,e_3$ las cantidades que cursan <strong>exactamente</strong> una, dos y tres. Se sabe que $e_2=32$.</p>
+  <section class="slide denso" data-titulo="Ejercicio 27(b) · Cuando no dan las intersecciones" data-escala="1.38" data-tiempo="4 min">
+<p>De 100 estudiantes, 60 cursan Álgebra ($A$), 55 Cálculo ($C$) y 40 Física ($F$); 5 no cursan ninguna y exactamente 32 cursan justo dos. ¿Cuántos cursan las tres? ¿Cuántos exactamente una?</p>
+<div class="columnas" data-anchos="66,34"><div>
+<p class="fragment"><strong>Datos:</strong> $|U|=100$, $\ |A|=60$, $\ |C|=55$, $\ |F|=40$, $\ |(A\cup C\cup F)^c|=5$. &nbsp;Sea $x=|A\cap C\cap F|$.</p>
+<p class="fragment">En el diagrama, $a+b+c=32$ (justo dos) y $s=p+q+r$ (exactamente una).</p>
 <table class="data pasos"><tbody>
-  <tr class="fragment"><td>$\text{(i)}\quad e_1+32+e_3=100-5=95\ \Longrightarrow\ e_1+e_3=63$</td><td>cursan al menos una</td></tr>
-  <tr class="fragment"><td>$\text{(ii)}\quad e_1+2\cdot32+3e_3=60+55+40=155\ \Longrightarrow\ e_1+3e_3=91$</td><td>cada uno se cuenta una vez por ramo</td></tr>
-  <tr class="fragment"><td>$\text{(ii)}-\text{(i)}:\quad 2e_3=28\iff e_3=14$</td><td>restar</td></tr>
-  <tr class="fragment"><td>$e_1=63-14=49$</td><td>reemplazar en (i)</td></tr>
+  <tr class="fragment"><td>$\text{(i)}\ \ |A\cup C\cup F|=s+32+x=95\ \Longrightarrow\ s+x=63$</td><td>total: $100-5$</td></tr>
+  <tr class="fragment"><td>$\text{(ii)}\ \ |A|+|C|+|F|=s+2\cdot32+3x=155$</td><td>el centro se cuenta 3 veces</td></tr>
+  <tr class="fragment"><td>$\phantom{\text{(ii)}}\ \ \Longrightarrow\ s+3x=155-64=91$</td><td>despejar</td></tr>
+  <tr class="fragment"><td>$\text{(ii)}-\text{(i)}:\ \ 2x=28\iff x=14$</td><td>restar</td></tr>
+  <tr class="fragment"><td>$s=63-14=49$</td><td>reemplazar en (i)</td></tr>
 </tbody></table>
-<p class="fragment"><strong>Comprobación:</strong> $49+32+14=95$ y $49+64+42=155$. ✓</p>
-<p class="fragment">$\therefore$ 14 estudiantes cursan las tres y 49 cursan exactamente una.</p>
+</div><div><div style="text-align:center"><svg viewBox="0 0 300 250" style="width:100%;max-width:330px" role="img" aria-label="Diagrama de Venn de Álgebra, Cálculo y Física: p, q, r solo una; a, b, c justo dos; x las tres; 5 fuera"><rect x="2" y="2" width="296" height="246" fill="#fff" stroke="#001641" stroke-width="1.5"/><g fill="none" stroke="#001641" stroke-width="2"><circle cx="112" cy="92" r="68"/><circle cx="188" cy="92" r="68"/><circle cx="150" cy="158" r="68"/></g><g fill="#001641" font-family="Georgia,serif" text-anchor="middle"><text x="36" y="38" font-style="italic" font-size="19">A</text><text x="264" y="38" font-style="italic" font-size="19">C</text><text x="86" y="222" font-style="italic" font-size="19">F</text><text x="82" y="82" font-size="18" font-weight="400">p</text><text x="218" y="82" font-size="18" font-weight="400">q</text><text x="150" y="200" font-size="18" font-weight="400">r</text><text x="150" y="72" font-size="18" font-weight="400">a</text><text x="108" y="140" font-size="18" font-weight="400">b</text><text x="192" y="140" font-size="18" font-weight="400">c</text><text x="150" y="122" font-size="21" font-weight="700">x</text><text x="26" y="232" font-size="18" font-weight="400">5</text><text x="284" y="238" font-style="italic" font-size="17">U</text></g></svg></div></div></div>
+<p class="fragment"><strong>Comprobación:</strong> $49+32+14+5=100$ ✓ $\quad\therefore\ |A\cap C\cap F|=14$ y 49 cursan exactamente una.</p>
   </section>
 
-  <section class="slide denso" data-titulo="Tu turno · Ejercicio 33: ¿cuántos como mínimo?" data-tiempo="3 min">
-<p>En un curso de 40 estudiantes, 28 aprobaron Álgebra ($A$) y 25 aprobaron Cálculo ($C$).</p>
-<p class="fragment"><strong>(a)</strong> <strong>PDQ</strong> al menos 13 aprobaron las dos. &nbsp;<strong>Notar que</strong> $A\cup C\subseteq U$, luego $\#(A\cup C)\le40$:</p>
+  <section class="slide denso" data-titulo="Tu turno · Ejercicio 33: ¿cuántos como mínimo?" data-escala="1.4" data-tiempo="3 min">
+<p>En un curso de 40 estudiantes, 28 aprobaron Álgebra ($A$) y 25 aprobaron Cálculo ($C$). ¿Entre qué valores está $|A\cap C|$?</p>
+<div class="columnas" data-anchos="64,36"><div>
+<p class="fragment">Sea $x=|A\cap C|$. Se completa el diagrama desde el centro. Fuera quedan:</p>
+<div class="fragment">$$|(A\cup C)^c|=|U|-|A\cup C|=40-(28+25-x)=x-13$$</div>
+<p class="fragment"><strong>Notar que</strong> ninguna zona puede tener una cantidad negativa:</p>
 <table class="data pasos"><tbody>
-  <tr class="fragment"><td>$28+25-\#(A\cap C)=\#(A\cup C)\le40$</td><td>inclusión y exclusión</td></tr>
-  <tr class="fragment"><td>$\Longrightarrow\ \#(A\cap C)\ge53-40=13$ $\ \square$</td><td>despejar</td></tr>
+  <tr class="fragment"><td>$\text{(a)}\ \ x-13\ge0\ \Longrightarrow\ |A\cap C|\ge13$ $\ \square$</td><td>zona de afuera</td></tr>
+  <tr class="fragment"><td>$\text{(b)}\ \ 25-x\ge0\ \Longrightarrow\ |A\cap C|\le25$ $\ \square$</td><td>zona «solo $C$»</td></tr>
 </tbody></table>
-<p class="fragment"><strong>(b)</strong> <strong>PDQ</strong> a lo más 25 aprobaron las dos. &nbsp;$A\cap C\subseteq C$ [P12] $\ \Longrightarrow\ \#(A\cap C)\le\#C=25$. $\ \square$</p>
-<p class="fragment">$\therefore\ 13\le\#(A\cap C)\le25$. &nbsp;<strong>En general:</strong> $\ \#A+\#C-\#U\le\#(A\cap C)\le\min\{\#A,\#C\}$.</p>
+</div><div class="fragment"><div style="text-align:center"><svg viewBox="0 0 300 220" style="width:100%;max-width:330px" role="img" aria-label="Diagrama de Venn: solo A tiene 28 menos x, la intersección x, solo C 25 menos x y afuera x menos 13"><rect x="2" y="2" width="296" height="216" fill="#fff" stroke="#001641" stroke-width="1.5"/><g fill="none" stroke="#001641" stroke-width="2"><circle cx="112" cy="108" r="74"/><circle cx="188" cy="108" r="74"/></g><g fill="#001641" font-family="Georgia,serif" text-anchor="middle"><text x="34" y="40" font-style="italic" font-size="19">A</text><text x="266" y="40" font-style="italic" font-size="19">C</text><text x="74" y="114" font-size="18" font-weight="400">28 − x</text><text x="150" y="115" font-size="21" font-weight="700">x</text><text x="226" y="114" font-size="18" font-weight="400">25 − x</text><text x="42" y="204" font-size="18" font-weight="400">x − 13</text><text x="284" y="208" font-style="italic" font-size="17">U</text></g></svg></div></div></div>
+<p class="fragment">$\therefore\ 13\le|A\cap C|\le25$. &nbsp;<strong>En general:</strong> $\ |A|+|C|-|U|\le|A\cap C|\le\min\{|A|,|C|\}$.</p>
   </section>
 
   <section class="slide denso" data-titulo="Errores típicos de certamen">
@@ -261,8 +316,8 @@
   <tr><td>Escribir $1\in\mathcal P(\{1,2\})$.</td><td class="fragment">Lo correcto es $\{1\}\in\mathcal P(\{1,2\})$: los elementos son conjuntos.</td></tr>
   <tr><td>$\mathcal P(A\cup B)=\mathcal P(A)\cup\mathcal P(B)$.</td><td class="fragment">Solo se cumple siempre $\supseteq$. Con $\cap$ sí hay igualdad.</td></tr>
   <tr><td>«Sea $x\in A\times B$; entonces $x\in A$».</td><td class="fragment">Se toma un par: $(x,y)\in A\times B\iff x\in A\wedge y\in B$.</td></tr>
-  <tr><td>$\#(A\cup B)=\#A+\#B$.</td><td class="fragment">Solo si $A\cap B=\emptyset$. Si no, falta restar $\#(A\cap B)$.</td></tr>
-  <tr><td>Leer «dos ramos» como «exactamente dos».</td><td class="fragment">$\#(A\cap B)$ <strong>incluye</strong> a los que están en los tres.</td></tr>
+  <tr><td>$|A\cup B|=|A|+|B|$.</td><td class="fragment">Solo si $A\cap B=\emptyset$. Si no, falta restar $|A\cap B|$.</td></tr>
+  <tr><td>Leer «dos ramos» como «exactamente dos».</td><td class="fragment">$|A\cap B|$ <strong>incluye</strong> a los que están en los tres.</td></tr>
 </tbody></table>
   </section>
 
@@ -280,7 +335,7 @@
       <ol>
         <li>Si $A=\{\emptyset,1\}$, escribe $\mathcal P(A)$.</li>
         <li>¿Qué conjunto es $A\,\triangle\,A$? ¿Y $A\,\triangle\,\emptyset$?</li>
-        <li>Si $\#A=3$ y $\#B=4$, ¿cuántos elementos tiene $\mathcal P(A\times B)$?</li>
+        <li>Si $|A|=3$ y $|B|=4$, ¿cuántos elementos tiene $\mathcal P(A\times B)$?</li>
       </ol>
     </div>
     <div class="solucion fragment">
@@ -354,6 +409,66 @@
     }
     b.blur();
   }, true);
+})();
+</script>
+<!-- Propiedades de la cardinalidad: cada término pinta su zona y muestra cuántas veces se contó -->
+<script>
+(function () {
+  const AZ = '#001641', W = 360, H = 280;
+  // círculos de cada escena: [nombre, cx, cy, r, x del nombre, y del nombre]
+  const ESC = {
+    '1': [['A', 180, 138, 88, 92, 66]],
+    '2': [['A', 134, 138, 88, 46, 62], ['B', 226, 138, 88, 314, 62]],
+    'd': [['A', 98, 138, 70, 34, 68], ['B', 262, 138, 70, 326, 68]],
+    'n': [['A', 180, 162, 52, 180, 100], ['B', 180, 138, 112, 74, 50]],
+    '3': [['A', 138, 104, 76, 58, 48], ['B', 222, 104, 76, 302, 48], ['C', 180, 176, 76, 104, 246]]
+  };
+  // dónde va el número de cada zona
+  const POS = {
+    '1': { A: [180, 146], '': [32, 258] },
+    '2': { A: [92, 146], B: [268, 146], AB: [180, 146], '': [30, 262] },
+    'd': { A: [98, 146], B: [262, 146], '': [180, 258] },
+    'n': { AB: [180, 170], B: [180, 70], '': [32, 258] },
+    '3': { A: [100, 92], B: [260, 92], C: [180, 224], AB: [180, 82], AC: [133, 156], BC: [227, 156], ABC: [180, 136], '': [30, 262] }
+  };
+  const OPA = [0, .2, .5, .78];
+  const en = (zona, z) => z === '*' || z.split('+').some(q => [...q].every(c => zona.includes(c)));     // ¿la zona está en ese término?
+  function dibujar(caja, e, cuenta, k) {
+    const C = ESC[e]; let id = 'cd' + e + '_', defs = '', cel = '', num = '';
+    C.forEach(([n, x, y, r]) => {
+      defs += `<clipPath id="${id}${n}"><circle cx="${x}" cy="${y}" r="${r}"/></clipPath><mask id="${id}no${n}" maskUnits="userSpaceOnUse" x="0" y="0" width="${W}" height="${H}"><rect width="${W}" height="${H}" fill="#fff"/><circle cx="${x}" cy="${y}" r="${r}" fill="#000"/></mask>`;
+    });
+    Object.entries(POS[e]).forEach(([z, [x, y]]) => {
+      const v = cuenta(z); let g = `<rect class="z" x="3" y="3" width="${W - 6}" height="${H - 6}" fill="${AZ}" fill-opacity="${OPA[Math.max(0, Math.min(3, v))]}"/>`;
+      C.forEach(([n]) => { g = z.includes(n) ? `<g clip-path="url(#${id}${n})">${g}</g>` : `<g mask="url(#${id}no${n})">${g}</g>`; });
+      cel += g;
+      if (k) num += `<text x="${x}" y="${y}" font-size="23" font-weight="700" fill="${v > 1 ? '#fff' : AZ}">${v}</text>`;
+    });
+    caja.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Diagrama de Venn de la propiedad elegida"><defs>${defs}</defs><rect x="2" y="2" width="${W - 4}" height="${H - 4}" rx="4" fill="#fff"/>${cel}<rect x="2" y="2" width="${W - 4}" height="${H - 4}" rx="4" fill="none" stroke="${AZ}" stroke-width="1.6"/><g fill="none" stroke="${AZ}" stroke-width="2.2">${C.map(([, x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}"/>`).join('')}</g><g text-anchor="middle" font-family="Georgia,serif">${num}<g fill="${AZ}" font-style="italic" font-size="20">${C.map(([n, , , , x, y]) => `<text x="${x}" y="${y}">${n}</text>`).join('')}<text x="${W - 18}" y="${H - 14}">U</text></g></g></svg>`;
+  }
+  function mostrar(q) {
+    const p = q.querySelector('.cd-p:not([hidden])'), T = [...p.querySelectorAll('.cd-t')], k = +q.dataset.k;
+    T.forEach((t, i) => { t.classList.toggle('si', i < k); t.classList.toggle('ya', i === k - 1 && k < T.length); });
+    p.querySelectorAll('[data-m]').forEach(m => { m.hidden = +m.dataset.m !== k; });
+    p.classList.toggle('fin', k === T.length);
+    dibujar(q.querySelector('.cd-svg'), p.dataset.e, z => T.slice(0, k).reduce((s, t) => s + (en(z, t.dataset.z) ? +t.dataset.c : 0), 0), k);
+    q.querySelector('[data-ir="-1"]').disabled = k === 0;
+    q.querySelector('[data-ir="1"]').disabled = q.querySelector('[data-ir="todo"]').disabled = k === T.length;
+  }
+  document.addEventListener('click', e => {
+    const q = e.target.closest && e.target.closest('.cardi'); if (!q) return;
+    const b = e.target.closest('button'); if (!b) return;                                       // fuera de los botones, el clic avanza como siempre
+    e.stopPropagation();
+    if (b.dataset.prop) {
+      q.querySelectorAll('[data-prop]').forEach(x => x.classList.toggle('on', x === b));
+      q.querySelectorAll('.cd-p').forEach(p => { p.hidden = p.dataset.p !== b.dataset.prop; }); q.dataset.k = 0;
+    } else {
+      const n = q.querySelectorAll('.cd-p:not([hidden]) .cd-t').length;
+      q.dataset.k = b.dataset.ir === 'todo' ? n : Math.max(0, Math.min(n, +q.dataset.k + +b.dataset.ir));
+    }
+    mostrar(q); b.blur();
+  }, true);
+  document.querySelectorAll('.cardi').forEach(mostrar);
 })();
 </script>
 </body>

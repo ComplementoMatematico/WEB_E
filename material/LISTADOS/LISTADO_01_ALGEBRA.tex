@@ -36,6 +36,12 @@
 \draw[line width=.9pt] (0,0) circle (1.12) (1.3,0) circle (1.12) (0.65,-1.15) circle (1.12);
 \node at (-0.95,1.12) {#1}; \node at (2.2,1.12) {#2}; \node at (1.85,-2.05) {#3};
 #4\end{tikzpicture}}
+\newcommand{\venndos}[4][]{% dos conjuntos: [relleno] nombres y contenido
+\begin{tikzpicture}[scale=0.98,font=\footnotesize]
+#1\draw[black!60] (-1.55,-1.65) rectangle (2.95,1.5); \node[font=\scriptsize] at (2.7,-1.4) {$U$};
+\draw[line width=.9pt] (0,0) circle (1.12) (1.4,0) circle (1.12);
+\node at (-0.95,1.12) {#2}; \node at (2.35,1.12) {#3};
+#4\end{tikzpicture}}
 \newcommand{\config}[4][0.60]{\begin{minipage}[t]{#1\linewidth}#2\end{minipage}\hfill
   \begin{minipage}[t]{\dimexpr0.97\linewidth-#1\linewidth\relax}\vspace{-0.8\baselineskip}\centering #3\par\vspace{1pt}{\scriptsize\itshape #4}\end{minipage}}
 \pagestyle{plain}
@@ -313,12 +319,13 @@ Además, para todo $x\in U$: \ «$x\in U$» es siempre V \ y \ «$x\in\emptyset$
 
 % =================================================================
 \tema{Conteo y lógica en contexto \normalfont\cite{rosen}}
+\noindent\textbf{Notación.} La cardinalidad de un conjunto finito $A$ es su cantidad de elementos y se escribe $|A|$. En otros textos aparece como $\#A$, $n(A)$ o $\operatorname{card}(A)$. Los problemas de conteo se resuelven con un \textbf{diagrama de Venn}, que se completa desde el centro hacia afuera.\par\vspace{3pt}
 \begin{enumerate}[resume]
-\item \textbf{La fórmula.}
+\item \config{\textbf{La fórmula.}
 \begin{enumerate}
-\item Usando que $\#(X\cup Y)=\#X+\#Y-\#(X\cap Y)$, demuestre la fórmula para $\#(A\cup B\cup C)$.
+\item Usando que $|X\cup Y|=|X|+|Y|-|X\cap Y|$, demuestre la fórmula para $|A\cup B\cup C|$.
 \item De $100$ estudiantes, $60$ cursan Álgebra, $55$ Cálculo y $40$ Física; $5$ no cursan ninguna de las tres y exactamente $32$ cursan justo dos. ¿Cuántos cursan las tres? ¿Cuántos cursan exactamente una?
-\end{enumerate}
+\end{enumerate}}{\vennt{$A$}{$C$}{$F$}{\node at (0.65,-0.4) {$x$};\node at (-1.2,-2.45) {5};}}{Álgebra ($A$), Cálculo ($C$) y Física ($F$).}
 
 \item \config{\textbf{Lenguajes de programación.} En una encuesta a $120$ programadores, $70$ usan Python ($P$), $55$ usan Java ($J$) y $45$ usan C++ ($C$). Además, $30$ usan Python y Java, $25$ Python y C++, $20$ Java y C++, y $12$ usan los tres. Escriba cada pregunta como una operación de conjuntos y respóndala:
 \begin{enumerate}
@@ -335,32 +342,32 @@ Además, para todo $x\in U$: \ «$x\in U$» es siempre V \ y \ «$x\in\emptyset$
 \item El consultorio citará a los que tengan \emph{al menos dos} enfermedades. ¿A cuántos citará?
 \end{enumerate}}{\vennt{$H$}{$D$}{$O$}{\node at (0.65,-0.4) {$x$};}}{La incógnita va en el centro.}
 
-\item \textbf{Divisibilidad y conteo.} Considere los números enteros del $1$ al $1000$.
+\item \config{\textbf{Divisibilidad y conteo.} Considere los números enteros del $1$ al $1000$.
 \begin{enumerate}
 \item ¿Cuántos son divisibles por $4$? ¿Por $6$? ¿Por $9$?
 \item Demuestre que un número es divisible por $4$ y por $6$ si y solo si es divisible por $12$ (y no necesariamente por $24$). \textit{Indicación:} ejercicio 4.
 \item ¿Cuántos son divisibles por $4$, por $6$ \emph{o} por $9$? ¿Cuántos no son divisibles por ninguno de los tres?
-\end{enumerate}
+\end{enumerate}}{\vennt{$A_4$}{$A_6$}{$A_9$}{}}{$A_m$: múltiplos de $m$ entre $1$ y $1000$.}
 
-\item \textbf{Claves de un teléfono.} Una clave tiene $4$ dígitos, que se pueden repetir. Sean $A$ el conjunto de las claves que contienen algún $7$ y $B$ el de las que contienen algún $3$.
+\item \config{\textbf{Claves de un teléfono.} Una clave tiene $4$ dígitos, que se pueden repetir. Sean $A$ el conjunto de las claves que contienen algún $7$ y $B$ el de las que contienen algún $3$.
 \begin{enumerate}
 \item Describa con palabras $A^c$ y $(A\cup B)^c$, y calcule cuántas claves tiene cada uno.
-\item Calcule $\#A$ y explique por qué conviene contar el complemento.
-\item Usando De Morgan, calcule cuántas claves contienen al menos un $7$ \emph{y} al menos un $3$.
-\end{enumerate}
+\item Calcule $|A|$ y explique por qué conviene contar el complemento.
+\item Usando De Morgan, calcule cuántas claves contienen al menos un $7$ \emph{y} al menos un $3$. Complete el diagrama.
+\end{enumerate}}{\venndos{$A$}{$B$}{}}{$A$: algún $7$. \ $B$: algún $3$.}
 
-\item \textbf{Un informe sospechoso.} Un informe afirma que, de $100$ estudiantes, $70$ aprobaron Cálculo, $60$ Álgebra y $50$ Programación; que $45$ aprobaron Cálculo y Álgebra, $40$ Cálculo y Programación, $35$ Álgebra y Programación, y $10$ las tres. Demuestre, \textbf{por reducción al absurdo}, que los datos son imposibles.
+\item \config{\textbf{Un informe sospechoso.} Un informe afirma que, de $100$ estudiantes, $70$ aprobaron Cálculo, $60$ Álgebra y $50$ Programación; que $45$ aprobaron Cálculo y Álgebra, $40$ Cálculo y Programación, $35$ Álgebra y Programación, y $10$ las tres. Demuestre, \textbf{por reducción al absurdo}, que los datos son imposibles.}{\vennt{$C$}{$A$}{$P$}{\node at (0.65,-0.4) {10};}}{Complete las regiones y observe qué ocurre.}
 
 \item \config[0.64]{\textbf{¿Cuántos como mínimo?} En un curso de $40$ estudiantes, $28$ aprobaron Álgebra ($A$) y $25$ aprobaron Cálculo ($C$).
 \begin{enumerate}
 \item Demuestre que al menos $13$ aprobaron las dos.
 \item Demuestre que a lo más $25$ aprobaron las dos.
-\item Demuestre que, en general, $\#(A\cap C)\ge\#A+\#C-\#U$.
+\item Demuestre que, en general, $|A\cap C|\ge|A|+|C|-|U|$.
 \end{enumerate}}{\begin{tikzpicture}[scale=0.9,font=\footnotesize]
 \draw[black!60] (-1.4,-1.35) rectangle (2.75,1.45); \node[font=\scriptsize] at (2.5,-1.12) {$U$};
 \draw[line width=.9pt] (0,0) circle (1.05) (1.35,0) circle (1.05);
 \node at (-0.9,1.1) {$A$}; \node at (2.2,1.1) {$C$}; \node at (0.68,0) {?};
-\end{tikzpicture}}{$\#U=40$, $\#A=28$, $\#C=25$.}
+\end{tikzpicture}}{$|U|=40$, $|A|=28$, $|C|=25$.}
 
 \item \textbf{Permisos en un sistema.} A cada usuario se le asigna un subconjunto de $U=\{$leer, escribir, ejecutar, borrar, compartir$\}$, llamado su \emph{perfil}.
 \begin{enumerate}
@@ -378,12 +385,12 @@ Además, para todo $x\in U$: \ «$x\in U$» es siempre V \ y \ «$x\in\emptyset$
 \item Si $D,A,E,B$ son los conjuntos de usuarios respectivos, escriba el conjunto de los que pueden entrar usando $\cup$, $\cap$ y $-$. ¿Puede entrar un administrador bloqueado? ¿Es eso un error de la regla?
 \end{enumerate}
 
-\item \textit{(Desafío)} \textbf{Comparar dos versiones de un archivo.} Sean $A$ y $B$ conjuntos finitos.
+\item \config{\textit{(Desafío)} \textbf{Comparar dos versiones de un archivo.} Sean $A$ y $B$ conjuntos finitos.
 \begin{enumerate}
-\item Demuestre que $\#(A\dsim B)=\#A+\#B-2\,\#(A\cap B)$.
+\item Demuestre que $|A\dsim B|=|A|+|B|-2\,|A\cap B|$.
 \item Un archivo tenía $340$ líneas distintas y su nueva versión tiene $355$; hay $298$ líneas en común. ¿Cuántas líneas cambiaron, contando las eliminadas y las agregadas?
-\item Demuestre que $\#(A\dsim B)$ es par si y solo si $\#A+\#B$ es par.
-\end{enumerate}
+\item Demuestre que $|A\dsim B|$ es par si y solo si $|A|+|B|$ es par.
+\end{enumerate}}{\venndos[{\begin{scope}[even odd rule]\fill[black!15] (0,0) circle (1.12) (1.4,0) circle (1.12);\end{scope}}]{$A$}{$B$}{}}{Sombreado: $A\dsim B$.}
 \end{enumerate}
 
 % =================================================================
