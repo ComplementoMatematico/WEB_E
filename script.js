@@ -95,6 +95,22 @@ const DOCS = [
     url: "material/RESOLUCIONES/RESOLUCION_EV1_ALGEBRA_FERNANDO.pdf"
   },
   {
+    etapa: "actual",
+    tipo: "pdf",
+    titulo: "Mi resolución · Evaluación 1 de Cálculo",
+    descripcion: "(23-DIC) Resolución de Fernando de la Evaluación 1 de Cálculo: límites por definición y cálculo de límites.",
+    meta: "Cálculo · Evaluación resuelta (PDF)",
+    url: "material/RESOLUCIONES/RESOLUCION_EV1_CALCULO_FERNANDO.pdf"
+  },
+  {
+    etapa: "actual",
+    tipo: "pdf",
+    titulo: "Mi resolución · Evaluación 2 de Álgebra",
+    descripcion: "(24-DIC) Resolución de Fernando de la Evaluación 2 de Álgebra.",
+    meta: "Álgebra · Evaluación resuelta (PDF)",
+    url: "material/RESOLUCIONES/RESOLUCION_EV2_ALGEBRA_FERNANDO.pdf"
+  },
+  {
     etapa: "anterior",
     tipo: "pdf",
     titulo: "UNIDAD01_ALG",
