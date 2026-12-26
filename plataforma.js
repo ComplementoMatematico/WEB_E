@@ -106,8 +106,10 @@
     // la próxima CLASE en vivo (las evaluaciones asincrónicas van aparte, abajo)
     const s = TODAS.find(x => x.estado === "proxima" && !x.asinc) || TODAS.find(x => x.fecha && x.fecha >= t && x.estado !== "realizada" && !x.asinc);
     const ev = TODAS.find(x => x.proximaEval) || TODAS.find(x => x.asinc && x.fecha && x.fecha >= t && x.estado !== "realizada");
-    const evHtml = ev ? '<div class="next-eval"><span class="ne-ico">📝</span><div><small>Próxima evaluación asincrónica' + (ev.ln ? " · " + esc(ev.ln.nombre) : "") + "</small>" +
+    let evHtml = ev ? '<div class="next-eval"><span class="ne-ico">📝</span><div><small>Próxima evaluación asincrónica' + (ev.ln ? " · " + esc(ev.ln.nombre) : "") + "</small>" +
       "<b>" + cap(fLarga(ev.fecha)) + " · " + esc(ev.ventana || "máx. 2 h") + "</b><span>" + (esc(ev.tema) || "Tema por confirmar") + "</span></div></div>" : "";
+    // evaluaciones con la fecha por confirmar
+    evHtml = TODAS.filter(x => x.porConfirmar && !x.fecha).map(x => '<div class="next-eval"><span class="ne-ico">🕒</span><div><small>Fecha por confirmar' + (x.ln ? " · " + esc(x.ln.nombre) : "") + "</small><b>" + esc(x.tema) + "</b></div></div>").join("") + evHtml;
     if (!s) {
       box.innerHTML = '<p class="next-empty">No hay clases programadas por ahora. Si quieres agendar, escríbeme por la sección <b>Dudas</b>.</p>' + evHtml;
       return;
@@ -292,6 +294,20 @@
   const moverMes = n => { const [y, m] = calMes.split("-").map(Number); const d = new Date(y, m - 1 + n, 1); calMes = d.getFullYear() + "-" + pad(d.getMonth() + 1); calSel = null; renderCal(); };
   $("#calPrev") && $("#calPrev").addEventListener("click", () => moverMes(-1));
   $("#calNext") && $("#calNext").addEventListener("click", () => moverMes(1));
+
+  /* ============ cambios de horario (los registra la planificación al mover o cancelar) ============ */
+  (function renderCambios() {
+    const box = $("#cambiosHorario"); if (!box) return;
+    const lst = PERS.reduce((a, p) => a.concat(p.cambiosHorario || []), []).sort((a, b) => b.registrado.localeCompare(a.registrado));
+    if (!lst.length) return;
+    const corta = f => { const d = parseD(f); return DIAS[d.getDay()].slice(0, 3) + " " + d.getDate() + " " + MC[d.getMonth()]; };
+    const lugar = x => x && x.fecha ? corta(x.fecha) + " · " + esc(x.ventana || x.inicio + " hrs") : "fecha por confirmar";
+    const item = c => '<li><span class="ch-reg">' + corta(c.registrado) + '</span><div><b>' + esc(c.que) + '</b><span class="ch-mov"><s>' + lugar(c.antes) + "</s> → <strong>" + (c.estado === "cancelada" ? "cancelada" : lugar(c.ahora)) + "</strong></span></div></li>";
+    const N = 4;
+    box.innerHTML = "<h4>🔄 Cambios de horario</h4><ul>" + lst.slice(0, N).map(item).join("") + "</ul>" +
+      (lst.length > N ? "<details><summary>Ver cambios anteriores (" + (lst.length - N) + ")</summary><ul>" + lst.slice(N).map(item).join("") + "</ul></details>" : "");
+    box.hidden = false;
+  })();
 
   /* ============ .ics (agregar al calendario del celular) ============ */
   function descargarIcs(lista) {

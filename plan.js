@@ -1,7 +1,7 @@
-/* Generado por la Planificación General el 2026-12-26 19:53.
+/* Generado por la Planificación General el 2026-12-26 20:52.
    NO editar a mano: se reescribe al publicar. */
 window.PLAN_ESTUDIANTE = {
-  "generado": "2026-12-26T19:53",
+  "generado": "2026-12-26T20:52",
   "estudiante": {
     "nombre": "Fernando Ramirez",
     "asignatura": "2° año Ingeniería en Informática"
@@ -879,7 +879,7 @@ window.PLAN_ESTUDIANTE = {
           "pres": true,
           "linea": "CAL",
           "asinc": false,
-          "fecha": "2026-12-26",
+          "fecha": "2026-12-27",
           "inicio": "21:00",
           "fin": "22:00",
           "estado": "proxima",
@@ -924,7 +924,7 @@ window.PLAN_ESTUDIANTE = {
           "pres": true,
           "linea": "ALG",
           "asinc": false,
-          "fecha": "2026-12-26",
+          "fecha": "2026-12-27",
           "inicio": "22:00",
           "fin": "23:00",
           "estado": "programada",
@@ -944,12 +944,13 @@ window.PLAN_ESTUDIANTE = {
           "pres": false,
           "linea": "CAL",
           "asinc": true,
-          "fecha": "2026-12-27",
-          "inicio": "10:00",
-          "fin": "12:00",
-          "estado": "programada",
-          "ventana": "durante el día · máx. 2 h",
-          "proximaEval": true,
+          "fecha": "",
+          "inicio": "",
+          "fin": "",
+          "estado": "sin_fecha",
+          "ventana": "fecha por confirmar · máx. 2 h",
+          "proximaEval": false,
+          "porConfirmar": true,
           "nl": 2,
           "totl": 11
         },
@@ -1011,7 +1012,7 @@ window.PLAN_ESTUDIANTE = {
           "fin": "11:00",
           "estado": "programada",
           "ventana": "en la mañana · máx. 2 h",
-          "proximaEval": false,
+          "proximaEval": true,
           "nl": 3,
           "totl": 11
         },
@@ -2070,6 +2071,161 @@ window.PLAN_ESTUDIANTE = {
           "totl": 11
         }
       ],
+      "cambiosHorario": [
+        {
+          "registrado": "2026-12-26",
+          "que": "Evaluación 2 de Cálculo Diferencial e Integral",
+          "estado": "por_confirmar",
+          "antes": {
+            "fecha": "2026-12-27",
+            "inicio": "10:00",
+            "fin": "12:00",
+            "ventana": "durante el día · máx. 2 h"
+          },
+          "ahora": null
+        },
+        {
+          "registrado": "2026-12-26",
+          "que": "Clase 4 de Álgebra",
+          "estado": "movida",
+          "antes": {
+            "fecha": "2026-12-26",
+            "inicio": "22:00",
+            "fin": "23:00"
+          },
+          "ahora": {
+            "fecha": "2026-12-27",
+            "inicio": "22:00",
+            "fin": "23:00"
+          }
+        },
+        {
+          "registrado": "2026-12-26",
+          "que": "Clase 4 de Cálculo Diferencial e Integral",
+          "estado": "movida",
+          "antes": {
+            "fecha": "2026-12-26",
+            "inicio": "21:00",
+            "fin": "22:00"
+          },
+          "ahora": {
+            "fecha": "2026-12-27",
+            "inicio": "21:00",
+            "fin": "22:00"
+          }
+        },
+        {
+          "registrado": "2026-12-22",
+          "que": "Evaluación 2 de Álgebra",
+          "estado": "movida",
+          "antes": {
+            "fecha": "2026-12-23",
+            "inicio": "09:00",
+            "fin": "11:00",
+            "ventana": "en la mañana · máx. 2 h"
+          },
+          "ahora": {
+            "fecha": "2026-12-24",
+            "inicio": "18:00",
+            "fin": "20:00",
+            "ventana": "18:00 hrs · máx. 2 h"
+          }
+        },
+        {
+          "registrado": "2026-12-22",
+          "que": "Evaluación 1 de Cálculo Diferencial e Integral",
+          "estado": "movida",
+          "antes": {
+            "fecha": "2026-12-20",
+            "inicio": "10:00",
+            "fin": "12:00",
+            "ventana": "durante el día · máx. 2 h"
+          },
+          "ahora": {
+            "fecha": "2026-12-23",
+            "inicio": "18:00",
+            "fin": "20:00",
+            "ventana": "18:00 hrs · máx. 2 h"
+          }
+        },
+        {
+          "registrado": "2026-12-21",
+          "que": "Clase 3 de Álgebra",
+          "estado": "movida",
+          "antes": {
+            "fecha": "2026-12-22",
+            "inicio": "21:00",
+            "fin": "22:00"
+          },
+          "ahora": {
+            "fecha": "2026-12-22",
+            "inicio": "22:00",
+            "fin": "23:00"
+          }
+        },
+        {
+          "registrado": "2026-12-21",
+          "que": "Clase 2 de Álgebra",
+          "estado": "movida",
+          "antes": {
+            "fecha": "2026-12-19",
+            "inicio": "22:00",
+            "fin": "23:00"
+          },
+          "ahora": {
+            "fecha": "2026-12-22",
+            "inicio": "21:00",
+            "fin": "22:00"
+          }
+        },
+        {
+          "registrado": "2026-12-21",
+          "que": "Clase 3 de Cálculo Diferencial e Integral",
+          "estado": "movida",
+          "antes": {
+            "fecha": "2026-12-21",
+            "inicio": "21:00",
+            "fin": "22:00"
+          },
+          "ahora": {
+            "fecha": "2026-12-21",
+            "inicio": "22:00",
+            "fin": "23:00"
+          }
+        },
+        {
+          "registrado": "2026-12-21",
+          "que": "Clase 2 de Cálculo Diferencial e Integral",
+          "estado": "movida",
+          "antes": {
+            "fecha": "2026-12-19",
+            "inicio": "21:00",
+            "fin": "22:00"
+          },
+          "ahora": {
+            "fecha": "2026-12-21",
+            "inicio": "21:00",
+            "fin": "22:00"
+          }
+        },
+        {
+          "registrado": "2026-12-15",
+          "que": "Evaluación 1 de Álgebra",
+          "estado": "movida",
+          "antes": {
+            "fecha": "2026-12-16",
+            "inicio": "09:00",
+            "fin": "11:00",
+            "ventana": "en la mañana · máx. 2 h"
+          },
+          "ahora": {
+            "fecha": "2026-12-16",
+            "inicio": "20:00",
+            "fin": "22:00",
+            "ventana": "20:00 hrs · máx. 2 h"
+          }
+        }
+      ],
       "pausas": [],
       "feriados": []
     }
@@ -2868,7 +3024,7 @@ window.PLAN_ESTUDIANTE = {
       "pres": true,
       "linea": "CAL",
       "asinc": false,
-      "fecha": "2026-12-26",
+      "fecha": "2026-12-27",
       "inicio": "21:00",
       "fin": "22:00",
       "estado": "proxima",
@@ -2913,7 +3069,7 @@ window.PLAN_ESTUDIANTE = {
       "pres": true,
       "linea": "ALG",
       "asinc": false,
-      "fecha": "2026-12-26",
+      "fecha": "2026-12-27",
       "inicio": "22:00",
       "fin": "23:00",
       "estado": "programada",
@@ -2933,12 +3089,13 @@ window.PLAN_ESTUDIANTE = {
       "pres": false,
       "linea": "CAL",
       "asinc": true,
-      "fecha": "2026-12-27",
-      "inicio": "10:00",
-      "fin": "12:00",
-      "estado": "programada",
-      "ventana": "durante el día · máx. 2 h",
-      "proximaEval": true,
+      "fecha": "",
+      "inicio": "",
+      "fin": "",
+      "estado": "sin_fecha",
+      "ventana": "fecha por confirmar · máx. 2 h",
+      "proximaEval": false,
+      "porConfirmar": true,
       "nl": 2,
       "totl": 11
     },
@@ -3000,7 +3157,7 @@ window.PLAN_ESTUDIANTE = {
       "fin": "11:00",
       "estado": "programada",
       "ventana": "en la mañana · máx. 2 h",
-      "proximaEval": false,
+      "proximaEval": true,
       "nl": 3,
       "totl": 11
     },

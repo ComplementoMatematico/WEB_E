@@ -76,7 +76,7 @@
 <div class="barra"><a href="index.html">← Volver a mi página</a><span class="sp"></span><button class="pri" onclick="window.print()">🖨 Imprimir / guardar PDF</button></div>
 <main class="hoja" id="doc"><div class="vacio">Cargando el programa…</div></main>
 
-<script src="plan.js?v=202612222319"></script>
+<script src="plan.js?v=202612262052"></script>
 <script>
 /* Programa de estudio: se arma solo desde plan.js (lo publica la Planificación General).
    No es necesario editar este archivo. */
@@ -149,8 +149,8 @@
   // 5. evaluación + calendario de evaluaciones
   if ((info.evaluacion || []).length || evals.length) {
     h += sec('Evaluación', ul(info.evaluacion) + (evals.length ? '<h3>Calendario de evaluaciones</h3><div class="tabla-scroll"><table class="ev"><thead><tr><th>Fecha</th><th>Asignatura</th><th>Evaluación</th><th>Plazo</th></tr></thead><tbody>' +
-      evals.filter(s => s.fecha).sort((x, y) => x.fecha.localeCompare(y.fecha)).map(s => { const l = L[lineaDeS(s)] || lineas[0];
-        return '<tr><td>' + DIA[pd(s.fecha).getDay()].slice(0, 3) + ' ' + corta(s.fecha) + '</td><td><span class="tag" style="--lc:' + esc(l.color) + '">' + esc(l.nombre) + '</span></td><td>' + esc(s.tema) + '</td><td>' + esc(s.ventana || 'máx. 2 h') + '</td></tr>'; }).join('') + '</tbody></table></div>' : ''));
+      evals.map(s => { const l = L[lineaDeS(s)] || lineas[0];
+        return '<tr><td>' + (s.fecha ? DIA[pd(s.fecha).getDay()].slice(0, 3) + ' ' + corta(s.fecha) : 'Por confirmar') + '</td><td><span class="tag" style="--lc:' + esc(l.color) + '">' + esc(l.nombre) + '</span></td><td>' + esc(s.tema) + '</td><td>' + esc(s.ventana || 'máx. 2 h') + '</td></tr>'; }).join('') + '</tbody></table></div>' : ''));
   }
 
   // 6. calendario semana a semana (columnas = días con bloques)
