@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clase 04 · Conjunto potencia, diferencia simétrica, producto cartesiano y conteo</title>
+<link rel="stylesheet" href="motor/presentacion.css">
+<link rel="stylesheet" href="mi_estilo.css">
+<style>
+  /* «Tu turno»: elegir la ley de cada paso (solo para esta clase) */
+  .juego select { font: inherit; font-size: .95em; width: 100%; padding: 1px 6px; border: 1px solid #001641; border-radius: 6px; background: #fff; color: #001641; }
+  .juego select.ok { background: #e9edf5; font-weight: 700; }
+  .juego select.no { border-style: dashed; color: #555; text-decoration: line-through; }
+  .juego table.pasos td { padding: 3px 10px; }
+  .juego-barra { display: flex; gap: 12px; align-items: center; margin-top: 8px; font-size: 20px; }
+  .juego-barra button { font: inherit; padding: 5px 14px; border-radius: 6px; border: 1px solid #001641; background: #fff; color: #001641; cursor: pointer; }
+  .juego-barra button.pri { background: #001641; color: #fff; }
+  .juego-msg { font-weight: 600; color: #001641; }
+  table.data.pasos td:first-child { white-space: nowrap; }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════════════════
+     CLASE 04 DE ÁLGEBRA (P20261214_S11) · Fernando Ramirez · Sábado 26 de diciembre · 22:00–23:00
+     Álgebra · Unidad 1: Lógica y teoría de conjuntos
+     Ejercicios: Listado 1 (19(i), 21, 22, 24, 27 y 33)
+     Portada, objetivo y agenda se llenan solos desde ../plan.js.
+     ═══════════════════════════════════════════════════════════════════ -->
+<main class="presentacion" data-subtitulo="Clase 04 · Potencia, diferencia simétrica, producto cartesiano y conteo">
+
+  <section class="slide portada"></section>
+  <section class="slide agenda"></section>
+  <section class="slide objetivo"></section>
+
+  <section class="slide indice" data-actual="Activación"></section>
+
+  <section class="slide denso" data-titulo="Retomamos · Op. 2: demostrar solo con propiedades" data-tiempo="5 min">
+<p><strong>PDQ</strong> $(A-B)-C=A-(B\cup C)$ (ejercicio 19(i)). En la <strong>Op. 2</strong> no aparece ningún $x$: solo se usan P1 a P12. Elige la propiedad de cada paso.</p>
+<div class="juego"><table class="data pasos"><tbody>
+  <tr><td>$(A-B)-C$</td><td>punto de partida</td></tr>
+  <tr><td>$=\ (A\cap B^c)\cap C^c$</td><td><select data-ley="P11 · diferencia (dos veces)" aria-label="Paso 1"><option value="">elige…</option><option>P1 · idempotencia</option><option>P2 · conmutatividad</option><option>P3 · asociatividad</option><option>P4 · distributividad</option><option>P7 · complemento</option><option>P9 · De Morgan</option><option>P11 · diferencia</option><option>P11 · diferencia (dos veces)</option></select></td></tr>
+  <tr><td>$=\ A\cap(B^c\cap C^c)$</td><td><select data-ley="P3 · asociatividad" aria-label="Paso 2"><option value="">elige…</option><option>P1 · idempotencia</option><option>P2 · conmutatividad</option><option>P3 · asociatividad</option><option>P4 · distributividad</option><option>P7 · complemento</option><option>P9 · De Morgan</option><option>P11 · diferencia</option><option>P11 · diferencia (dos veces)</option></select></td></tr>
+  <tr><td>$=\ A\cap(B\cup C)^c$</td><td><select data-ley="P9 · De Morgan" aria-label="Paso 3"><option value="">elige…</option><option>P1 · idempotencia</option><option>P2 · conmutatividad</option><option>P3 · asociatividad</option><option>P4 · distributividad</option><option>P7 · complemento</option><option>P9 · De Morgan</option><option>P11 · diferencia</option><option>P11 · diferencia (dos veces)</option></select></td></tr>
+  <tr><td>$=\ A-(B\cup C)$</td><td><select data-ley="P11 · diferencia" aria-label="Paso 4"><option value="">elige…</option><option>P1 · idempotencia</option><option>P2 · conmutatividad</option><option>P3 · asociatividad</option><option>P4 · distributividad</option><option>P7 · complemento</option><option>P9 · De Morgan</option><option>P11 · diferencia</option><option>P11 · diferencia (dos veces)</option></select></td></tr>
+</tbody></table><div class="juego-barra"><button type="button" class="pri" data-accion="comprobar">Comprobar</button><button type="button" data-accion="limpiar">Limpiar</button><span class="juego-msg"></span></div></div>
+<p class="fragment">$\therefore\ (A-B)-C=A-(B\cup C)$. $\ \square$ &nbsp;<strong>Notar que</strong> $\ A-B=A\cap B^c$ [P11] es siempre la puerta de entrada cuando hay diferencias.</p>
+  </section>
+
+  <section class="slide indice" data-actual="Desarrollo"></section>
+
+  <section class="slide denso" data-titulo="Conjunto potencia" data-tiempo="3 min">
+<div class="definicion" data-titulo="Conjunto potencia"><p>$\mathcal P(A)=\{X: X\subseteq A\}$, el conjunto de <strong>todos los subconjuntos</strong> de $A$. &nbsp;Es decir, $\ X\in\mathcal P(A)\iff X\subseteq A$.</p></div>
+<p class="fragment"><strong>Ejemplo.</strong> Si $A=\{a,b,c\}$, se ordenan por cantidad de elementos:</p>
+<div class="fragment">$$\mathcal P(A)=\big\{\ \emptyset,\ \ \{a\},\{b\},\{c\},\ \ \{a,b\},\{a,c\},\{b,c\},\ \ \{a,b,c\}\ \big\}$$</div>
+<div class="propiedad fragment" data-titulo="¿Cuántos son?"><p>Si $\#A=n$, entonces $\ \#\mathcal P(A)=2^n$: para formar un subconjunto, cada elemento tiene <strong>2</strong> opciones (está o no está), y son $n$ decisiones independientes. Aquí $2^3=8$.</p></div>
+<p class="fragment"><span class="rojo">$\emptyset\in\mathcal P(A)$ y $A\in\mathcal P(A)$ para todo conjunto $A$. Los elementos de $\mathcal P(A)$ son conjuntos.</span></p>
+  </section>
+
+  <section class="slide denso" data-titulo="¿Pertenece o está incluido en la potencia?" data-tiempo="2 min">
+<p>Sea $A=\{1,\{1\}\}$. Entonces $\ \mathcal P(A)=\big\{\emptyset,\ \{1\},\ \{\{1\}\},\ \{1,\{1\}\}\big\}$. ¿Verdadero o falso?</p>
+<div class="columnas" data-anchos="50,50"><div><table class="data"><thead><tr><th>Afirmación</th><th>Valor</th></tr></thead><tbody>
+  <tr><td>$\emptyset\in\mathcal P(A)$</td><td class="fragment"><strong>V</strong>, pues $\emptyset\subseteq A$</td></tr>
+  <tr><td>$\emptyset\subseteq\mathcal P(A)$</td><td class="fragment"><strong>V</strong>, siempre</td></tr>
+  <tr><td>$1\in\mathcal P(A)$</td><td class="fragment"><strong>F</strong>: $1$ no es un subconjunto de $A$</td></tr>
+  <tr><td>$\{1\}\in\mathcal P(A)$</td><td class="fragment"><strong>V</strong>, pues $1\in A$</td></tr>
+</tbody></table>
+</div><div><table class="data"><thead><tr><th>Afirmación</th><th>Valor</th></tr></thead><tbody>
+  <tr><td>$\{1\}\subseteq\mathcal P(A)$</td><td class="fragment"><strong>F</strong>, pues $1\notin\mathcal P(A)$</td></tr>
+  <tr><td>$\{\{1\}\}\in\mathcal P(A)$</td><td class="fragment"><strong>V</strong>, pues $\{1\}\in A$</td></tr>
+  <tr><td>$\{\{1\}\}\subseteq\mathcal P(A)$</td><td class="fragment"><strong>V</strong>, pues $\{1\}\in\mathcal P(A)$</td></tr>
+  <tr><td>$\{\emptyset\}\subseteq\mathcal P(A)$</td><td class="fragment"><strong>V</strong>, pues $\emptyset\in\mathcal P(A)$</td></tr>
+</tbody></table>
+</div></div>
+<p class="fragment"><span class="rojo">Regla: para decidir $X\in\mathcal P(A)$ se pregunta si $X\subseteq A$. Para decidir $X\subseteq\mathcal P(A)$, si cada elemento de $X$ es un subconjunto de $A$.</span></p>
+  </section>
+
+  <section class="slide denso" data-titulo="Ejercicio 22(a) · Potencia e inclusión" data-escala="1.4" data-tiempo="4 min">
+<p><strong>PDQ</strong> $\ A\subseteq B\iff\mathcal P(A)\subseteq\mathcal P(B)$.</p>
+<div class="columnas" data-anchos="50,50"><div><div class="fragment"><p>($\Rightarrow$) <strong>Hip:</strong> $A\subseteq B$. &nbsp;Sea $X\in\mathcal P(A)$:</p>
+<table class="data pasos"><tbody>
+  <tr><td>$X\in\mathcal P(A)$</td><td></td></tr>
+  <tr class="fragment"><td>$\Longrightarrow\ X\subseteq A$</td><td>definición de potencia</td></tr>
+  <tr class="fragment"><td>$\Longrightarrow\ X\subseteq B$</td><td>hipótesis y P12 (transitividad)</td></tr>
+  <tr class="fragment"><td>$\Longrightarrow\ X\in\mathcal P(B)$</td><td>definición de potencia</td></tr>
+</tbody></table>
+<p>Luego $\mathcal P(A)\subseteq\mathcal P(B)$.</p>
+</div></div><div><div class="fragment"><p>($\Leftarrow$) <strong>Hip:</strong> $\mathcal P(A)\subseteq\mathcal P(B)$:</p>
+<table class="data pasos"><tbody>
+  <tr><td>$A\subseteq A$</td><td>siempre</td></tr>
+  <tr class="fragment"><td>$\Longrightarrow\ A\in\mathcal P(A)$</td><td>definición de potencia</td></tr>
+  <tr class="fragment"><td>$\Longrightarrow\ A\in\mathcal P(B)$</td><td>hipótesis</td></tr>
+  <tr class="fragment"><td>$\Longrightarrow\ A\subseteq B$</td><td>definición de potencia</td></tr>
+</tbody></table>
+<p>Luego $A\subseteq B$.</p>
+</div></div></div>
+<p class="fragment">$\therefore\ A\subseteq B\iff\mathcal P(A)\subseteq\mathcal P(B)$. $\ \square$ &nbsp;<strong>Notar que</strong> en ($\Leftarrow$) no hace falta tomar un $x$: basta aplicar la hipótesis al subconjunto $A$.</p>
+  </section>
+
+  <section class="slide denso" data-titulo="Ejercicio 22(b) · Potencia de una intersección" data-tiempo="4 min">
+<p><strong>PDQ</strong> $\ \mathcal P(A\cap B)=\mathcal P(A)\cap\mathcal P(B)$. &nbsp;<strong>Demostración.</strong> Sea $X$ un conjunto arbitrario:</p>
+<table class="data pasos"><tbody>
+  <tr><td>$X\in\mathcal P(A\cap B)$</td><td></td></tr>
+  <tr class="fragment"><td>$\Longleftrightarrow\ X\subseteq A\cap B$</td><td>definición de potencia</td></tr>
+  <tr class="fragment"><td>$\Longleftrightarrow\ \forall x\,\big(x\in X\Rightarrow(x\in A\wedge x\in B)\big)$</td><td>definición de inclusión y de intersección</td></tr>
+  <tr class="fragment"><td>$\Longleftrightarrow\ \forall x\,\big((x\in X\Rightarrow x\in A)\wedge(x\in X\Rightarrow x\in B)\big)$</td><td>$p\Rightarrow(q\wedge r)\equiv(p\Rightarrow q)\wedge(p\Rightarrow r)$</td></tr>
+  <tr class="fragment"><td>$\Longleftrightarrow\ X\subseteq A\ \wedge\ X\subseteq B$</td><td>definición de inclusión</td></tr>
+  <tr class="fragment"><td>$\Longleftrightarrow\ X\in\mathcal P(A)\ \wedge\ X\in\mathcal P(B)$</td><td>definición de potencia</td></tr>
+  <tr class="fragment"><td>$\Longleftrightarrow\ X\in\mathcal P(A)\cap\mathcal P(B)$</td><td>definición de intersección</td></tr>
+</tbody></table>
+<p class="fragment">$\therefore\ \mathcal P(A\cap B)=\mathcal P(A)\cap\mathcal P(B)$. $\ \square$ &nbsp;Cada paso es un «$\iff$»: quedan probadas las dos inclusiones.</p>
+  </section>
+
+  <section class="slide denso" data-titulo="Ejercicio 22(c) · ¿Y con la unión?" data-tiempo="4 min">
+<p><strong>PDQ</strong> $\ \mathcal P(A)\cup\mathcal P(B)\subseteq\mathcal P(A\cup B)$. &nbsp;Sea $X\in\mathcal P(A)\cup\mathcal P(B)$, es decir, $X\subseteq A\ \vee\ X\subseteq B$.</p>
+<div class="columnas" data-anchos="50,50"><div><p class="fragment"><strong>Caso 1:</strong> $X\subseteq A$. Como $A\subseteq A\cup B$ [P12], $\ X\subseteq A\cup B$.</p>
+</div><div><p class="fragment"><strong>Caso 2:</strong> $X\subseteq B$. Como $B\subseteq A\cup B$ [P12], $\ X\subseteq A\cup B$.</p>
+</div></div>
+<p class="fragment">En ambos casos $X\in\mathcal P(A\cup B)$. $\ \therefore\ \mathcal P(A)\cup\mathcal P(B)\subseteq\mathcal P(A\cup B)$. $\ \square$</p>
+<div class="observacion fragment" data-titulo="La igualdad es falsa: contraejemplo"><p>$A=\{1\}$ y $B=\{2\}$. El conjunto $\{1,2\}$ está en $\mathcal P(A\cup B)$, pero $\{1,2\}\not\subseteq A$ y $\{1,2\}\not\subseteq B$; luego $\{1,2\}\notin\mathcal P(A)\cup\mathcal P(B)$.</p></div>
+<p class="fragment"><strong>¿Dónde falla «$\iff$»?</strong> $\ p\Rightarrow(q\vee r)$ dentro de un $\forall$ no se reparte: cada $x\in X$ puede elegir un conjunto distinto.</p>
+  </section>
+
+  <section class="slide denso" data-titulo="Diferencia simétrica" data-tiempo="3 min">
+<div class="columnas" data-anchos="62,38"><div><div class="definicion" data-titulo="Diferencia simétrica"><p>$A\,\triangle\,B=(A-B)\cup(B-A)$: los elementos que están en <strong>exactamente uno</strong> de los dos.</p></div>
+<p class="fragment">En lógica es la disyunción <strong>exclusiva</strong>: $\ x\in A\,\triangle\,B\iff x\in A\ \veebar\ x\in B$.</p>
+<p class="fragment"><strong>Ejemplo.</strong> $\{1,2,3,4\}\,\triangle\,\{3,4,5\}=\{1,2\}\cup\{5\}=\{1,2,5\}$.</p>
+<p class="fragment"><strong>Dos traducciones útiles:</strong></p>
+<ul class="fragment"><li>Si $x\in C$: $\ x\in A\,\triangle\,C\iff x\notin A$.</li><li>Si $x\notin C$: $\ x\in A\,\triangle\,C\iff x\in A$.</li></ul>
+</div><div><div style="text-align:center"><svg viewBox="0 0 260 190" style="width:100%;max-width:300px" role="img" aria-label="Todo lo que está en A o en B, pero no en ambos"><rect x="2" y="2" width="256" height="186" fill="#fff" stroke="#001641" stroke-width="1.5"/><g fill="#001641" opacity=".5"><path fill-rule="evenodd" d="M95 30a58 58 0 1 0 .01 0ZM165 30a58 58 0 1 0 .01 0Z"/></g><g fill="none" stroke="#001641" stroke-width="2"><circle cx="95" cy="88" r="58"/><circle cx="165" cy="88" r="58"/></g><g fill="#001641" font-family="Georgia,serif" font-style="italic" font-size="17"><text x="32" y="38">A</text><text x="216" y="38">B</text><text x="238" y="178">U</text></g></svg><p><small>Todo lo que está en A o en B, pero no en ambos</small></p></div></div></div>
+  </section>
+
+  <section class="slide denso" data-titulo="Ejercicio 21(a) · Otra forma de escribirla, con Op. 2" data-tiempo="4 min">
+<p><strong>PDQ</strong> $\ (A\cup B)-(A\cap B)=A\,\triangle\,B$. &nbsp;<strong>Demostración</strong> con las propiedades P1 a P12:</p>
+<table class="data pasos"><tbody>
+  <tr><td>$(A\cup B)-(A\cap B)$</td><td></td></tr>
+  <tr class="fragment"><td>$=\ (A\cup B)\cap(A\cap B)^c$</td><td>P11 · diferencia</td></tr>
+  <tr class="fragment"><td>$=\ (A\cup B)\cap(A^c\cup B^c)$</td><td>P9 · De Morgan</td></tr>
+  <tr class="fragment"><td>$=\ \big[(A\cup B)\cap A^c\big]\cup\big[(A\cup B)\cap B^c\big]$</td><td>P4 · distributividad</td></tr>
+  <tr class="fragment"><td>$=\ \big[(A\cap A^c)\cup(B\cap A^c)\big]\cup\big[(A\cap B^c)\cup(B\cap B^c)\big]$</td><td>P2 y P4 · conmut. y distributividad</td></tr>
+  <tr class="fragment"><td>$=\ \big[\emptyset\cup(B\cap A^c)\big]\cup\big[(A\cap B^c)\cup\emptyset\big]$</td><td>P7 · complemento</td></tr>
+  <tr class="fragment"><td>$=\ (B\cap A^c)\cup(A\cap B^c)$</td><td>P2 y P5 · conmut. e identidad</td></tr>
+  <tr class="fragment"><td>$=\ (A-B)\cup(B-A)=A\,\triangle\,B$</td><td>P2 y P11, definición de $\triangle$</td></tr>
+</tbody></table>
+<p class="fragment">$\therefore\ A\,\triangle\,B=(A\cup B)-(A\cap B)$. $\ \square$</p>
+  </section>
+
+  <section class="slide denso" data-titulo="Ejercicio 21(c) · En △ sí se cancela" data-escala="1.45" data-tiempo="4 min">
+<p><strong>PDQ</strong> si $\ A\,\triangle\,C=B\,\triangle\,C$, entonces $A=B$. &nbsp;<strong>Hip:</strong> $A\,\triangle\,C=B\,\triangle\,C$. &nbsp;<strong>(i)</strong> <strong>PDQ</strong> $A\subseteq B$. Sea $x\in A$, <strong>por casos</strong>:</p>
+<div class="columnas" data-anchos="50,50"><div><div class="fragment"><p><strong>Caso 1:</strong> $x\in C$.</p>
+<table class="data pasos"><tbody>
+  <tr><td>$x\in A\wedge x\in C$</td><td></td></tr>
+  <tr class="fragment"><td>$\Longrightarrow\ x\notin A\,\triangle\,C$</td><td>está en ambos</td></tr>
+  <tr class="fragment"><td>$\Longrightarrow\ x\notin B\,\triangle\,C$</td><td>hipótesis</td></tr>
+  <tr class="fragment"><td>$\Longrightarrow\ x\in B$</td><td>pues $x\in C$</td></tr>
+</tbody></table>
+</div></div><div><div class="fragment"><p><strong>Caso 2:</strong> $x\notin C$.</p>
+<table class="data pasos"><tbody>
+  <tr><td>$x\in A\wedge x\notin C$</td><td></td></tr>
+  <tr class="fragment"><td>$\Longrightarrow\ x\in A\,\triangle\,C$</td><td>está en exactamente uno</td></tr>
+  <tr class="fragment"><td>$\Longrightarrow\ x\in B\,\triangle\,C$</td><td>hipótesis</td></tr>
+  <tr class="fragment"><td>$\Longrightarrow\ x\in B$</td><td>pues $x\notin C$</td></tr>
+</tbody></table>
+</div></div></div>
+<p class="fragment">En ambos casos $x\in B$, luego $A\subseteq B$. &nbsp;<strong>(ii)</strong> $B\subseteq A$: es el mismo argumento, intercambiando $A$ y $B$ (la hipótesis es simétrica).</p>
+<p class="fragment">De (i) y (ii), $\ \therefore\ A=B$. $\ \square$ &nbsp;<span class="rojo">Con $\cup$ o con $\cap$ por separado, esta cancelación es falsa.</span></p>
+  </section>
+
+  <section class="slide denso" data-titulo="Producto cartesiano" data-escala="1.45" data-tiempo="2 min">
+<div class="columnas" data-anchos="64,36"><div><div class="definicion" data-titulo="Producto cartesiano"><p>$A\times B=\{(x,y): x\in A\wedge y\in B\}$. &nbsp;Es decir, $\ (x,y)\in A\times B\iff x\in A\wedge y\in B$.</p></div>
+<p class="fragment"><strong>Ejemplo.</strong> $\{1,2\}\times\{a,b,c\}=\{(1,a),(1,b),(1,c),(2,a),(2,b),(2,c)\}$.</p>
+<p class="fragment"><strong>Cantidad:</strong> si son finitos, $\ \#(A\times B)=\#A\cdot\#B$. Aquí $2\cdot3=6$.</p>
+<p class="fragment"><strong>El orden importa:</strong> $(1,a)\neq(a,1)$; en general $\ A\times B\neq B\times A$.</p>
+<p class="fragment">$A\times\emptyset=\emptyset$: no hay ningún $y$ que elegir.</p>
+</div><div><table class="data" style="text-align:center"><thead><tr><th>$\times$</th><th>$a$</th><th>$b$</th><th>$c$</th></tr></thead><tbody><tr><td><strong>$1$</strong></td><td>$(1,a)$</td><td>$(1,b)$</td><td>$(1,c)$</td></tr><tr><td><strong>$2$</strong></td><td>$(2,a)$</td><td>$(2,b)$</td><td>$(2,c)$</td></tr></tbody></table>
+</div></div>
+<div class="observacion fragment" data-titulo="Cómo empieza toda demostración"><p>Los elementos de $A\times B$ son <strong>pares</strong>: se escribe «Sea $(x,y)\in A\times B$», no «sea $x\in A\times B$».</p></div>
+  </section>
+
+  <section class="slide denso" data-titulo="Tu turno · Ejercicio 24(a)" data-tiempo="3 min">
+<p><strong>PDQ</strong> $\ A\times(B\cup C)=(A\times B)\cup(A\times C)$. &nbsp;Sea $(x,y)$ un par arbitrario. Elige la justificación de cada paso.</p>
+<div class="juego"><table class="data pasos"><tbody>
+  <tr><td>$(x,y)\in A\times(B\cup C)$</td><td>punto de partida</td></tr>
+  <tr><td>$\Longleftrightarrow\ x\in A\ \wedge\ y\in B\cup C$</td><td><select data-ley="definición de producto cartesiano" aria-label="Paso 1"><option value="">elige…</option><option>asociatividad</option><option>conmutatividad</option><option>De Morgan</option><option>definición de intersección</option><option>definición de producto cartesiano</option><option>definición de unión</option><option>distributividad</option><option>idempotencia</option></select></td></tr>
+  <tr><td>$\Longleftrightarrow\ x\in A\wedge(y\in B\vee y\in C)$</td><td><select data-ley="definición de unión" aria-label="Paso 2"><option value="">elige…</option><option>asociatividad</option><option>conmutatividad</option><option>De Morgan</option><option>definición de intersección</option><option>definición de producto cartesiano</option><option>definición de unión</option><option>distributividad</option><option>idempotencia</option></select></td></tr>
+  <tr><td>$\Longleftrightarrow\ (x\in A\wedge y\in B)\vee(x\in A\wedge y\in C)$</td><td><select data-ley="distributividad" aria-label="Paso 3"><option value="">elige…</option><option>asociatividad</option><option>conmutatividad</option><option>De Morgan</option><option>definición de intersección</option><option>definición de producto cartesiano</option><option>definición de unión</option><option>distributividad</option><option>idempotencia</option></select></td></tr>
+  <tr><td>$\Longleftrightarrow\ (x,y)\in A\times B\ \vee\ (x,y)\in A\times C$</td><td><select data-ley="definición de producto cartesiano" aria-label="Paso 4"><option value="">elige…</option><option>asociatividad</option><option>conmutatividad</option><option>De Morgan</option><option>definición de intersección</option><option>definición de producto cartesiano</option><option>definición de unión</option><option>distributividad</option><option>idempotencia</option></select></td></tr>
+  <tr><td>$\Longleftrightarrow\ (x,y)\in(A\times B)\cup(A\times C)$</td><td><select data-ley="definición de unión" aria-label="Paso 5"><option value="">elige…</option><option>asociatividad</option><option>conmutatividad</option><option>De Morgan</option><option>definición de intersección</option><option>definición de producto cartesiano</option><option>definición de unión</option><option>distributividad</option><option>idempotencia</option></select></td></tr>
+</tbody></table><div class="juego-barra"><button type="button" class="pri" data-accion="comprobar">Comprobar</button><button type="button" data-accion="limpiar">Limpiar</button><span class="juego-msg"></span></div></div>
+<p class="fragment">$\therefore\ A\times(B\cup C)=(A\times B)\cup(A\times C)$. $\ \square$</p>
+  </section>
+
+  <section class="slide indice" data-actual="Ejercicios"></section>
+
+  <section class="slide denso" data-titulo="Ejercicio 24(b) y (c) · ¿Se reparte con ∩ y con ∪?" data-escala="1.4" data-tiempo="4 min">
+<p><strong>(b)</strong> <strong>PDQ</strong> $\ (A\times B)\cap(C\times D)=(A\cap C)\times(B\cap D)$. &nbsp;Sea $(x,y)$ un par arbitrario:</p>
+<table class="data pasos"><tbody>
+  <tr><td>$(x,y)\in(A\times B)\cap(C\times D)$</td><td></td></tr>
+  <tr class="fragment"><td>$\Longleftrightarrow\ (x\in A\wedge y\in B)\wedge(x\in C\wedge y\in D)$</td><td>definición de $\cap$ y de $\times$</td></tr>
+  <tr class="fragment"><td>$\Longleftrightarrow\ (x\in A\wedge x\in C)\wedge(y\in B\wedge y\in D)$</td><td>conmutatividad y asociatividad</td></tr>
+  <tr class="fragment"><td>$\Longleftrightarrow\ (x,y)\in(A\cap C)\times(B\cap D)$ $\ \square$</td><td>definición de $\cap$ y de $\times$</td></tr>
+</tbody></table>
+<div class="columnas" data-anchos="66,34"><div><p class="fragment"><strong>(c)</strong> Con $\cup$ es <strong>falso</strong>. <strong>Contraejemplo:</strong> $A=B=\{1\}$, $C=D=\{2\}$.</p>
+<p class="fragment">$(A\times B)\cup(C\times D)=\{(1,1),(2,2)\}$, pero</p>
+<p class="fragment">$(A\cup C)\times(B\cup D)=\{(1,1),(1,2),(2,1),(2,2)\}$.</p>
+<p class="fragment">Siempre se cumple solo la inclusión $\subseteq$.</p>
+</div><div><div class="fragment"><div style="text-align:center"><svg viewBox="0 0 240 200" style="width:100%;max-width:270px" role="img" aria-label="Rellenos: la unión de los productos. Los cuatro: el producto de las uniones."><g stroke="#7d88a3" stroke-width="1.4"><line x1="35" y1="170" x2="225" y2="170"/><line x1="35" y1="170" x2="35" y2="12"/></g><g fill="#333" font-size="16"><text x="85" y="190" text-anchor="middle">1</text><text x="165" y="190" text-anchor="middle">2</text><text x="22" y="128" text-anchor="middle">1</text><text x="22" y="58" text-anchor="middle">2</text></g><circle cx="85" cy="122" r="10" fill="#001641" stroke="#001641" stroke-width="2.5"/><circle cx="85" cy="52" r="10" fill="#fff" stroke="#001641" stroke-width="2.5"/><circle cx="165" cy="122" r="10" fill="#fff" stroke="#001641" stroke-width="2.5"/><circle cx="165" cy="52" r="10" fill="#001641" stroke="#001641" stroke-width="2.5"/></svg><p><small>Rellenos: la unión de los productos. Los cuatro: el producto de las uniones.</small></p></div></div></div></div>
+  </section>
+
+  <section class="slide denso" data-titulo="Ejercicio 24(d) · ¿Cuándo conmuta?" data-tiempo="4 min">
+<p><strong>PDQ</strong> si $A\neq\emptyset$, $B\neq\emptyset$ y $A\times B=B\times A$, entonces $A=B$.</p>
+<p class="fragment"><strong>Demostración. Hip:</strong> $A\neq\emptyset$, $\ B\neq\emptyset$, $\ A\times B=B\times A$. &nbsp;<strong>(i)</strong> <strong>PDQ</strong> $A\subseteq B$. Sea $x\in A$. Como $B\neq\emptyset$, existe $b\in B$:</p>
+<table class="data pasos"><tbody>
+  <tr><td>$x\in A\wedge b\in B$</td><td></td></tr>
+  <tr class="fragment"><td>$\Longrightarrow\ (x,b)\in A\times B$</td><td>definición de producto cartesiano</td></tr>
+  <tr class="fragment"><td>$\Longrightarrow\ (x,b)\in B\times A$</td><td>hipótesis $A\times B=B\times A$</td></tr>
+  <tr class="fragment"><td>$\Longrightarrow\ x\in B$</td><td>definición: la primera componente está en $B$</td></tr>
+</tbody></table>
+<p class="fragment"><strong>(ii)</strong> <strong>PDQ</strong> $B\subseteq A$: sea $y\in B$; como $A\neq\emptyset$, existe $a\in A$, y se repite el argumento con $(y,a)\in B\times A=A\times B$, luego $y\in A$.</p>
+<p class="fragment">De (i) y (ii), $\ \therefore\ A=B$. $\ \square$ &nbsp;<span class="rojo">¿Para qué sirve «no vacíos»? Si $B=\emptyset$, $\ A\times\emptyset=\emptyset=\emptyset\times A$ aunque $A\neq\emptyset.$</span></p>
+  </section>
+
+  <section class="slide denso" data-titulo="Conteo: inclusión y exclusión" data-escala="1.45" data-tiempo="3 min">
+<div class="propiedad" data-titulo="Cantidad de elementos de una unión"><p>$\#(A\cup B)=\#A+\#B-\#(A\cap B)$, &nbsp;pues los de $A\cap B$ se contaron dos veces.</p></div>
+<p class="fragment"><strong>Ejercicio 27(a).</strong> <strong>PDQ</strong> la fórmula para tres conjuntos. Aplicamos la propiedad a $X=A\cup B$ e $Y=C$:</p>
+<table class="data pasos"><tbody>
+  <tr class="fragment"><td>$\#(A\cup B\cup C)=\#(A\cup B)+\#C-\#\big((A\cup B)\cap C\big)$</td><td>propiedad con $X$ e $Y$</td></tr>
+  <tr class="fragment"><td>$\#\big((A\cup B)\cap C\big)=\#\big((A\cap C)\cup(B\cap C)\big)$</td><td>P2 y P4 · distributividad</td></tr>
+  <tr class="fragment"><td>$\phantom{\#((A\cup B)\cap C)}=\#(A\cap C)+\#(B\cap C)-\#(A\cap B\cap C)$</td><td>propiedad; $(A\cap C)\cap(B\cap C)=A\cap B\cap C$</td></tr>
+</tbody></table>
+<div class="fragment">$$\therefore\ \#(A\cup B\cup C)=\#A+\#B+\#C-\#(A\cap B)-\#(A\cap C)-\#(B\cap C)+\#(A\cap B\cap C)\quad\square$$</div>
+<p class="fragment">Los que no están en ninguno: $\ \#(A\cup B\cup C)^c=\#U-\#(A\cup B\cup C)$.</p>
+  </section>
+
+  <section class="slide denso" data-titulo="Ejercicio 27(b) · Cuando no dan las intersecciones" data-tiempo="4 min">
+<p>De 100 estudiantes, 60 cursan Álgebra, 55 Cálculo y 40 Física; 5 no cursan ninguna y exactamente 32 cursan justo dos. ¿Cuántos cursan las tres? ¿Cuántos exactamente una?</p>
+<p class="fragment">Sean $e_1,e_2,e_3$ las cantidades que cursan <strong>exactamente</strong> una, dos y tres. Se sabe que $e_2=32$.</p>
+<table class="data pasos"><tbody>
+  <tr class="fragment"><td>$\text{(i)}\quad e_1+32+e_3=100-5=95\ \Longrightarrow\ e_1+e_3=63$</td><td>cursan al menos una</td></tr>
+  <tr class="fragment"><td>$\text{(ii)}\quad e_1+2\cdot32+3e_3=60+55+40=155\ \Longrightarrow\ e_1+3e_3=91$</td><td>cada uno se cuenta una vez por ramo</td></tr>
+  <tr class="fragment"><td>$\text{(ii)}-\text{(i)}:\quad 2e_3=28\iff e_3=14$</td><td>restar</td></tr>
+  <tr class="fragment"><td>$e_1=63-14=49$</td><td>reemplazar en (i)</td></tr>
+</tbody></table>
+<p class="fragment"><strong>Comprobación:</strong> $49+32+14=95$ y $49+64+42=155$. ✓</p>
+<p class="fragment">$\therefore$ 14 estudiantes cursan las tres y 49 cursan exactamente una.</p>
+  </section>
+
+  <section class="slide denso" data-titulo="Tu turno · Ejercicio 33: ¿cuántos como mínimo?" data-tiempo="3 min">
+<p>En un curso de 40 estudiantes, 28 aprobaron Álgebra ($A$) y 25 aprobaron Cálculo ($C$).</p>
+<p class="fragment"><strong>(a)</strong> <strong>PDQ</strong> al menos 13 aprobaron las dos. &nbsp;<strong>Notar que</strong> $A\cup C\subseteq U$, luego $\#(A\cup C)\le40$:</p>
+<table class="data pasos"><tbody>
+  <tr class="fragment"><td>$28+25-\#(A\cap C)=\#(A\cup C)\le40$</td><td>inclusión y exclusión</td></tr>
+  <tr class="fragment"><td>$\Longrightarrow\ \#(A\cap C)\ge53-40=13$ $\ \square$</td><td>despejar</td></tr>
+</tbody></table>
+<p class="fragment"><strong>(b)</strong> <strong>PDQ</strong> a lo más 25 aprobaron las dos. &nbsp;$A\cap C\subseteq C$ [P12] $\ \Longrightarrow\ \#(A\cap C)\le\#C=25$. $\ \square$</p>
+<p class="fragment">$\therefore\ 13\le\#(A\cap C)\le25$. &nbsp;<strong>En general:</strong> $\ \#A+\#C-\#U\le\#(A\cap C)\le\min\{\#A,\#C\}$.</p>
+  </section>
+
+  <section class="slide denso" data-titulo="Errores típicos de certamen">
+<table class="data"><thead><tr><th>Error</th><th>Corrección</th></tr></thead><tbody>
+  <tr><td>Escribir $1\in\mathcal P(\{1,2\})$.</td><td class="fragment">Lo correcto es $\{1\}\in\mathcal P(\{1,2\})$: los elementos son conjuntos.</td></tr>
+  <tr><td>$\mathcal P(A\cup B)=\mathcal P(A)\cup\mathcal P(B)$.</td><td class="fragment">Solo se cumple siempre $\supseteq$. Con $\cap$ sí hay igualdad.</td></tr>
+  <tr><td>«Sea $x\in A\times B$; entonces $x\in A$».</td><td class="fragment">Se toma un par: $(x,y)\in A\times B\iff x\in A\wedge y\in B$.</td></tr>
+  <tr><td>$\#(A\cup B)=\#A+\#B$.</td><td class="fragment">Solo si $A\cap B=\emptyset$. Si no, falta restar $\#(A\cap B)$.</td></tr>
+  <tr><td>Leer «dos ramos» como «exactamente dos».</td><td class="fragment">$\#(A\cap B)$ <strong>incluye</strong> a los que están en los tres.</td></tr>
+</tbody></table>
+  </section>
+
+  <!-- ── PÁGINA WEB embebida: pizarra para trabajar en vivo ── -->
+  <section class="slide sin-margen">
+    <iframe src="https://complementomatematico.github.io/pizarracomplementomatematico/"
+            data-enlace="https://complementomatematico.github.io/pizarracomplementomatematico/"
+            data-etiqueta="Abrir la pizarra"></iframe>
+  </section>
+
+  <section class="slide indice" data-actual="Cierre"></section>
+
+  <section class="slide centro denso" data-titulo="Ticket de salida" data-tiempo="4 min">
+    <div class="bloque" data-titulo="Responde en tu cuaderno">
+      <ol>
+        <li>Si $A=\{\emptyset,1\}$, escribe $\mathcal P(A)$.</li>
+        <li>¿Qué conjunto es $A\,\triangle\,A$? ¿Y $A\,\triangle\,\emptyset$?</li>
+        <li>Si $\#A=3$ y $\#B=4$, ¿cuántos elementos tiene $\mathcal P(A\times B)$?</li>
+      </ol>
+    </div>
+    <div class="solucion fragment">
+      <p>1. $\{\emptyset,\ \{\emptyset\},\ \{1\},\ \{\emptyset,1\}\}$. &nbsp;·&nbsp; 2. $\emptyset$ y $A$. &nbsp;·&nbsp; 3. $2^{12}=4096$.</p>
+    </div>
+  </section>
+
+  <section class="slide denso" data-titulo="Para la próxima clase" data-escala="1.5">
+    <div class="columnas" data-anchos="66,34">
+      <div>
+        <div class="bloque" data-titulo="Listado de Ejercicios N.º 1">
+          <ul>
+            <li><strong>19</strong>: (d) y (g), con Op. 1 y Op. 2.</li>
+            <li><strong>21</strong>(b) y <strong>22</strong>, sin mirar la presentación.</li>
+            <li><strong>Conteo:</strong> 28, 29, 31 y 34. &nbsp;<strong>Desafío:</strong> 36.</li>
+          </ul>
+        </div>
+        <p class="fragment">Martes 29: <strong>funciones</strong>: dominio, recorrido, gráfica, inyectividad e inversa.</p>
+        <p class="fragment">Miércoles 30: <strong>Evaluación 3 de Álgebra</strong> (global; énfasis en conjuntos, producto cartesiano y funciones).</p>
+      </div>
+      <div style="text-align:center">
+        <div class="qr" data-url="https://complementomatematico.github.io/WEB_E/material/LISTADOS/LISTADO_01_ALGEBRA.pdf" data-etiqueta="Listado 1 (PDF)"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide denso" data-titulo="Referencias">
+    <div class="bloque" data-titulo="Bibliografía">
+      <ul>
+        <li>Halmos, P. R. (1974). <em>Naive set theory</em>. Springer. &nbsp;<small>[conjunto potencia y pares ordenados]</small></li>
+        <li>Rosen, K. H. (2004). <em>Matemática discreta y sus aplicaciones</em> (5.ª ed.). McGraw-Hill. &nbsp;<small>[operaciones con conjuntos y conteo]</small></li>
+        <li>Velleman, D. J. (2019). <em>How to prove it: A structured approach</em> (3.ª ed.). Cambridge University Press. &nbsp;<small>[demostraciones con conjuntos]</small></li>
+      </ul>
+    </div>
+    <p><small>Los ejercicios y sus datos numéricos son de elaboración propia, con fines didácticos.</small></p>
+  </section>
+
+  <section class="slide final"></section>
+
+</main>
+
+<!-- Datos de la planificación (no tocar) -->
+<script src="../plan.js"></script>
+<script src="config_presentaciones.js"></script>
+<script src="motor/contexto.js"></script>
+<script src="motor/presentacion.js"></script>
+<!-- «Tu turno»: elegir la ley de cada paso y comprobar -->
+<script>
+(function () {
+  const msg = (j, t) => { j.querySelector('.juego-msg').textContent = t; };
+  document.addEventListener('change', e => {
+    const s = e.target.closest && e.target.closest('.juego select'); if (!s) return;
+    s.classList.remove('ok', 'no'); msg(s.closest('.juego'), '');
+    s.blur();                                              // así las flechas vuelven a avanzar la presentación
+  });
+  document.addEventListener('click', e => {
+    const j = e.target.closest && e.target.closest('.juego'); if (!j) return;
+    e.stopPropagation();                                   // que un clic aquí no avance la diapositiva
+    const b = e.target.closest('button'); if (!b) return;
+    const ss = [...j.querySelectorAll('select')];
+    if (b.dataset.accion === 'limpiar') { ss.forEach(s => { s.value = ''; s.classList.remove('ok', 'no'); }); msg(j, ''); }
+    if (b.dataset.accion === 'comprobar') {
+      let bien = 0, vacias = 0;
+      ss.forEach(s => {
+        s.classList.remove('ok', 'no');
+        if (!s.value) { vacias++; return; }
+        const ok = s.value === s.dataset.ley; s.classList.add(ok ? 'ok' : 'no'); if (ok) bien++;
+      });
+      msg(j, bien === ss.length ? '✓ Demostración completa: cada paso quedó justificado.'
+        : bien + ' de ' + ss.length + ' correctas' + (bien + vacias < ss.length ? ' · revisa las tachadas' : '') + (vacias ? ' · faltan ' + vacias : ''));
+    }
+    b.blur();
+  }, true);
+})();
+</script>
+</body>
+</html>

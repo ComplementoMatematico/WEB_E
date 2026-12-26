@@ -1,7 +1,7 @@
-/* Generado por la Planificación General el 2026-12-22 23:19.
+/* Generado por la Planificación General el 2026-12-26 19:53.
    NO editar a mano: se reescribe al publicar. */
 window.PLAN_ESTUDIANTE = {
-  "generado": "2026-12-22T23:19",
+  "generado": "2026-12-26T19:53",
   "estudiante": {
     "nombre": "Fernando Ramirez",
     "asignatura": "2° año Ingeniería en Informática"
@@ -744,7 +744,7 @@ window.PLAN_ESTUDIANTE = {
           "fecha": "2026-12-22",
           "inicio": "21:00",
           "fin": "22:00",
-          "estado": "proxima",
+          "estado": "por_confirmar",
           "nl": 2,
           "totl": 22
         },
@@ -789,7 +789,7 @@ window.PLAN_ESTUDIANTE = {
           "fecha": "2026-12-22",
           "inicio": "22:00",
           "fin": "23:00",
-          "estado": "programada",
+          "estado": "por_confirmar",
           "nl": 3,
           "totl": 22
         },
@@ -809,9 +809,9 @@ window.PLAN_ESTUDIANTE = {
           "fecha": "2026-12-23",
           "inicio": "18:00",
           "fin": "20:00",
-          "estado": "programada",
+          "estado": "realizada",
           "ventana": "18:00 hrs · máx. 2 h",
-          "proximaEval": true,
+          "proximaEval": false,
           "nl": 1,
           "totl": 11
         },
@@ -831,7 +831,7 @@ window.PLAN_ESTUDIANTE = {
           "fecha": "2026-12-24",
           "inicio": "18:00",
           "fin": "20:00",
-          "estado": "programada",
+          "estado": "realizada",
           "ventana": "18:00 hrs · máx. 2 h",
           "proximaEval": false,
           "nl": 2,
@@ -844,16 +844,45 @@ window.PLAN_ESTUDIANTE = {
           "tema": "Límites infinitos y al infinito, asíntotas y continuidad",
           "objetivo": "Determinar asíntotas verticales, horizontales y oblicuas y clasificar discontinuidades.",
           "material": [],
-          "agenda": [],
-          "archivo": "",
+          "agenda": [
+            {
+              "texto": "Activación: ¿qué pasa cerca y qué pasa lejos?",
+              "min": 4
+            },
+            {
+              "texto": "Límites infinitos y asíntota vertical: ejercicios 1 a 3",
+              "min": 13
+            },
+            {
+              "texto": "El remolino: una división por cero en un modelo",
+              "min": 4
+            },
+            {
+              "texto": "Límites al infinito: ejercicios 4 a 7",
+              "min": 15
+            },
+            {
+              "texto": "Las tres asíntotas: ejercicios 8 y 9",
+              "min": 10
+            },
+            {
+              "texto": "Continuidad y parámetros: ejercicios 10 y 11",
+              "min": 10
+            },
+            {
+              "texto": "Cierre y ticket de salida",
+              "min": 4
+            }
+          ],
+          "archivo": "P20261214_S10",
           "guia": false,
-          "pres": false,
+          "pres": true,
           "linea": "CAL",
           "asinc": false,
           "fecha": "2026-12-26",
           "inicio": "21:00",
           "fin": "22:00",
-          "estado": "programada",
+          "estado": "proxima",
           "nl": 4,
           "totl": 22
         },
@@ -864,10 +893,35 @@ window.PLAN_ESTUDIANTE = {
           "tema": "Conjunto potencia, diferencia simétrica, producto cartesiano y conteo",
           "objetivo": "Demostrar propiedades del conjunto potencia, la diferencia simétrica y el producto cartesiano, y resolver problemas de conteo.",
           "material": [],
-          "agenda": [],
-          "archivo": "",
+          "agenda": [
+            {
+              "texto": "Activación: Op. 2, demostrar solo con propiedades",
+              "min": 5
+            },
+            {
+              "texto": "Conjunto potencia: ejercicio 22",
+              "min": 17
+            },
+            {
+              "texto": "Diferencia simétrica: ejercicio 21",
+              "min": 11
+            },
+            {
+              "texto": "Producto cartesiano: ejercicio 24",
+              "min": 13
+            },
+            {
+              "texto": "Conteo: ejercicios 27 y 33",
+              "min": 10
+            },
+            {
+              "texto": "Cierre y ticket de salida",
+              "min": 4
+            }
+          ],
+          "archivo": "P20261214_S11",
           "guia": false,
-          "pres": false,
+          "pres": true,
           "linea": "ALG",
           "asinc": false,
           "fecha": "2026-12-26",
@@ -895,7 +949,7 @@ window.PLAN_ESTUDIANTE = {
           "fin": "12:00",
           "estado": "programada",
           "ventana": "durante el día · máx. 2 h",
-          "proximaEval": false,
+          "proximaEval": true,
           "nl": 2,
           "totl": 11
         },
@@ -2679,7 +2733,7 @@ window.PLAN_ESTUDIANTE = {
       "fecha": "2026-12-22",
       "inicio": "21:00",
       "fin": "22:00",
-      "estado": "proxima",
+      "estado": "por_confirmar",
       "nl": 2,
       "totl": 22
     },
@@ -2724,7 +2778,7 @@ window.PLAN_ESTUDIANTE = {
       "fecha": "2026-12-22",
       "inicio": "22:00",
       "fin": "23:00",
-      "estado": "programada",
+      "estado": "por_confirmar",
       "nl": 3,
       "totl": 22
     },
@@ -2744,9 +2798,9 @@ window.PLAN_ESTUDIANTE = {
       "fecha": "2026-12-23",
       "inicio": "18:00",
       "fin": "20:00",
-      "estado": "programada",
+      "estado": "realizada",
       "ventana": "18:00 hrs · máx. 2 h",
-      "proximaEval": true,
+      "proximaEval": false,
       "nl": 1,
       "totl": 11
     },
@@ -2766,7 +2820,7 @@ window.PLAN_ESTUDIANTE = {
       "fecha": "2026-12-24",
       "inicio": "18:00",
       "fin": "20:00",
-      "estado": "programada",
+      "estado": "realizada",
       "ventana": "18:00 hrs · máx. 2 h",
       "proximaEval": false,
       "nl": 2,
@@ -2779,16 +2833,45 @@ window.PLAN_ESTUDIANTE = {
       "tema": "Límites infinitos y al infinito, asíntotas y continuidad",
       "objetivo": "Determinar asíntotas verticales, horizontales y oblicuas y clasificar discontinuidades.",
       "material": [],
-      "agenda": [],
-      "archivo": "",
+      "agenda": [
+        {
+          "texto": "Activación: ¿qué pasa cerca y qué pasa lejos?",
+          "min": 4
+        },
+        {
+          "texto": "Límites infinitos y asíntota vertical: ejercicios 1 a 3",
+          "min": 13
+        },
+        {
+          "texto": "El remolino: una división por cero en un modelo",
+          "min": 4
+        },
+        {
+          "texto": "Límites al infinito: ejercicios 4 a 7",
+          "min": 15
+        },
+        {
+          "texto": "Las tres asíntotas: ejercicios 8 y 9",
+          "min": 10
+        },
+        {
+          "texto": "Continuidad y parámetros: ejercicios 10 y 11",
+          "min": 10
+        },
+        {
+          "texto": "Cierre y ticket de salida",
+          "min": 4
+        }
+      ],
+      "archivo": "P20261214_S10",
       "guia": false,
-      "pres": false,
+      "pres": true,
       "linea": "CAL",
       "asinc": false,
       "fecha": "2026-12-26",
       "inicio": "21:00",
       "fin": "22:00",
-      "estado": "programada",
+      "estado": "proxima",
       "nl": 4,
       "totl": 22
     },
@@ -2799,10 +2882,35 @@ window.PLAN_ESTUDIANTE = {
       "tema": "Conjunto potencia, diferencia simétrica, producto cartesiano y conteo",
       "objetivo": "Demostrar propiedades del conjunto potencia, la diferencia simétrica y el producto cartesiano, y resolver problemas de conteo.",
       "material": [],
-      "agenda": [],
-      "archivo": "",
+      "agenda": [
+        {
+          "texto": "Activación: Op. 2, demostrar solo con propiedades",
+          "min": 5
+        },
+        {
+          "texto": "Conjunto potencia: ejercicio 22",
+          "min": 17
+        },
+        {
+          "texto": "Diferencia simétrica: ejercicio 21",
+          "min": 11
+        },
+        {
+          "texto": "Producto cartesiano: ejercicio 24",
+          "min": 13
+        },
+        {
+          "texto": "Conteo: ejercicios 27 y 33",
+          "min": 10
+        },
+        {
+          "texto": "Cierre y ticket de salida",
+          "min": 4
+        }
+      ],
+      "archivo": "P20261214_S11",
       "guia": false,
-      "pres": false,
+      "pres": true,
       "linea": "ALG",
       "asinc": false,
       "fecha": "2026-12-26",
@@ -2830,7 +2938,7 @@ window.PLAN_ESTUDIANTE = {
       "fin": "12:00",
       "estado": "programada",
       "ventana": "durante el día · máx. 2 h",
-      "proximaEval": false,
+      "proximaEval": true,
       "nl": 2,
       "totl": 11
     },
