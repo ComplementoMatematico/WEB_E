@@ -252,6 +252,14 @@ const DOCS = [
 const LESSONS = [
   {
     etapa: "actual",
+    modulo: "Cálculo y Álgebra",
+    titulo: "Clase 04 de Cálculo y Clase 04 de Álgebra",
+    duracion: "02:04:23",
+    descripcion: "(27-DIC) Las dos clases en un solo video. Cálculo, desde el inicio: límites infinitos y al infinito, asíntotas y continuidad. Álgebra, desde 1:07:00: conjunto potencia, diferencia simétrica, cardinalidad y conteo con diagramas de Venn.",
+    url: "https://www.dropbox.com/scl/fi/nx4nfmqfs5iqtxttjoacp/video1871560133.mp4?rlkey=yuvcn5jzs5x8wooh5lla1iwl8&st=fjdl8y75&dl=0"
+  },
+  {
+    etapa: "actual",
     modulo: "Cálculo",
     titulo: "Clase 02 de Cálculo · Demostraciones por definición ε-δ",
     duracion: "00:38:11",
