@@ -1,7 +1,7 @@
-/* Generado por la Planificación General el 2026-12-26 20:52.
+/* Generado por la Planificación General el 2026-12-28 16:50.
    NO editar a mano: se reescribe al publicar. */
 window.PLAN_ESTUDIANTE = {
-  "generado": "2026-12-26T20:52",
+  "generado": "2026-12-28T16:50",
   "estudiante": {
     "nombre": "Fernando Ramirez",
     "asignatura": "2° año Ingeniería en Informática"
@@ -882,7 +882,7 @@ window.PLAN_ESTUDIANTE = {
           "fecha": "2026-12-27",
           "inicio": "21:00",
           "fin": "22:00",
-          "estado": "proxima",
+          "estado": "por_confirmar",
           "nl": 4,
           "totl": 22
         },
@@ -927,35 +927,12 @@ window.PLAN_ESTUDIANTE = {
           "fecha": "2026-12-27",
           "inicio": "22:00",
           "fin": "23:00",
-          "estado": "programada",
+          "estado": "por_confirmar",
           "nl": 4,
           "totl": 22
         },
         {
           "n": 12,
-          "unidad": "C2",
-          "tipo": "EV",
-          "tema": "Evaluación 2 · Indeterminaciones, asíntotas y continuidad",
-          "objetivo": "Resolver indeterminaciones, hallar asíntotas y estudiar la continuidad.",
-          "material": [],
-          "agenda": [],
-          "archivo": "",
-          "guia": false,
-          "pres": false,
-          "linea": "CAL",
-          "asinc": true,
-          "fecha": "",
-          "inicio": "",
-          "fin": "",
-          "estado": "sin_fecha",
-          "ventana": "fecha por confirmar · máx. 2 h",
-          "proximaEval": false,
-          "porConfirmar": true,
-          "nl": 2,
-          "totl": 11
-        },
-        {
-          "n": 13,
           "unidad": "C3",
           "tipo": "T",
           "tema": "Derivada en un punto y función derivada: derivadas laterales, derivabilidad, recta tangente y normal",
@@ -970,12 +947,12 @@ window.PLAN_ESTUDIANTE = {
           "fecha": "2026-12-28",
           "inicio": "21:00",
           "fin": "22:00",
-          "estado": "programada",
+          "estado": "proxima",
           "nl": 5,
           "totl": 22
         },
         {
-          "n": 14,
+          "n": 13,
           "unidad": "A2",
           "tipo": "T",
           "tema": "Funciones: dominio, recorrido, gráfica, inyectividad e inversa",
@@ -995,7 +972,7 @@ window.PLAN_ESTUDIANTE = {
           "totl": 22
         },
         {
-          "n": 15,
+          "n": 14,
           "unidad": "A2",
           "tipo": "EV",
           "tema": "Evaluación 3 · Global · Énfasis: conjuntos, producto cartesiano y análisis de funciones",
@@ -1014,6 +991,28 @@ window.PLAN_ESTUDIANTE = {
           "ventana": "en la mañana · máx. 2 h",
           "proximaEval": true,
           "nl": 3,
+          "totl": 11
+        },
+        {
+          "n": 15,
+          "unidad": "C2",
+          "tipo": "EV",
+          "tema": "Evaluación 2 · Indeterminaciones, asíntotas y continuidad",
+          "objetivo": "Resolver indeterminaciones, hallar asíntotas y estudiar la continuidad.",
+          "material": [],
+          "agenda": [],
+          "archivo": "",
+          "guia": false,
+          "pres": false,
+          "linea": "CAL",
+          "asinc": true,
+          "fecha": "2027-01-01",
+          "inicio": "18:00",
+          "fin": "20:00",
+          "estado": "programada",
+          "ventana": "18:00 hrs · máx. 2 h",
+          "proximaEval": false,
+          "nl": 2,
           "totl": 11
         },
         {
@@ -2073,6 +2072,23 @@ window.PLAN_ESTUDIANTE = {
       ],
       "cambiosHorario": [
         {
+          "registrado": "2026-12-28",
+          "que": "Evaluación 2 de Cálculo Diferencial e Integral",
+          "estado": "movida",
+          "antes": {
+            "fecha": "2026-12-27",
+            "inicio": "10:00",
+            "fin": "12:00",
+            "ventana": "durante el día · máx. 2 h"
+          },
+          "ahora": {
+            "fecha": "2027-01-01",
+            "inicio": "18:00",
+            "fin": "20:00",
+            "ventana": "18:00 hrs · máx. 2 h"
+          }
+        },
+        {
           "registrado": "2026-12-26",
           "que": "Evaluación 2 de Cálculo Diferencial e Integral",
           "estado": "por_confirmar",
@@ -3027,7 +3043,7 @@ window.PLAN_ESTUDIANTE = {
       "fecha": "2026-12-27",
       "inicio": "21:00",
       "fin": "22:00",
-      "estado": "proxima",
+      "estado": "por_confirmar",
       "nl": 4,
       "totl": 22
     },
@@ -3072,35 +3088,12 @@ window.PLAN_ESTUDIANTE = {
       "fecha": "2026-12-27",
       "inicio": "22:00",
       "fin": "23:00",
-      "estado": "programada",
+      "estado": "por_confirmar",
       "nl": 4,
       "totl": 22
     },
     {
       "n": 12,
-      "unidad": "C2",
-      "tipo": "EV",
-      "tema": "Evaluación 2 · Indeterminaciones, asíntotas y continuidad",
-      "objetivo": "Resolver indeterminaciones, hallar asíntotas y estudiar la continuidad.",
-      "material": [],
-      "agenda": [],
-      "archivo": "",
-      "guia": false,
-      "pres": false,
-      "linea": "CAL",
-      "asinc": true,
-      "fecha": "",
-      "inicio": "",
-      "fin": "",
-      "estado": "sin_fecha",
-      "ventana": "fecha por confirmar · máx. 2 h",
-      "proximaEval": false,
-      "porConfirmar": true,
-      "nl": 2,
-      "totl": 11
-    },
-    {
-      "n": 13,
       "unidad": "C3",
       "tipo": "T",
       "tema": "Derivada en un punto y función derivada: derivadas laterales, derivabilidad, recta tangente y normal",
@@ -3115,12 +3108,12 @@ window.PLAN_ESTUDIANTE = {
       "fecha": "2026-12-28",
       "inicio": "21:00",
       "fin": "22:00",
-      "estado": "programada",
+      "estado": "proxima",
       "nl": 5,
       "totl": 22
     },
     {
-      "n": 14,
+      "n": 13,
       "unidad": "A2",
       "tipo": "T",
       "tema": "Funciones: dominio, recorrido, gráfica, inyectividad e inversa",
@@ -3140,7 +3133,7 @@ window.PLAN_ESTUDIANTE = {
       "totl": 22
     },
     {
-      "n": 15,
+      "n": 14,
       "unidad": "A2",
       "tipo": "EV",
       "tema": "Evaluación 3 · Global · Énfasis: conjuntos, producto cartesiano y análisis de funciones",
@@ -3159,6 +3152,28 @@ window.PLAN_ESTUDIANTE = {
       "ventana": "en la mañana · máx. 2 h",
       "proximaEval": true,
       "nl": 3,
+      "totl": 11
+    },
+    {
+      "n": 15,
+      "unidad": "C2",
+      "tipo": "EV",
+      "tema": "Evaluación 2 · Indeterminaciones, asíntotas y continuidad",
+      "objetivo": "Resolver indeterminaciones, hallar asíntotas y estudiar la continuidad.",
+      "material": [],
+      "agenda": [],
+      "archivo": "",
+      "guia": false,
+      "pres": false,
+      "linea": "CAL",
+      "asinc": true,
+      "fecha": "2027-01-01",
+      "inicio": "18:00",
+      "fin": "20:00",
+      "estado": "programada",
+      "ventana": "18:00 hrs · máx. 2 h",
+      "proximaEval": false,
+      "nl": 2,
       "totl": 11
     },
     {
