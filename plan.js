@@ -938,10 +938,39 @@ window.PLAN_ESTUDIANTE = {
           "tema": "Derivada en un punto y función derivada: derivadas laterales, derivabilidad, recta tangente y normal",
           "objetivo": "Calcular derivadas por definición, decidir la derivabilidad con derivadas laterales y obtener las rectas tangente y normal.",
           "material": [],
-          "agenda": [],
-          "archivo": "",
+          "agenda": [
+            {
+              "texto": "Activación: ¿qué pendiente tiene una curva?",
+              "min": 4
+            },
+            {
+              "texto": "De la secante a la tangente; derivada en un punto: ejercicio 1",
+              "min": 10
+            },
+            {
+              "texto": "Función derivada por definición: ejercicios 2 y 3",
+              "min": 10
+            },
+            {
+              "texto": "Derivadas laterales y continuidad: ejercicio 4",
+              "min": 9
+            },
+            {
+              "texto": "Funciones por tramos: ejercicios 5 y 6",
+              "min": 9
+            },
+            {
+              "texto": "Recta tangente y normal; parámetros: ejercicios 7 a 9",
+              "min": 14
+            },
+            {
+              "texto": "Cierre y ticket de salida",
+              "min": 4
+            }
+          ],
+          "archivo": "P20261214_S12",
           "guia": false,
-          "pres": false,
+          "pres": true,
           "linea": "CAL",
           "asinc": false,
           "fecha": "2026-12-28",

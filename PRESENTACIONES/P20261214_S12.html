@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clase 05 · Derivada en un punto y función derivada</title>
+<link rel="stylesheet" href="motor/presentacion.css">
+<link rel="stylesheet" href="mi_estilo.css">
+<style>
+  table.data.pasos td:first-child, table.data th { white-space: nowrap; }
+  /* Recta secante → recta tangente */
+  .se canvas { display: block; width: 100%; height: auto; background: #fff; border: 1px solid #c9cfdc; border-radius: 8px; }
+  .se-barra { display: flex; gap: 8px; margin: 8px 0 0; }
+  .se-barra button { flex: 1; font: inherit; font-size: 19px; padding: 5px 10px; border-radius: 7px; border: 1px solid #001641; background: #fff; color: #001641; cursor: pointer; }
+  .se-barra button.on { background: #001641; color: #fff; }
+  .se-lect { display: flex; align-items: center; gap: 12px; font-size: 21px; font-style: italic; color: #001641; margin: 6px 0 0; }
+  .se-lect input { flex: 1; accent-color: #001641; }
+  .se-msg { font-size: 20px; line-height: 1.35; margin: 4px 0 0; min-height: 2.7em; }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════════════════
+     CLASE 05 DE CÁLCULO (P20261214_S12) · Fernando Ramirez · Lunes 28 de diciembre · 21:00–22:00
+     Cálculo Diferencial e Integral · Unidad 3: Derivada por definición y reglas de derivación
+     Ejercicios: Colección 1 (ítems 1b, 1d, 1f, 9, 10 y 11) y propios
+     Portada, objetivo y agenda se llenan solos desde ../plan.js.
+     ═══════════════════════════════════════════════════════════════════ -->
+<main class="presentacion" data-subtitulo="Clase 05 · Derivada en un punto y función derivada">
+
+  <section class="slide portada" data-escala="0.95"></section>
+  <section class="slide agenda"></section>
+  <section class="slide objetivo"></section>
+
+  <section class="slide indice" data-actual="Activación"></section>
+
+  <section class="slide denso" data-titulo="¿Qué pendiente tiene una curva?" data-tiempo="4 min">
+<p>Sea $\ f(x)=x^2$. Calcula la pendiente de la recta que pasa por $\ P_0=(1,1)\ $ y $\ P=(1+h,\,f(1+h))$.</p>
+<div class="columnas" data-anchos="54,46"><div><table class="data"><thead><tr><th>$h$</th><th>$P$</th><th>$m=\dfrac{f(1+h)-f(1)}{h}$</th></tr></thead><tbody>
+  <tr><td>$1$</td><td>$(2,\,4)$</td><td class="fragment">$3$</td></tr>
+  <tr><td>$0{,}1$</td><td>$(1{,}1,\,1{,}21)$</td><td class="fragment">$2{,}1$</td></tr>
+  <tr><td>$0{,}01$</td><td>$(1{,}01,\,1{,}0201)$</td><td class="fragment">$2{,}01$</td></tr>
+  <tr><td>$-0{,}1$</td><td>$(0{,}9,\,0{,}81)$</td><td class="fragment">$1{,}9$</td></tr>
+  <tr><td>$-0{,}01$</td><td>$(0{,}99,\,0{,}9801)$</td><td class="fragment">$1{,}99$</td></tr>
+</tbody></table>
+</div><div><p class="fragment">Las pendientes se acercan a $2$ por ambos lados.</p>
+<p class="fragment"><strong>Notar que</strong> no se puede tomar $h=0$: queda la forma $\frac00$, <strong>evitable</strong>.</p>
+<div class="fragment">$$\lim_{h\to0}\frac{(1+h)^2-1}{h}=\lim_{h\to0}(2+h)=2$$</div>
+</div></div>
+<p class="fragment">Ese límite es la <strong>derivada de $f$ en $x_0=1$</strong>.</p>
+  </section>
+
+  <section class="slide indice" data-actual="Desarrollo"></section>
+
+  <section class="slide denso" data-titulo="De la recta secante a la recta tangente" data-escala="1.3" data-tiempo="3 min">
+<div class="columnas" data-anchos="40,60"><div><p><strong>Recta secante $L_h$:</strong> pasa por dos puntos de la curva.</p>
+$$P_0=(x_0,\,f(x_0))$$$$P=(x_0+h,\,f(x_0+h))$$<p class="fragment">Su pendiente es $$m_{L_h}=\frac{f(x_0+h)-f(x_0)}{h}$$</p>
+<p class="fragment">Si $h\to0$, entonces $P\to P_0$ y la secante tiende a la <strong>recta tangente</strong> en $P_0$.</p>
+</div><div><div class="se" data-f="cuad"><canvas width="1040" height="600" role="img" aria-label="Recta secante que se transforma en la recta tangente al acercar el punto P"></canvas>
+<div class="se-barra"><button type="button" data-ac="der">P por la derecha</button><button type="button" data-ac="izq">P por la izquierda</button></div>
+<div class="se-lect"><span>h</span><input type="range" min="-200" max="200" step="1" value="160" aria-label="Valor de h"></div><p class="se-msg"></p></div></div></div>
+  </section>
+
+  <section class="slide denso" data-titulo="Derivada en un punto" data-escala="1.4" data-tiempo="3 min">
+<div class="definicion" data-titulo="Función derivable en un punto"><p>Sean $f:D\subset\mathbb R\to\mathbb R$ y $x_0\in D$. $f$ es <strong>derivable en $x_0$</strong> si existe en $\mathbb R$ el límite</p>$$f'(x_0)=\lim_{h\to0}\frac{f(x_0+h)-f(x_0)}{h}.$$</div>
+<p class="fragment"><strong>Forma equivalente.</strong> Con $x=x_0+h$ se tiene $h=x-x_0$, y $h\to0\iff x\to x_0$: $$f'(x_0)=\lim_{x\to x_0}\frac{f(x)-f(x_0)}{x-x_0}$$</p>
+<ul><li class="fragment"><strong>Notación:</strong> $f'(x_0)\ $ o $\ \dfrac{df}{dx}(x_0)$.</li><li class="fragment"><strong>Geometría:</strong> $f'(x_0)$ es la pendiente de la recta tangente en $(x_0,f(x_0))$.</li><li class="fragment">Se necesita $x_0\in\text{Dom}\,f$: sin $f(x_0)$ no se puede escribir el cociente.</li></ul>
+  </section>
+
+  <section class="slide denso" data-titulo="Ejercicio 1 · Derivada en un punto" data-tiempo="4 min">
+<p>Sea $\ f(x)=2x^2-3x$. Calcule $f'(2)$ por definición.</p>
+<p class="fragment"><strong>Notar que</strong> $\ f(2)=2\cdot4-6=2$.</p>
+<table class="data pasos"><tbody>
+  <tr class="fragment"><td>$\displaystyle f'(2)=\lim_{h\to0}\frac{f(2+h)-f(2)}{h}$</td><td>definición</td></tr>
+  <tr class="fragment"><td>$\displaystyle=\lim_{h\to0}\frac{2(2+h)^2-3(2+h)-2}{h}$</td><td>evaluar $f$ en $2+h$, con paréntesis</td></tr>
+  <tr class="fragment"><td>$\displaystyle=\lim_{h\to0}\frac{8+8h+2h^2-6-3h-2}{h}$</td><td>desarrollar: todo lo que no tiene $h$ se cancela</td></tr>
+  <tr class="fragment"><td>$\displaystyle=\lim_{h\to0}\frac{h(5+2h)}{h}=\lim_{h\to0}(5+2h)=5$</td><td>forma $\frac00$ evitable: simplificar $h\neq0$</td></tr>
+</tbody></table>
+<p class="fragment">$\therefore\ f'(2)=5$. La recta tangente en $(2,2)$ tiene pendiente $5$.</p>
+  </section>
+
+  <section class="slide denso" data-titulo="Función derivada" data-escala="1.4" data-tiempo="2 min">
+<div class="definicion" data-titulo="Función derivada"><p>Es la función que a cada $x$ le asigna la derivada de $f$ en ese punto, donde exista:</p>$$f'(x)=\lim_{h\to0}\frac{f(x+h)-f(x)}{h},\qquad \text{Dom}\,f'\subseteq\text{Dom}\,f.$$</div>
+<table class="data"><thead><tr><th>$f'(x_0)$</th><th>$f'(x)$</th></tr></thead><tbody><tr><td class="fragment">es un <strong>número</strong>: una pendiente</td><td class="fragment">es una <strong>función</strong>: todas las pendientes</td></tr><tr><td class="fragment">$f(x)=x^2\ \Rightarrow\ f'(1)=2$</td><td class="fragment">$f(x)=x^2\ \Rightarrow\ f'(x)=2x$</td></tr></tbody></table>
+<p class="fragment">En el límite se mueve $h$; la $x$ queda <strong>fija</strong> como si fuera un número.</p>
+<p class="fragment">La derivada puede no existir en los <strong>extremos del dominio</strong> y en los puntos donde <strong>cambia el tramo</strong>.</p>
+  </section>
+
+  <section class="slide denso" data-titulo="Ejercicio 2 · Derivar una raíz" data-escala="1.4" data-tiempo="4 min">
+<p>Sea $\ f(x)=\sqrt{2x+1}$, con $\text{Dom}\,f=\left[-\frac12,+\infty\right[$. Calcule $f'(x)$ por definición. &nbsp;<small>(Colección 1, ítem 1f)</small></p>
+<p class="fragment">Sea $x\gt-\frac12$:</p>
+<table class="data pasos"><tbody>
+  <tr class="fragment"><td>$\displaystyle f'(x)=\lim_{h\to0}\frac{\sqrt{2x+2h+1}-\sqrt{2x+1}}{h}$</td><td>definición; forma $\frac00$</td></tr>
+  <tr class="fragment"><td>$\displaystyle=\lim_{h\to0}\frac{(2x+2h+1)-(2x+1)}{h\left(\sqrt{2x+2h+1}+\sqrt{2x+1}\right)}$</td><td>conjugado</td></tr>
+  <tr class="fragment"><td>$\displaystyle=\lim_{h\to0}\frac{2h}{h\left(\sqrt{2x+2h+1}+\sqrt{2x+1}\right)}=\frac{2}{2\sqrt{2x+1}}$</td><td>simplificar $h$ y evaluar</td></tr>
+</tbody></table>
+<p class="fragment">$\therefore\ f'(x)=\dfrac1{\sqrt{2x+1}}$, &nbsp;con $\text{Dom}\,f'=\left]-\frac12,+\infty\right[$.</p>
+<p class="fragment"><strong>¿Y en $x_0=-\frac12$?</strong> Solo hay lado derecho: $\displaystyle\lim_{h\to0^+}\frac{\sqrt{2h}}h=\lim_{h\to0^+}\frac{\sqrt2}{\sqrt h}=+\infty$. No es derivable ahí.</p>
+  </section>
+
+  <section class="slide denso" data-titulo="Ejercicio 3 · Derivar un seno" data-escala="1.35" data-tiempo="4 min">
+<p>Sea $\ f(x)=\text{sen}(3x)$. Calcule $f'(x)$ por definición. &nbsp;<small>(Colección 1, ítem 1d)</small></p>
+<table class="data pasos"><tbody>
+  <tr class="fragment"><td>$\displaystyle f'(x)=\lim_{h\to0}\frac{\text{sen}(3x+3h)-\text{sen}(3x)}{h}$</td><td>definición</td></tr>
+  <tr class="fragment"><td>$\displaystyle=\lim_{h\to0}\frac{\text{sen}(3x)\cos(3h)+\cos(3x)\,\text{sen}(3h)-\text{sen}(3x)}{h}$</td><td>seno de una suma</td></tr>
+  <tr class="fragment"><td>$\displaystyle=\lim_{h\to0}\left[\text{sen}(3x)\cdot\frac{\cos(3h)-1}{h}+\cos(3x)\cdot\frac{\text{sen}(3h)}{h}\right]$</td><td>factorizar $\text{sen}(3x)$ y separar</td></tr>
+</tbody></table>
+<p class="fragment"><strong>Notar que</strong>, con el límite notable $\displaystyle\lim_{u\to0}\frac{\text{sen}\,u}u=1$ de la clase 2:</p>
+<div class="columnas" data-anchos="42,58"><div><div class="fragment">$$\lim_{h\to0}\frac{\text{sen}(3h)}{h}=\lim_{h\to0}3\cdot\frac{\text{sen}(3h)}{3h}=3$$</div>
+</div><div><div class="fragment">$$\lim_{h\to0}\frac{\cos(3h)-1}{h}=\lim_{h\to0}\frac{-\text{sen}(3h)}{\cos(3h)+1}\cdot\frac{\text{sen}(3h)}{h}=0\cdot3=0$$</div>
+</div></div><p class="fragment">$\therefore\ f'(x)=\text{sen}(3x)\cdot0+\cos(3x)\cdot3=3\cos(3x)$.</p>
+  </section>
+
+  <section class="slide denso" data-titulo="Derivadas laterales" data-escala="1.4" data-tiempo="2 min">
+<div class="definicion" data-titulo="Derivadas laterales en un punto">$$f'_-(x_0)=\lim_{h\to0^-}\frac{f(x_0+h)-f(x_0)}{h}\qquad\qquad f'_+(x_0)=\lim_{h\to0^+}\frac{f(x_0+h)-f(x_0)}{h}$$<p style="text-align:center"><small>También se escriben $\left(f'(x_0)\right)^-$ y $\left(f'(x_0)\right)^+$.</small></p></div>
+<div class="propiedad fragment" data-titulo="Criterio"><p>Si $x_0$ es un punto interior de $\text{Dom}\,f$: $\ f$ es derivable en $x_0\iff f'_-(x_0)$ y $f'_+(x_0)$ existen en $\mathbb R$ y son <strong>iguales</strong>.</p></div>
+<p class="fragment"><strong>Orden de trabajo en una función por tramos:</strong></p>
+<ol><li class="fragment">¿Existe $f(x_0)$?</li><li class="fragment">¿Es <strong>continua</strong> en $x_0$? Si no lo es, no es derivable y se termina.</li><li class="fragment">Calcular las dos derivadas laterales <strong>por definición</strong> y comparar.</li></ol>
+  </section>
+
+  <section class="slide denso" data-titulo="Si es derivable, entonces es continua" data-escala="1.4" data-tiempo="4 min">
+<div class="teorema" data-titulo="Derivabilidad implica continuidad"><p>Si $f$ es derivable en $x_0$, entonces $f$ es continua en $x_0$.</p></div>
+<p class="fragment"><strong>PDQ</strong> $\ \displaystyle\lim_{h\to0}f(x_0+h)=f(x_0)$. &nbsp;<strong>Hip:</strong> existe $\ f'(x_0)=\displaystyle\lim_{h\to0}\frac{f(x_0+h)-f(x_0)}h\in\mathbb R$.</p>
+<p class="fragment"><strong>Demostración.</strong> Notar que, si $h\neq0$:</p>
+<table class="data pasos"><tbody>
+  <tr class="fragment"><td>$\displaystyle f(x_0+h)-f(x_0)=\frac{f(x_0+h)-f(x_0)}{h}\cdot h$</td><td>multiplicar y dividir por $h$</td></tr>
+  <tr class="fragment"><td>$\displaystyle\lim_{h\to0}\big(f(x_0+h)-f(x_0)\big)=f'(x_0)\cdot0=0$</td><td>álgebra de límites e hipótesis</td></tr>
+</tbody></table>
+<p class="fragment">$\therefore\ \displaystyle\lim_{h\to0}f(x_0+h)=f(x_0)$. $\ \square$</p>
+<div class="columnas" data-anchos="50,50"><div><p class="fragment"><strong>Contrarrecíproco (verdadero):</strong> si $f$ no es continua en $x_0$, entonces no es derivable en $x_0$.</p>
+</div><div><p class="fragment"><strong>Recíproco (falso):</strong> ser continua no basta. Contraejemplo: el ejercicio que sigue.</p>
+</div></div>
+  </section>
+
+  <section class="slide denso" data-titulo="Ejercicio 4 · Continua, pero no derivable" data-escala="1.3" data-tiempo="3 min">
+<div class="columnas" data-anchos="52,48"><div><p>Sea $\ g(x)=|x-2|$. ¿Existe $g'(2)$?</p>
+<div class="fragment">$$g(x)=\begin{cases}-(x-2)&\text{si }x\lt2\\[2pt]x-2&\text{si }x\ge2\end{cases}$$</div>
+<p class="fragment"><strong>(i) Continuidad:</strong> $\displaystyle\lim_{x\to2^-}g(x)=\lim_{x\to2^+}g(x)=0=g(2)$.</p>
+<p class="fragment"><strong>(ii) Por la izquierda</strong> $(h\lt0)$: $$g'_-(2)=\lim_{h\to0^-}\frac{|h|-0}h=\lim_{h\to0^-}\frac{-h}h=-1$$</p>
+<p class="fragment"><strong>(iii) Por la derecha</strong> $(h\gt0)$: $$g'_+(2)=\lim_{h\to0^+}\frac{|h|-0}h=\lim_{h\to0^+}\frac hh=1$$</p>
+<p class="fragment">Como $-1\neq1$, $\ \therefore\ \nexists\,g'(2)$. La gráfica tiene un <strong>punto anguloso</strong>.</p>
+</div><div><div class="se" data-f="abs"><canvas width="1040" height="600" role="img" aria-label="Recta secante que se transforma en la recta tangente al acercar el punto P"></canvas>
+<div class="se-barra"><button type="button" data-ac="der">P por la derecha</button><button type="button" data-ac="izq">P por la izquierda</button></div>
+<div class="se-lect"><span>h</span><input type="range" min="-200" max="200" step="1" value="160" aria-label="Valor de h"></div><p class="se-msg"></p></div></div></div>
+  </section>
+
+  <section class="slide indice" data-actual="Ejercicios"></section>
+
+  <section class="slide denso" data-titulo="Ejercicio 5 · Tres tramos, dos puntos por revisar" data-escala="1.3" data-tiempo="6 min">
+<div class="columnas" data-anchos="66,34"><div><p>Estudie la derivabilidad de $f$ y escriba $f'$. &nbsp;<small>(Colección 1, ítem 9)</small></p>
+$$f(x)=\begin{cases}\cos x&\text{si }x\lt0\\1&\text{si }0\le x\le1\\x^2&\text{si }x\gt1\end{cases}$$<table class="data"><thead><tr><th>$x_0$</th><th>Continuidad</th><th>$f'_-(x_0)$</th><th>$f'_+(x_0)$</th></tr></thead><tbody>
+  <tr><td>$0$</td><td class="fragment">$\cos0=1=f(0)$ ✓</td><td class="fragment">$\displaystyle\lim_{h\to0^-}\frac{\cos h-1}h=0$</td><td class="fragment">$\displaystyle\lim_{h\to0^+}\frac{1-1}h=0$</td></tr>
+  <tr><td>$1$</td><td class="fragment">$1^2=1=f(1)$ ✓</td><td class="fragment">$\displaystyle\lim_{h\to0^-}\frac{1-1}h=0$</td><td class="fragment">$\displaystyle\lim_{h\to0^+}\frac{(1+h)^2-1}h=2$</td></tr>
+</tbody></table>
+</div><div><div style="text-align:center"><svg viewBox="0 0 360 330" style="width:100%;max-width:360px" role="img" aria-label="Gráfica por tramos: suave en 0 y con un quiebre en 1"><g stroke="#7d88a3" stroke-width="1.3"><line x1="14" y1="243.1" x2="346" y2="243.1"/><line x1="206.2" y1="14" x2="206.2" y2="316"/></g><polyline points="19.8,295.1 22.2,295.2 24.5,295.2 26.8,295.1 29.1,294.9 31.5,294.7 33.8,294.3 36.1,293.9 38.5,293.4 40.8,292.8 43.1,292.2 45.5,291.4 47.8,290.6 50.1,289.7 52.4,288.8 54.8,287.7 57.1,286.6 59.4,285.4 61.8,284.2 64.1,282.9 66.4,281.5 68.8,280.1 71.1,278.6 73.4,277.0 75.7,275.4 78.1,273.7 80.4,272.0 82.7,270.3 85.1,268.5 87.4,266.6 89.7,264.8 92.0,262.9 94.4,260.9 96.7,258.9 99.0,257.0 101.4,254.9 103.7,252.9 106.0,250.8 108.4,248.8 110.7,246.7 113.0,244.6 115.3,242.5 117.7,240.5 120.0,238.4 122.3,236.3 124.7,234.3 127.0,232.2 129.3,230.2 131.7,228.2 134.0,226.2 136.3,224.2 138.6,222.3 141.0,220.4 143.3,218.6 145.6,216.7 148.0,215.0 150.3,213.2 152.6,211.6 155.0,209.9 157.3,208.3 159.6,206.8 161.9,205.4 164.3,204.0 166.6,202.6 168.9,201.3 171.3,200.1 173.6,199.0 175.9,197.9 178.3,196.9 180.6,196.0 182.9,195.1 185.2,194.4 187.6,193.7 189.9,193.1 192.2,192.5 194.6,192.1 196.9,191.7 199.2,191.4 201.6,191.2 203.9,191.1 206.2,191.0" fill="none" stroke="#001641" stroke-width="3"/><polyline points="206.2,191.0 206.9,191.0 207.7,191.0 208.4,191.0 209.1,191.0 209.9,191.0 210.6,191.0 211.3,191.0 212.0,191.0 212.8,191.0 213.5,191.0 214.2,191.0 214.9,191.0 215.7,191.0 216.4,191.0 217.1,191.0 217.9,191.0 218.6,191.0 219.3,191.0 220.0,191.0 220.8,191.0 221.5,191.0 222.2,191.0 223.0,191.0 223.7,191.0 224.4,191.0 225.1,191.0 225.9,191.0 226.6,191.0 227.3,191.0 228.1,191.0 228.8,191.0 229.5,191.0 230.2,191.0 231.0,191.0 231.7,191.0 232.4,191.0 233.1,191.0 233.9,191.0 234.6,191.0 235.3,191.0 236.1,191.0 236.8,191.0 237.5,191.0 238.2,191.0 239.0,191.0 239.7,191.0 240.4,191.0 241.2,191.0 241.9,191.0 242.6,191.0 243.3,191.0 244.1,191.0 244.8,191.0 245.5,191.0 246.3,191.0 247.0,191.0 247.7,191.0 248.4,191.0 249.2,191.0 249.9,191.0 250.6,191.0 251.4,191.0 252.1,191.0 252.8,191.0 253.5,191.0 254.3,191.0 255.0,191.0 255.7,191.0 256.4,191.0 257.2,191.0 257.9,191.0 258.6,191.0 259.4,191.0 260.1,191.0 260.8,191.0 261.5,191.0 262.3,191.0 263.0,191.0 263.7,191.0 264.5,191.0" fill="none" stroke="#001641" stroke-width="3"/><polyline points="264.5,191.0 265.3,189.6 266.1,188.1 266.9,186.7 267.7,185.1 268.5,183.6 269.3,182.1 270.1,180.5 270.9,178.9 271.7,177.4 272.5,175.7 273.3,174.1 274.1,172.4 274.9,170.8 275.7,169.1 276.5,167.3 277.3,165.6 278.1,163.8 278.9,162.1 279.7,160.3 280.5,158.5 281.3,156.6 282.1,154.8 282.9,152.9 283.7,151.0 284.5,149.1 285.3,147.2 286.1,145.2 286.9,143.2 287.7,141.2 288.5,139.2 289.3,137.2 290.1,135.1 290.9,133.1 291.7,131.0 292.5,128.9 293.3,126.7 294.1,124.6 294.9,122.4 295.7,120.2 296.5,118.0 297.3,115.8 298.1,113.5 298.9,111.3 299.7,109.0 300.5,106.7 301.3,104.3 302.1,102.0 302.9,99.6 303.7,97.2 304.5,94.8 305.3,92.4 306.1,90.0 306.9,87.5 307.7,85.0 308.5,82.5 309.3,80.0 310.1,77.4 310.9,74.9 311.7,72.3 312.5,69.7 313.3,67.1 314.1,64.4 314.9,61.8 315.7,59.1 316.5,56.4 317.3,53.6 318.1,50.9 318.9,48.1 319.7,45.4 320.5,42.6 321.3,39.7 322.1,36.9 322.9,34.0 323.7,31.2 324.5,28.3 325.3,25.3 326.1,22.4 326.9,19.5 327.7,16.5 328.5,13.5" fill="none" stroke="#001641" stroke-width="3"/><circle cx="206.2" cy="191.0" r="5.5" fill="#001641" stroke="#001641" stroke-width="2.4"/><circle cx="264.5" cy="191.0" r="5.5" fill="#001641" stroke="#001641" stroke-width="2.4"/><g fill="#333" font-size="14"><text x="31.5" y="260.1" text-anchor="middle">−3</text><text x="264.5" y="260.1" text-anchor="middle">1</text><text x="322.7" y="260.1" text-anchor="middle">2</text><text x="199.2" y="144.0" text-anchor="end">2</text><text x="199.2" y="39.8" text-anchor="end">4</text></g><g fill="#001641" font-size="15" font-weight="600"><text x="37.3" y="170.2">suave en 0</text><text x="212.0" y="118.1"></text></g></svg></div><p style="text-align:center"><small>En $0$ los tramos se unen suavemente; en $1$ hay un quiebre.</small></p></div></div>
+<p class="fragment">$\therefore\ f'(0)=0\ $ y $\ \nexists\,f'(1)$. $\quad f'(x)=\begin{cases}-\text{sen}\,x&\text{si }x\lt0\\0&\text{si }0\le x\lt1\\2x&\text{si }x\gt1\end{cases}$ &nbsp;<small>$(\cos x)'=-\text{sen}\,x$ se obtiene igual que en el ejercicio 3.</small></p>
+  </section>
+
+  <section class="slide denso" data-titulo="Ejercicio 6 · La trampa de derivar cada tramo" data-escala="1.4" data-tiempo="3 min">
+<div class="columnas" data-anchos="62,38"><div><p>¿Es derivable en $x_0=1$ la función $\ f(x)=\begin{cases}x^2&\text{si }x\le1\\2x+3&\text{si }x\gt1\end{cases}\ $?</p>
+<p class="fragment"><strong>Respuesta apresurada:</strong> «las pendientes de los tramos son $2x=2$ y $2$, son iguales, luego es derivable».</p>
+<p class="fragment"><strong>Notar que</strong> $\ \displaystyle\lim_{x\to1^-}f(x)=1\ $ y $\ \displaystyle\lim_{x\to1^+}f(x)=5$: no es continua en $1$.</p>
+<p class="fragment">$\therefore$ por el contrarrecíproco del teorema, $f$ <strong>no es derivable</strong> en $1$.</p>
+<p class="fragment"><strong>La definición lo confirma:</strong> como $f(1)=1$, $$f'_+(1)=\lim_{h\to0^+}\frac{2(1+h)+3-1}h=\lim_{h\to0^+}\frac{4+2h}h=+\infty,$$ forma $\frac40$, no evitable.</p>
+</div><div><div style="text-align:center"><svg viewBox="0 0 360 330" style="width:100%;max-width:360px" role="img" aria-label="Parábola hasta (1,1) y recta que parte en (1,5): hay un salto"><g stroke="#7d88a3" stroke-width="1.3"><line x1="14" y1="289.7" x2="346" y2="289.7"/><line x1="140.5" y1="14" x2="140.5" y2="316"/></g><line x1="219.5" y1="245.4" x2="219.5" y2="138.7" stroke="#001641" stroke-width="1.6" stroke-dasharray="7 5"/><polyline points="14.0,205.7 16.6,209.1 19.1,212.4 21.7,215.6 24.3,218.8 26.8,221.9 29.4,224.9 32.0,227.9 34.6,230.8 37.1,233.6 39.7,236.4 42.3,239.1 44.8,241.7 47.4,244.2 50.0,246.7 52.5,249.1 55.1,251.5 57.7,253.7 60.2,255.9 62.8,258.1 65.4,260.1 67.9,262.1 70.5,264.0 73.1,265.9 75.7,267.7 78.2,269.4 80.8,271.0 83.4,272.6 85.9,274.1 88.5,275.5 91.1,276.9 93.6,278.2 96.2,279.4 98.8,280.6 101.3,281.7 103.9,282.7 106.5,283.7 109.1,284.6 111.6,285.4 114.2,286.1 116.8,286.8 119.3,287.4 121.9,287.9 124.5,288.4 127.0,288.8 129.6,289.1 132.2,289.4 134.7,289.6 137.3,289.7 139.9,289.7 142.5,289.7 145.0,289.6 147.6,289.5 150.2,289.2 152.7,289.0 155.3,288.6 157.9,288.2 160.4,287.6 163.0,287.1 165.6,286.4 168.1,285.7 170.7,284.9 173.3,284.1 175.9,283.2 178.4,282.2 181.0,281.1 183.6,280.0 186.1,278.8 188.7,277.5 191.3,276.2 193.8,274.8 196.4,273.3 199.0,271.8 201.5,270.1 204.1,268.5 206.7,266.7 209.2,264.9 211.8,263.0 214.4,261.0 217.0,259.0 219.5,256.9" fill="none" stroke="#001641" stroke-width="3"/><polyline points="219.5,125.6 221.1,124.3 222.7,123.0 224.3,121.7 225.8,120.4 227.4,119.0 229.0,117.7 230.6,116.4 232.2,115.1 233.8,113.8 235.3,112.5 236.9,111.2 238.5,109.9 240.1,108.5 241.7,107.2 243.2,105.9 244.8,104.6 246.4,103.3 248.0,102.0 249.6,100.7 251.1,99.3 252.7,98.0 254.3,96.7 255.9,95.4 257.5,94.1 259.0,92.8 260.6,91.5 262.2,90.2 263.8,88.8 265.4,87.5 267.0,86.2 268.5,84.9 270.1,83.6 271.7,82.3 273.3,81.0 274.9,79.7 276.4,78.3 278.0,77.0 279.6,75.7 281.2,74.4 282.8,73.1 284.3,71.8 285.9,70.5 287.5,69.1 289.1,67.8 290.7,66.5 292.2,65.2 293.8,63.9 295.4,62.6 297.0,61.3 298.6,60.0 300.2,58.6 301.7,57.3 303.3,56.0 304.9,54.7 306.5,53.4 308.1,52.1 309.6,50.8 311.2,49.5 312.8,48.1 314.4,46.8 316.0,45.5 317.5,44.2 319.1,42.9 320.7,41.6 322.3,40.3 323.9,38.9 325.4,37.6 327.0,36.3 328.6,35.0 330.2,33.7 331.8,32.4 333.4,31.1 334.9,29.8 336.5,28.4 338.1,27.1 339.7,25.8 341.3,24.5 342.8,23.2 344.4,21.9 346.0,20.6" fill="none" stroke="#001641" stroke-width="3"/><circle cx="219.5" cy="256.9" r="5.5" fill="#001641" stroke="#001641" stroke-width="2.4"/><circle cx="219.5" cy="125.6" r="5.5" fill="#fff" stroke="#001641" stroke-width="2.4"/><g fill="#333" font-size="14"><text x="61.4" y="306.7" text-anchor="middle">−1</text><text x="219.5" y="306.7" text-anchor="middle">1</text><text x="298.6" y="306.7" text-anchor="middle">2</text><text x="133.5" y="130.6" text-anchor="end">5</text></g><g fill="#001641" font-size="15" font-weight="600"><text x="235.3" y="204.4">salto</text></g></svg></div></div></div>
+  </section>
+
+  <section class="slide denso" data-titulo="Recta tangente y recta normal" data-escala="1.4" data-tiempo="2 min">
+<div class="columnas" data-anchos="60,40"><div><div class="propiedad" data-titulo="Ecuaciones de las rectas"><p>Si $f$ es derivable en $x_0$ e $y_0=f(x_0)$:</p>$$L_T:\ y=f'(x_0)(x-x_0)+y_0$$<p>y, si además $f'(x_0)\neq0$:</p>$$L_N:\ y=-\frac1{f'(x_0)}(x-x_0)+y_0$$</div>
+<p class="fragment">La normal es <strong>perpendicular</strong> a la tangente: $\ m_T\cdot m_N=-1$.</p>
+<p class="fragment">Si $f'(x_0)=0$, la tangente es horizontal, $y=y_0$, y la normal es <strong>vertical</strong>: $x=x_0$.</p>
+</div><div><div style="text-align:center"><svg viewBox="0 0 360 316" style="width:100%;max-width:360px" role="img" aria-label="Parábola con su recta tangente y su recta normal, perpendiculares"><g stroke="#7d88a3" stroke-width="1.3"><line x1="14" y1="251.6" x2="346" y2="251.6"/><line x1="107.8" y1="14" x2="107.8" y2="302"/></g><line x1="100.6" y1="294.8" x2="346.0" y2="50.0" stroke="#001641" stroke-width="2.2"/><line x1="21.2" y1="57.2" x2="259.4" y2="294.8" stroke="#6b7794" stroke-width="2.2" stroke-dasharray="7 5"/><polyline points="14.0,190.8 17.5,195.2 21.0,199.5 24.5,203.6 28.0,207.5 31.5,211.3 34.9,214.9 38.4,218.3 41.9,221.6 45.4,224.7 48.9,227.6 52.4,230.4 55.9,233.0 59.4,235.4 62.9,237.6 66.4,239.7 69.9,241.6 73.4,243.4 76.8,245.0 80.3,246.4 83.8,247.6 87.3,248.7 90.8,249.6 94.3,250.3 97.8,250.9 101.3,251.3 104.8,251.5 108.3,251.6 111.8,251.5 115.3,251.2 118.7,250.8 122.2,250.2 125.7,249.4 129.2,248.4 132.7,247.3 136.2,246.0 139.7,244.6 143.2,243.0 146.7,241.2 150.2,239.2 153.7,237.1 157.1,234.8 160.6,232.3 164.1,229.7 167.6,226.9 171.1,223.9 174.6,220.8 178.1,217.5 181.6,214.0 185.1,210.4 188.6,206.5 192.1,202.6 195.6,198.4 199.0,194.1 202.5,189.6 206.0,185.0 209.5,180.1 213.0,175.1 216.5,170.0 220.0,164.6 223.5,159.2 227.0,153.5 230.5,147.7 234.0,141.6 237.5,135.5 240.9,129.1 244.4,122.6 247.9,116.0 251.4,109.1 254.9,102.1 258.4,94.9 261.9,87.6 265.4,80.0 268.9,72.4 272.4,64.5 275.9,56.5 279.3,48.3 282.8,39.9 286.3,31.4 289.8,22.7 293.3,13.8" fill="none" stroke="#001641" stroke-width="3"/><circle cx="180.0" cy="215.6" r="5.5" fill="#001641" stroke="#001641" stroke-width="2.4"/><g fill="#333" font-size="14"><text x="180.0" y="268.6" text-anchor="middle">x₀</text></g><g fill="#001641" font-size="15" font-weight="600"><text x="306.3" y="118.4">L<tspan font-size="11" dy="3">T</tspan></text><text x="35.7" y="107.6">L<tspan font-size="11" dy="3">N</tspan></text><text x="168.5" y="178.2">P₀</text></g></svg></div></div></div>
+  </section>
+
+  <section class="slide denso" data-titulo="Tu turno · Ejercicio 7" data-escala="1.45" data-tiempo="5 min">
+<p>Sea $\ f(x)=\dfrac{x}{x-1}$. Calcule $f'(3)$ por definición y dé las rectas tangente y normal en $x_0=3$. &nbsp;<small>(Col. 1, ítem 1b)</small></p>
+<table class="data pasos"><tbody>
+  <tr class="fragment"><td>$\displaystyle f(3)=\frac32,\qquad f(3+h)=\frac{3+h}{2+h}$</td><td>valores que se necesitan</td></tr>
+  <tr class="fragment"><td>$\displaystyle f'(3)=\lim_{h\to0}\frac1h\left(\frac{3+h}{2+h}-\frac32\right)=\lim_{h\to0}\frac1h\cdot\frac{6+2h-6-3h}{2(2+h)}$</td><td>denominador común</td></tr>
+  <tr class="fragment"><td>$\displaystyle=\lim_{h\to0}\frac{-h}{2h(2+h)}=\lim_{h\to0}\frac{-1}{2(2+h)}=-\frac14$</td><td>simplificar $h$ y evaluar</td></tr>
+  <tr class="fragment"><td>$\displaystyle L_T:\ y=-\frac14(x-3)+\frac32=-\frac14x+\frac94$</td><td>pendiente $f'(3)$</td></tr>
+  <tr class="fragment"><td>$\displaystyle L_N:\ y=4(x-3)+\frac32=4x-\frac{21}2$</td><td>pendiente $-1/f'(3)=4$</td></tr>
+</tbody></table>
+  </section>
+
+  <section class="slide denso" data-titulo="Ejercicio 8 · ¿Siempre hay recta tangente?" data-escala="1.35" data-tiempo="3 min">
+<div class="columnas" data-anchos="62,38"><div><p>Halle las rectas tangente y normal a $f$ en $x_0=1$. &nbsp;<small>(Colección 1, ítem 10)</small></p>
+$$f(x)=\begin{cases}x^2-x&\text{si }x\lt1\\x^3-1&\text{si }x\ge1\end{cases}$$<p class="fragment"><strong>(i) Continuidad:</strong> $\displaystyle\lim_{x\to1^-}(x^2-x)=0=f(1)$ ✓</p>
+<p class="fragment"><strong>(ii)</strong> $\displaystyle f'_-(1)=\lim_{h\to0^-}\frac{(1+h)^2-(1+h)}h=\lim_{h\to0^-}(1+h)=1$</p>
+<p class="fragment"><strong>(iii)</strong> $\displaystyle f'_+(1)=\lim_{h\to0^+}\frac{(1+h)^3-1}h=\lim_{h\to0^+}(3+3h+h^2)=3$</p>
+<p class="fragment">Como $1\neq3$, $\ \nexists\,f'(1)$. $\ \therefore$ <strong>no existe recta tangente ni normal</strong> en $(1,0).$</p>
+</div><div><div style="text-align:center"><svg viewBox="0 0 360 330" style="width:100%;max-width:360px" role="img" aria-label="Función por tramos con un quiebre en (1,0): pendientes 1 y 3"><g stroke="#7d88a3" stroke-width="1.3"><line x1="14" y1="235.0" x2="346" y2="235.0"/><line x1="90.6" y1="14" x2="90.6" y2="316"/></g><line x1="109.8" y1="297.6" x2="218.3" y2="235.0" stroke="#001641" stroke-width="1.6" stroke-dasharray="7 5"/><line x1="218.3" y1="235.0" x2="333.2" y2="36.1" stroke="#001641" stroke-width="1.6" stroke-dasharray="7 5"/><polyline points="14.0,164.3 16.6,167.5 19.1,170.6 21.7,173.7 24.2,176.8 26.8,179.7 29.3,182.6 31.9,185.5 34.4,188.3 37.0,191.0 39.5,193.7 42.1,196.3 44.6,198.9 47.2,201.4 49.8,203.9 52.3,206.2 54.9,208.6 57.4,210.8 60.0,213.1 62.5,215.2 65.1,217.3 67.6,219.3 70.2,221.3 72.7,223.2 75.3,225.1 77.8,226.9 80.4,228.6 83.0,230.3 85.5,231.9 88.1,233.5 90.6,235.0 93.2,236.4 95.7,237.8 98.3,239.1 100.8,240.4 103.4,241.6 105.9,242.8 108.5,243.8 111.0,244.9 113.6,245.8 116.2,246.8 118.7,247.6 121.3,248.4 123.8,249.1 126.4,249.8 128.9,250.4 131.5,251.0 134.0,251.5 136.6,251.9 139.1,252.3 141.7,252.7 144.2,252.9 146.8,253.1 149.4,253.3 151.9,253.4 154.5,253.4 157.0,253.4 159.6,253.3 162.1,253.1 164.7,252.9 167.2,252.7 169.8,252.3 172.3,251.9 174.9,251.5 177.4,251.0 180.0,250.4 182.6,249.8 185.1,249.1 187.7,248.4 190.2,247.6 192.8,246.8 195.3,245.8 197.9,244.9 200.4,243.8 203.0,242.8 205.5,241.6 208.1,240.4 210.6,239.1 213.2,237.8 215.8,236.4 218.3,235.0" fill="none" stroke="#001641" stroke-width="3"/><polyline points="218.3,235.0 219.3,233.3 220.2,231.6 221.2,229.9 222.1,228.1 223.1,226.4 224.1,224.6 225.0,222.8 226.0,220.9 226.9,219.0 227.9,217.1 228.8,215.2 229.8,213.2 230.8,211.3 231.7,209.3 232.7,207.2 233.6,205.1 234.6,203.1 235.5,200.9 236.5,198.8 237.5,196.6 238.4,194.4 239.4,192.2 240.3,189.9 241.3,187.6 242.2,185.3 243.2,182.9 244.2,180.6 245.1,178.1 246.1,175.7 247.0,173.2 248.0,170.7 249.0,168.2 249.9,165.6 250.9,163.0 251.8,160.4 252.8,157.8 253.7,155.1 254.7,152.3 255.7,149.6 256.6,146.8 257.6,144.0 258.5,141.1 259.5,138.3 260.4,135.3 261.4,132.4 262.4,129.4 263.3,126.4 264.3,123.3 265.2,120.3 266.2,117.2 267.1,114.0 268.1,110.8 269.1,107.6 270.0,104.3 271.0,101.1 271.9,97.7 272.9,94.4 273.9,91.0 274.8,87.5 275.8,84.1 276.7,80.6 277.7,77.0 278.6,73.5 279.6,69.8 280.6,66.2 281.5,62.5 282.5,58.8 283.4,55.0 284.4,51.2 285.3,47.4 286.3,43.5 287.3,39.6 288.2,35.7 289.2,31.7 290.1,27.6 291.1,23.6 292.1,19.5 293.0,15.3" fill="none" stroke="#001641" stroke-width="3"/><circle cx="218.3" cy="235.0" r="5.5" fill="#001641" stroke="#001641" stroke-width="2.4"/><g fill="#333" font-size="14"><text x="231.1" y="252.0" text-anchor="middle">1</text><text x="83.6" y="92.7" text-anchor="end">2</text></g><g fill="#001641" font-size="15" font-weight="600"><text x="131.5" y="305.0">pendiente 1</text><text x="169.8" y="72.9">pendiente 3</text></g></svg></div></div></div>
+<p class="fragment">Antes de usar la fórmula de la tangente hay que comprobar que $f$ es <strong>derivable</strong> en el punto.</p>
+  </section>
+
+  <section class="slide denso" data-titulo="Ejercicio 9 · Parámetros para que sea derivable" data-escala="1.25" data-tiempo="4 min">
+<p>Halle $a,b\in\mathbb R$ para que $f$ sea derivable en $x_0=1$: $\quad f(x)=\begin{cases}\sqrt[3]{x}-b&\text{si }x\le1\\[2pt]a\sqrt x-1&\text{si }x\gt1\end{cases}$ &nbsp;<small>(Col. 1, ítem 11)</small></p>
+<p class="fragment"><strong>(i) Continuidad:</strong> $\ f(1)=1-b\ $ y $\ \displaystyle\lim_{x\to1^+}f(x)=a-1$. Luego $\ 1-b=a-1\iff a+b=2$.</p>
+<div class="columnas" data-anchos="52,48"><div><p class="fragment"><strong>(ii) Izquierda.</strong> Con $u=\sqrt[3]{1+h}$, $\ h=u^3-1$: $$f'_-(1)=\lim_{h\to0^-}\frac{\sqrt[3]{1+h}-1}h=\lim_{u\to1^-}\frac{u-1}{(u-1)(u^2+u+1)}=\frac13$$</p>
+</div><div><p class="fragment"><strong>(iii) Derecha.</strong> Por (i), $f(1)=a-1$: $$f'_+(1)=\lim_{h\to0^+}\frac{a\left(\sqrt{1+h}-1\right)}h=\lim_{h\to0^+}\frac{a}{\sqrt{1+h}+1}=\frac a2$$</p>
+</div></div>
+<p class="fragment">Igualando: $\ \dfrac a2=\dfrac13\iff a=\dfrac23$, &nbsp;y entonces $\ b=2-\dfrac23=\dfrac43$. &nbsp;$\ \therefore\ a=\dfrac23,\ b=\dfrac43$.</p>
+<p class="fragment"><strong>Para pensar:</strong> ¿queda derivable en todo $\mathbb R$? No: en $x_0=0$, $\ \displaystyle\lim_{h\to0}\frac{\sqrt[3]h}h=\lim_{h\to0}\frac1{\sqrt[3]{h^2}}=+\infty$, para cualquier $a$ y $b$.</p>
+  </section>
+
+  <section class="slide denso" data-titulo="Errores típicos de certamen" data-escala="1.45">
+<table class="data"><thead><tr><th>Error</th><th>Corrección</th></tr></thead><tbody>
+  <tr><td>$f(x+h)=f(x)+h$.</td><td class="fragment">Se reemplaza <strong>toda</strong> $x$ por $(x+h)$, con paréntesis.</td></tr>
+  <tr><td>Borrar «$\lim$» antes de tiempo.</td><td class="fragment">Se escribe en cada paso, hasta que se evalúa $h=0$.</td></tr>
+  <tr><td>«Es continua, luego es derivable».</td><td class="fragment">Es al revés: derivable $\Rightarrow$ continua. Contraejemplo: $|x-2|$ en $2$.</td></tr>
+  <tr><td>Comparar las pendientes de los tramos sin ver la continuidad.</td><td class="fragment">Primero continuidad; en el punto de unión, derivar <strong>por definición</strong>.</td></tr>
+  <tr><td>Usar $f'(x)$ como pendiente de la tangente.</td><td class="fragment">La pendiente es el <strong>número</strong> $f'(x_0)$.</td></tr>
+</tbody></table>
+  </section>
+
+  <!-- ── PÁGINA WEB embebida: pizarra para trabajar en vivo ── -->
+  <section class="slide sin-margen">
+    <iframe src="https://complementomatematico.github.io/pizarracomplementomatematico/"
+            data-enlace="https://complementomatematico.github.io/pizarracomplementomatematico/"
+            data-etiqueta="Abrir la pizarra"></iframe>
+  </section>
+
+  <section class="slide indice" data-actual="Cierre"></section>
+
+  <section class="slide centro denso" data-titulo="Ticket de salida" data-tiempo="4 min">
+<div class="bloque" data-titulo="Responde en tu cuaderno">
+      <ol>
+        <li>Sea $f(x)=x^2+4x$. Calcula $f'(1)$ por definición.</li>
+        <li>Escribe las rectas tangente y normal a esa curva en $x_0=1$.</li>
+        <li>¿Verdadero o falso? «Si $f$ es continua en $x_0$, entonces es derivable en $x_0$». Justifica.</li>
+      </ol>
+    </div>
+    <div class="solucion fragment">
+      <p>1. $f'(1)=6$. &nbsp;·&nbsp; 2. $L_T:\ y=6x-1$; $\ L_N:\ y=-\frac16(x-1)+5$. &nbsp;·&nbsp; 3. Falso: $|x-2|$ en $x_0=2$.</p>
+    </div>
+  </section>
+
+  <section class="slide denso" data-titulo="Ejercicios propuestos" data-escala="1.4">
+<p>En 1 a 3, calcule $f'(x)$ <strong>por definición</strong>.</p><div class="columnas" data-anchos="42,58"><div><ol>
+          <li>$f(x)=\dfrac12x^3+2$</li>
+          <li>$f(x)=\dfrac1{x^3}$, $\ x\neq0$</li>
+          <li>$f(x)=3\cos(2x)$</li>
+        </ol></div><div><ol start="4">
+          <li>¿Es derivable en $1$? $\ f(x)=\begin{cases}x-1&\text{si }x\le1\\\ln x&\text{si }x\gt1\end{cases}$<br><small>Use $\displaystyle\lim_{h\to0}\frac{\ln(1+h)}h=1$.</small></li>
+          <li>Halle $a,b$ para que sea derivable en $2$: $\ f(x)=\begin{cases}ax^2&\text{si }x\le2\\bx-4&\text{si }x\gt2\end{cases}$</li>
+          <li>Halle la recta tangente a $f(x)=x^2-4x$ que es paralela a ${y=2x+1}$.</li>
+        </ol></div></div>
+<div class="solucion fragment">
+      <p><strong>Respuestas:</strong> 1. $\frac32x^2$ &nbsp;·&nbsp; 2. $-\frac3{x^4}$ &nbsp;·&nbsp; 3. $-6\,\text{sen}(2x)$ &nbsp;·&nbsp; 4. Sí, $f'(1)=1$ &nbsp;·&nbsp; 5. $a=1$, $b=4$ &nbsp;·&nbsp; 6. $y=2x-9$</p>
+    </div>
+  </section>
+
+  <section class="slide " data-titulo="Para la próxima clase">
+<div class="bloque" data-titulo="Colección de Ejercicios N.º 1 (Material Complementario)">
+      <ul>
+        <li><strong>Ítem 1</strong>, por definición: letras <strong>a, c, g, h, i</strong>.</li>
+        <li><strong>Ítem 5</strong>: función por tramos con logaritmo (es el propuesto 4 de hoy).</li>
+        <li>Rehacer sin mirar los <strong>ítems 9, 10 y 11</strong>.</li>
+      </ul>
+    </div>
+<p class="fragment">Miércoles 30 de diciembre: <strong>Evaluación 3 de Álgebra</strong> (asincrónica, máx. 2 h).</p>
+<p class="fragment">Viernes 1 de enero, 18:00 hrs: <strong>Evaluación 2 de Cálculo</strong> (asincrónica, máx. 2 h): indeterminaciones, asíntotas y continuidad.</p>
+<p class="fragment">Sábado 2 de enero: <strong>reglas de derivación y regla de la cadena</strong>.</p>
+  </section>
+
+  <section class="slide denso" data-titulo="Referencias">
+<div class="bloque" data-titulo="Bibliografía">
+      <ul>
+        <li>Spivak, M. (2012). <em>Calculus</em> (3.ª ed. en español). Reverté. &nbsp;<small>[definición de derivada; derivabilidad y continuidad]</small></li>
+        <li>Stewart, J. (2012). <em>Cálculo de una variable: Trascendentes tempranas</em> (7.ª ed.). Cengage Learning. &nbsp;<small>[rectas tangentes, derivada en un punto y función derivada]</small></li>
+      </ul>
+    </div>
+    <p><small>Los ejercicios marcados «Colección 1» provienen de la Colección de Ejercicios N.º 1 del curso (Material Complementario). Los demás son de elaboración propia, con fines didácticos.</small></p>
+  </section>
+
+  <section class="slide final"></section>
+
+</main>
+
+<!-- Datos de la planificación (no tocar) -->
+<script src="../plan.js"></script>
+<script src="config_presentaciones.js"></script>
+<script src="motor/contexto.js"></script>
+<script src="motor/presentacion.js"></script>
+<!-- Secante → tangente: x² en x₀ = 1 y |x − 2| en x₀ = 2 -->
+<script>
+(function () {
+  const AZ = '#001641', GR = '#7d88a3', F = "'Source Serif 4', 'Source Serif Pro', Cambria, serif";
+  const DAT = {
+    cuad: { f: x => x * x, a: 1, v: [-1.4, 3.4, -1.2, 9.6], m: h => 2 + h, t: 'f(x) = x²', ini: 160 },
+    abs:  { f: x => Math.abs(x - 2), a: 2, v: [-0.6, 4.6, -1.3, 2.5], m: h => h > 0 ? 1 : -1, t: 'g(x) = |x − 2|', ini: 160 }
+  };
+  const num = (x, d) => x.toFixed(d).replace('.', ',').replace('-', '−');
+  document.querySelectorAll('.se').forEach(v => {
+    const D = DAT[v.dataset.f], c = v.querySelector('canvas'), G = c.getContext('2d'), sl = v.querySelector('input'), sec = v.closest('section.slide'), W = c.width, H = c.height;
+    const X = x => (x - D.v[0]) / (D.v[1] - D.v[0]) * W, Y = y => H - (y - D.v[2]) / (D.v[3] - D.v[2]) * H;
+    let h = D.ini / 100, meta = null, lado = 1, ant = 0;
+    const linea = (x1, y1, x2, y2, col, an, dash) => { G.strokeStyle = col; G.lineWidth = an; G.setLineDash(dash || []); G.beginPath(); G.moveTo(X(x1), Y(y1)); G.lineTo(X(x2), Y(y2)); G.stroke(); G.setLineDash([]); };
+    const punto = (x, y, lleno) => { G.beginPath(); G.arc(X(x), Y(y), 11, 0, 7); G.fillStyle = lleno ? AZ : '#fff'; G.fill(); G.lineWidth = 4; G.strokeStyle = AZ; G.stroke(); };
+    const letra = (t, x, y, col, al) => { G.font = '30px ' + F; G.fillStyle = col; G.textAlign = al || 'left'; G.fillText(t, x, y); };
+    function dibujar() {
+      const [x0, x1, y0, y1] = D.v, a = D.a, fa = D.f(a), cero = Math.abs(h) < 0.004;
+      G.clearRect(0, 0, W, H);
+      linea(x0, 0, x1, 0, GR, 2.5); linea(0, y0, 0, y1, GR, 2.5);
+      const recta = (m, col, an, dash) => linea(x0, fa + m * (x0 - a), x1, fa + m * (x1 - a), col, an, dash);
+      if (v.dataset.f === 'cuad') recta(2, '#a9b2c6', 4, [14, 10]);                       // tangente, de fondo
+      G.strokeStyle = AZ; G.lineWidth = 6; G.lineJoin = 'round'; G.beginPath();
+      for (let i = 0; i <= 520; i++) { const x = x0 + (x1 - x0) * i / 520; i ? G.lineTo(X(x), Y(D.f(x))) : G.moveTo(X(x), Y(D.f(x))); } G.stroke();
+      if (!cero) {
+        const b = a + h, fb = D.f(b);
+        linea(b, 0, b, fb, GR, 2.5, [8, 8]); recta(D.m(h), AZ, 3.5); punto(b, fb, false);
+        if (Math.abs(X(b) - X(a)) > 70) { letra('P', X(b) + (h > 0 ? -20 : 20), Y(fb) - 22, AZ, h > 0 ? 'right' : 'left'); letra('x₀ + h', X(b), Y(0) + 38, '#333', 'center'); }
+      } else if (v.dataset.f === 'cuad') recta(2, AZ, 5);
+      linea(a, 0, a, fa, GR, 2.5, [8, 8]); punto(a, fa, true);
+      letra('x₀', X(a), Y(0) + 38, '#333', 'center'); if (v.dataset.f === 'cuad') letra('P₀', X(a) + 18, Y(fa) + 34, AZ);
+      letra(D.t, v.dataset.f === 'cuad' ? 24 : W / 2 + 10, 44, AZ, v.dataset.f === 'cuad' ? 'left' : 'center');
+      const M = v.querySelector('.se-msg');
+      if (v.dataset.f === 'cuad') M.innerHTML = cero
+        ? '<strong>h = 0:</strong> el cociente queda 0/0. Se calcula el <strong>límite</strong>: la recta tangente tiene pendiente <strong>2</strong>.'
+        : 'h = ' + num(h, 2) + ' &nbsp;→&nbsp; pendiente de la secante = <strong>' + num(D.m(h), 2) + '</strong>. La línea segmentada es la tangente.';
+      else M.innerHTML = cero
+        ? '<strong>h = 0:</strong> por la izquierda la pendiente es −1 y por la derecha es 1. <strong>No hay una única tangente.</strong>'
+        : 'h = ' + num(h, 2) + ' &nbsp;→&nbsp; pendiente de la secante = <strong>' + num(D.m(h), 0) + '</strong>, siempre la misma por ' + (h > 0 ? 'la derecha' : 'la izquierda') + '.';
+    }
+    const botones = () => v.querySelectorAll('button').forEach(b => b.classList.toggle('on', meta !== null && (b.dataset.ac === 'der') === (lado > 0)));
+    function cuadro(t) {
+      const dt = Math.min((t - ant) / 1000, 0.05); ant = t;
+      if (meta === null || !sec.classList.contains('active')) { meta = null; botones(); return; }
+      h *= Math.exp(-dt * 0.9); if (Math.abs(h) < 0.01) { h = 0; meta = null; botones(); }
+      sl.value = Math.round(h * 100); dibujar(); if (meta !== null) requestAnimationFrame(cuadro);
+    }
+    v.addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b) return;
+      const corre = meta !== null; lado = b.dataset.ac === 'der' ? 1 : -1; h = 1.8 * lado; meta = 0; botones();
+      if (!corre) { ant = performance.now(); requestAnimationFrame(cuadro); } b.blur();
+    });
+    sl.addEventListener('input', () => { meta = null; h = sl.value / 100; botones(); dibujar(); });
+    sl.addEventListener('change', () => sl.blur());                                         // las flechas vuelven a avanzar la presentación
+    dibujar(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(dibujar);
+    ['click', 'pointerdown', 'mousedown', 'touchstart', 'touchend'].forEach(n => v.addEventListener(n, e => e.stopPropagation(), { passive: true }));
+  });
+})();
+</script>
+</body>
+</html>
