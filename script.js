@@ -89,6 +89,22 @@ const DOCS = [
   {
     etapa: "actual",
     tipo: "pdf",
+    titulo: "Evaluación 1 de Álgebra",
+    descripcion: "(16-DIC) Prueba en blanco: solemne global de 9 preguntas y 70 puntos.",
+    meta: "Álgebra · Evaluación en blanco (PDF)",
+    url: "material/EVALUACIONES/EVALUACION_01_ALGEBRA.pdf"
+  },
+  {
+    etapa: "actual",
+    tipo: "pdf",
+    titulo: "Rúbrica y tabla · Evaluación 1 de Álgebra",
+    descripcion: "Criterios de corrección con sus puntajes, escala de notas y tabla de especificaciones de la Evaluación 1 de Álgebra.",
+    meta: "Álgebra · Rúbrica y tabla de especificaciones (PDF)",
+    url: "material/EVALUACIONES/RUBRICA_EV1_ALGEBRA.pdf"
+  },
+  {
+    etapa: "actual",
+    tipo: "pdf",
     titulo: "Mi resolución · Evaluación 1 de Álgebra",
     descripcion: "(16-DIC) Resolución de Fernando de la Evaluación 1 de Álgebra, en 19 hojas.",
     meta: "Álgebra · Evaluación resuelta (PDF)",
@@ -97,10 +113,42 @@ const DOCS = [
   {
     etapa: "actual",
     tipo: "pdf",
+    titulo: "Evaluación 1 de Cálculo",
+    descripcion: "(23-DIC) Prueba en blanco: límites por definición y cálculo de límites; 9 preguntas y 70 puntos.",
+    meta: "Cálculo · Evaluación en blanco (PDF)",
+    url: "material/EVALUACIONES/EVALUACION_01_CALCULO.pdf"
+  },
+  {
+    etapa: "actual",
+    tipo: "pdf",
+    titulo: "Rúbrica y tabla · Evaluación 1 de Cálculo",
+    descripcion: "Criterios de corrección con sus puntajes, escala de notas y tabla de especificaciones de la Evaluación 1 de Cálculo.",
+    meta: "Cálculo · Rúbrica y tabla de especificaciones (PDF)",
+    url: "material/EVALUACIONES/RUBRICA_EV1_CALCULO.pdf"
+  },
+  {
+    etapa: "actual",
+    tipo: "pdf",
     titulo: "Mi resolución · Evaluación 1 de Cálculo",
     descripcion: "(23-DIC) Resolución de Fernando de la Evaluación 1 de Cálculo: límites por definición y cálculo de límites.",
     meta: "Cálculo · Evaluación resuelta (PDF)",
     url: "material/RESOLUCIONES/RESOLUCION_EV1_CALCULO_FERNANDO.pdf"
+  },
+  {
+    etapa: "actual",
+    tipo: "pdf",
+    titulo: "Evaluación 2 de Álgebra",
+    descripcion: "(24-DIC) Prueba en blanco: solemne global de 9 preguntas y 60 puntos.",
+    meta: "Álgebra · Evaluación en blanco (PDF)",
+    url: "material/EVALUACIONES/EVALUACION_02_ALGEBRA.pdf"
+  },
+  {
+    etapa: "actual",
+    tipo: "pdf",
+    titulo: "Rúbrica y tabla · Evaluación 2 de Álgebra",
+    descripcion: "Criterios de corrección con sus puntajes, escala de notas y tabla de especificaciones de la Evaluación 2 de Álgebra.",
+    meta: "Álgebra · Rúbrica y tabla de especificaciones (PDF)",
+    url: "material/EVALUACIONES/RUBRICA_EV2_ALGEBRA.pdf"
   },
   {
     etapa: "actual",
