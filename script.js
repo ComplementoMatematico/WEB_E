@@ -57,6 +57,14 @@ const DOCS = [
   {
     etapa: "actual",
     tipo: "pdf",
+    titulo: "Listado 2 · Cálculo",
+    descripcion: "Derivadas: definición, reglas y regla de la cadena, derivación implícita y paramétrica, razones de cambio, orden superior, funciones inversas e hiperbólicas, trazado de curvas, optimización y L'Hôpital. Indica qué ejercicios entran en cada evaluación. Respuestas al final.",
+    meta: "Cálculo Diferencial e Integral · 79 ejercicios (PDF)",
+    url: "material/LISTADOS/LISTADO_02_CALCULO.pdf"
+  },
+  {
+    etapa: "actual",
+    tipo: "pdf",
     titulo: "Listado 1 · Álgebra",
     descripcion: "Unidad 1 (nivel certamen): leyes lógicas, métodos de demostración, cuantificadores, teoría de conjuntos con propiedades P1 a P12 y conteo en contexto. Respuestas e indicaciones al final.",
     meta: "Álgebra · 36 ejercicios (PDF)",
