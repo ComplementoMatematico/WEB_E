@@ -940,28 +940,28 @@ window.PLAN_ESTUDIANTE = {
           "material": [],
           "agenda": [
             {
-              "texto": "Activación: ¿qué pendiente tiene una curva?",
+              "texto": "Activación: ejercicio 1, ¿qué pendiente tiene una curva?",
               "min": 4
             },
             {
-              "texto": "De la secante a la tangente; derivada en un punto: ejercicio 1",
+              "texto": "De la secante a la tangente; derivada en un punto: ej. 3(a)",
+              "min": 12
+            },
+            {
+              "texto": "Función derivada por definición: ejercicios 2(e) y 2(f)",
               "min": 10
             },
             {
-              "texto": "Función derivada por definición: ejercicios 2 y 3",
+              "texto": "Derivadas laterales y continuidad: ejercicios 7(a) y 5(b)",
               "min": 10
             },
             {
-              "texto": "Derivadas laterales y continuidad: ejercicio 4",
-              "min": 9
+              "texto": "Funciones por tramos y V o F: ejercicios 5(a), 5(c) y 7",
+              "min": 7
             },
             {
-              "texto": "Funciones por tramos: ejercicios 5 y 6",
-              "min": 9
-            },
-            {
-              "texto": "Recta tangente y normal; parámetros: ejercicios 7 a 9",
-              "min": 14
+              "texto": "Tangente, normal y constantes: ejercicios 3(b), 14(a) y 6",
+              "min": 13
             },
             {
               "texto": "Cierre y ticket de salida",
