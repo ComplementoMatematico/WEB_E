@@ -1,7 +1,7 @@
-/* Generado por la Planificación General el 2026-12-28 16:50.
+/* Generado por la Planificación General el 2026-12-29 16:08.
    NO editar a mano: se reescribe al publicar. */
 window.PLAN_ESTUDIANTE = {
-  "generado": "2026-12-28T16:50",
+  "generado": "2026-12-29T16:08",
   "estudiante": {
     "nombre": "Fernando Ramirez",
     "asignatura": "2° año Ingeniería en Informática"
@@ -973,7 +973,7 @@ window.PLAN_ESTUDIANTE = {
           "pres": true,
           "linea": "CAL",
           "asinc": false,
-          "fecha": "2026-12-28",
+          "fecha": "2026-12-29",
           "inicio": "21:00",
           "fin": "22:00",
           "estado": "proxima",
@@ -994,8 +994,8 @@ window.PLAN_ESTUDIANTE = {
           "linea": "ALG",
           "asinc": false,
           "fecha": "2026-12-29",
-          "inicio": "21:00",
-          "fin": "22:00",
+          "inicio": "22:00",
+          "fin": "23:00",
           "estado": "programada",
           "nl": 5,
           "totl": 22
@@ -2101,6 +2101,36 @@ window.PLAN_ESTUDIANTE = {
       ],
       "cambiosHorario": [
         {
+          "registrado": "2026-12-29",
+          "que": "Clase 5 de Álgebra",
+          "estado": "movida",
+          "antes": {
+            "fecha": "2026-12-29",
+            "inicio": "21:00",
+            "fin": "22:00"
+          },
+          "ahora": {
+            "fecha": "2026-12-29",
+            "inicio": "22:00",
+            "fin": "23:00"
+          }
+        },
+        {
+          "registrado": "2026-12-29",
+          "que": "Clase 5 de Cálculo Diferencial e Integral",
+          "estado": "movida",
+          "antes": {
+            "fecha": "2026-12-28",
+            "inicio": "21:00",
+            "fin": "22:00"
+          },
+          "ahora": {
+            "fecha": "2026-12-29",
+            "inicio": "21:00",
+            "fin": "22:00"
+          }
+        },
+        {
           "registrado": "2026-12-28",
           "que": "Evaluación 2 de Cálculo Diferencial e Integral",
           "estado": "movida",
@@ -3128,13 +3158,42 @@ window.PLAN_ESTUDIANTE = {
       "tema": "Derivada en un punto y función derivada: derivadas laterales, derivabilidad, recta tangente y normal",
       "objetivo": "Calcular derivadas por definición, decidir la derivabilidad con derivadas laterales y obtener las rectas tangente y normal.",
       "material": [],
-      "agenda": [],
-      "archivo": "",
+      "agenda": [
+        {
+          "texto": "Activación: ejercicio 1, ¿qué pendiente tiene una curva?",
+          "min": 4
+        },
+        {
+          "texto": "De la secante a la tangente; derivada en un punto: ej. 3(a)",
+          "min": 12
+        },
+        {
+          "texto": "Función derivada por definición: ejercicios 2(e) y 2(f)",
+          "min": 10
+        },
+        {
+          "texto": "Derivadas laterales y continuidad: ejercicios 7(a) y 5(b)",
+          "min": 10
+        },
+        {
+          "texto": "Funciones por tramos y V o F: ejercicios 5(a), 5(c) y 7",
+          "min": 7
+        },
+        {
+          "texto": "Tangente, normal y constantes: ejercicios 3(b), 14(a) y 6",
+          "min": 13
+        },
+        {
+          "texto": "Cierre y ticket de salida",
+          "min": 4
+        }
+      ],
+      "archivo": "P20261214_S12",
       "guia": false,
-      "pres": false,
+      "pres": true,
       "linea": "CAL",
       "asinc": false,
-      "fecha": "2026-12-28",
+      "fecha": "2026-12-29",
       "inicio": "21:00",
       "fin": "22:00",
       "estado": "proxima",
@@ -3155,8 +3214,8 @@ window.PLAN_ESTUDIANTE = {
       "linea": "ALG",
       "asinc": false,
       "fecha": "2026-12-29",
-      "inicio": "21:00",
-      "fin": "22:00",
+      "inicio": "22:00",
+      "fin": "23:00",
       "estado": "programada",
       "nl": 5,
       "totl": 22
