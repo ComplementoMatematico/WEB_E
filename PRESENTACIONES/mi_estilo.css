@@ -57,3 +57,25 @@ table.tv.col tbody td{ transition:opacity .42s ease; }
 table.data.pasos td{ border:0; border-bottom:1px solid #d5dae4; padding:6px 10px; text-align:left; }
 table.data.pasos td:last-child{ width:36%; color:var(--uow); font-weight:600; font-size:.92em; }
 table.data.pasos thead th{ text-align:left; }
+
+/* =====================================================================
+   MAPA CONCEPTUAL (30-dic-2026), como en los apuntes del profesor:
+   raíz —¿Qué es?→ caja, y un tronco que se abre en ramas con flecha.
+   ===================================================================== */
+.mapa-top{ display:grid; grid-template-columns:1fr auto 1fr; align-items:center; }
+.mapa-raiz{ grid-column:2; font-size:1.55em; font-weight:700; color:var(--uow); padding:0 .35em .1em; }
+.mapa-que{ grid-column:3; display:flex; align-items:center; }
+.mapa-que i{ position:relative; flex:none; width:6.4em; text-align:center; padding-bottom:.35em; margin-right:.5em; color:var(--uow); }
+.mapa-que i::before{ content:""; position:absolute; left:0; right:0; bottom:0; border-top:2px solid var(--uow); }
+.mapa-que i::after{ content:""; position:absolute; right:-.45em; bottom:-.32em; border:.33em solid transparent; border-left:.5em solid var(--uow); border-right:0; }
+.mapa-que b{ border:2px solid var(--uow); padding:.25em .6em; font-weight:600; line-height:1.25; text-align:center; }
+.mapa-ramas{ display:grid; position:relative; margin-top:1.1em; }
+.mapa-ramas::before{ content:""; position:absolute; left:50%; top:-1.1em; height:1.1em; border-left:2px solid var(--uow); }
+.mapa-ramas>div{ position:relative; padding:1.55em .5em 0; text-align:center; }
+.mapa-ramas>div::before{ content:""; position:absolute; top:0; left:0; right:0; border-top:2px solid var(--uow); }
+.mapa-ramas>div:first-child::before{ left:50%; }
+.mapa-ramas>div:last-child::before{ right:50%; }
+.mapa-ramas>div::after{ content:""; position:absolute; left:50%; top:0; height:1.35em; margin-left:-.33em; width:.66em; background:linear-gradient(var(--uow),var(--uow)) center top/2px 1em no-repeat, conic-gradient(from -33deg at 50% 100%,var(--uow) 66deg,transparent 0) center bottom/.66em .5em no-repeat; }
+.mapa-ramas h4{ margin:0 0 .3em; color:var(--uow); font-size:1em; line-height:1.2; }
+.mapa-ramas p{ margin:.25em 0; line-height:1.35; }
+.mapa-ramas .caja{ display:inline-block; border:2px solid var(--uow); padding:.15em .5em; }

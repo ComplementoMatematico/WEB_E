@@ -51,17 +51,14 @@
     </div>
   </section>
 
-  <section class="slide denso" data-titulo="Indeterminación evitable o no evitable" data-escala="1.5">
-    <table class="data">
-      <thead><tr><th></th><th>Evitable</th><th>No evitable (asintótica)</th></tr></thead>
-      <tbody>
-        <tr><td><strong>Forma</strong></td><td>$\dfrac00$</td><td>$\dfrac k0$, con $k\neq0$</td></tr>
-        <tr class="fragment"><td><strong>Ejemplo</strong></td><td>$\displaystyle\lim_{x\to2}\frac{x^2-4}{x-2}=\lim_{x\to2}(x+2)=4$</td><td>$\displaystyle\lim_{x\to2}\frac{x+1}{x-2}$, de la forma $\dfrac30$</td></tr>
-        <tr class="fragment"><td><strong>Qué se hace</strong></td><td>Se simplifica el factor $(x-a)$ y se vuelve a sustituir.</td><td>No hay factor que cancelar. Se estudia el <strong>sábado 26</strong>.</td></tr>
-        <tr class="fragment"><td><strong>En la gráfica</strong></td><td>Un <strong>hueco</strong> en $(2,4)$.</td><td>Una <strong>asíntota vertical</strong> en $x=2$.</td></tr>
-      </tbody>
-    </table>
-    <div class="observacion fragment" data-titulo="Simplificar antes de clasificar">
+  <section class="slide denso" data-titulo="Indeterminación evitable o no evitable" data-escala="1.25">
+<div class="mapa">
+<div class="mapa-top"><span class="mapa-raiz">Indeterminación</span><span class="mapa-que fragment"><i>¿Qué es?</i><b>Es una forma que, al sustituir, no permite conocer el límite</b></span></div>
+<div class="mapa-ramas" style="grid-template-columns:repeat(2,1fr)">
+<div class="fragment"><h4>Evitable</h4><p>Forma $\dfrac00$</p>$$\lim_{x\to2}\frac{x^2-4}{x-2}=\lim_{x\to2}(x+2)=4$$<p>Se simplifica el factor $(x-a)$ y se vuelve a sustituir.</p><p>La gráfica tiene un <strong>hueco</strong> en $(2,4)$.</p></div>
+<div class="fragment"><h4>No evitable (asintótica)</h4><p>Forma $\dfrac k0$, con $k\neq0$</p>$$\lim_{x\to2}\frac{x+1}{x-2},\ \text{ de la forma }\frac30$$<p>No hay factor que cancelar: se estudia en la clase 4.</p><p>La gráfica tiene una <strong>asíntota vertical</strong> en $x=2$.</p></div>
+</div></div>
+    <div class="observacion fragment" data-titulo="Simplificar antes de clasificar" style="margin-top:.8em">
       <p>$\dfrac{x}{x^2}$ parte como $\dfrac00$ cuando $x\to0$, pero al simplificar queda $\dfrac1x$, de la forma $\dfrac10$: resulta <strong>no evitable</strong>. La clasificación se decide <span class="rojo">después</span> de simplificar.</p>
     </div>
   </section>

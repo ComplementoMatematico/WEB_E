@@ -130,6 +130,13 @@ window.BEAMER = (function () {
       return pre + '\\begin{columns}[T]\n' + hijos.map((h, i) => '\\begin{column}{' + (0.96 * (a[i] || 1) / suma).toFixed(3) + '\\textwidth}\n' +
         (simple(h) ? pausa(h) + mixto(h).trim() : blk(h).trim()) + '\n\\end{column}').join('\n') + '\n\\end{columns}\n';
     }
+    if (cl.contains('mapa')) {   // mapa conceptual: raíz → caja, y ramas con flecha
+      const ramas = Array.from(el.querySelector('.mapa-ramas').children), n = ramas.length, que = el.querySelector('.mapa-que b');
+      let d = '{\\centering\\begin{tikzpicture}[x=0.96\\textwidth,y=1cm,ubbazul,thick]\n\\node[font=\\Large\\bfseries] (r) at (0.5,1) {' + inl(el.querySelector('.mapa-raiz')).trim() + '};\n';
+      if (que) d += '\\draw[-stealth] (r.east) -- node[above,font=\\scriptsize\\itshape]{?`Qué es?} ++(1.6cm,0) node[draw,right,font=\\scriptsize,align=center,text width=3cm] {' + inl(que).trim() + '};\n';
+      d += '\\draw (r.south) -- (0.5,0.35);\n\\draw (' + (0.5 / n).toFixed(4) + ',0.35) -- (' + (1 - 0.5 / n).toFixed(4) + ',0.35);\n' + ramas.map((_, i) => '\\draw[-stealth] (' + ((i + 0.5) / n).toFixed(4) + ',0.35) -- ++(0,-0.35);').join('\n') + '\n\\path (0,0) (1,0);\n\\end{tikzpicture}\\par}\n';
+      return pre + d + '\\begin{columns}[T]\n' + ramas.map(r => '\\begin{column}{' + (0.94 / n).toFixed(3) + '\\textwidth}\\centering\\scriptsize\n' + pausa(r) + '{\\bfseries\\color{ubbazul} ' + inl(r.querySelector('h4')).trim() + '\\par}\\smallskip\n' + mixto((c => { c.querySelector('h4').remove(); return c; })(r.cloneNode(true))).trim() + '\n\\end{column}').join('\n') + '\n\\end{columns}\n\\medskip\n';
+    }
     if (cl.contains('pyr')) return pre + pyr(el);
     if (cl.contains('qr')) return pre + '{\\centering {\\color[HTML]{1F3554}\\qrcode[height=3cm]{' + escURL(el.dataset.url) + '}}\\par' + (el.dataset.etiqueta ? '\\vspace{3pt}{\\small ' + texto(el.dataset.etiqueta) + '}\\par' : '') + '}\n';
     if (cl.contains('codigo') || t === 'PRE') { fragil = true; return pre + '\\begingroup\\footnotesize\n\\begin{verbatim}\n' + aASCII(el.textContent.replace(/\n+$/, '')) + '\n\\end{verbatim}\n\\endgroup\n'; }
