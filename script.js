@@ -73,6 +73,14 @@ const DOCS = [
   {
     etapa: "actual",
     tipo: "pdf",
+    titulo: "Listado 2 · Álgebra",
+    descripcion: "Unidad 2 (nivel certamen): dominio, recorrido, inyectividad e inversa, composición y transformación de gráficas, ecuaciones polinómicas, exponenciales, logarítmicas y trigonométricas, con problemas en contexto. Indica el énfasis de cada evaluación. Respuestas al final.",
+    meta: "Álgebra · 44 ejercicios (PDF)",
+    url: "material/LISTADOS/LISTADO_02_ALGEBRA.pdf"
+  },
+  {
+    etapa: "actual",
+    tipo: "pdf",
     titulo: "Apuntes · Clase 01 de Cálculo",
     descripcion: "(14-DIC) Desarrollo en clase de los ejercicios 3(a), 7(b) y 7(c) del Listado 1: límites laterales y demostraciones ε-δ.",
     meta: "Cálculo · Apuntes de la clase (PDF)",

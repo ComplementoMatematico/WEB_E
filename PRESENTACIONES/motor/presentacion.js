@@ -15,6 +15,7 @@
      7. Navegación, fragmentos, zoom por diapositiva, temporizador.
    Botones del pie:  ‹  ◔ (temporizador)  ⬇ (guardar tamaños)  TeX  ⤢  ›
    Teclas: ← → espacio · +/− tamaño del CONTENIDO · T temporizador · F pantalla completa
+           L escribir encima · H hoja en blanco · P puntero (motor/lapiz.js)
            Ctrl+S guarda tamaños · B exporta Beamer · E exporta HTML único
    ===================================================================== */
 (async function () {
@@ -130,7 +131,7 @@
   /* ── 5. Armar el escenario ────────────────────────────────────────── */
   document.body.insertAdjacentHTML('afterbegin',
     '<div class="progress" id="progress"></div>' +
-    '<div class="hint" id="hint">← → navegar · +/− tamaño del contenido · Ctrl+S guarda tamaños · T temporizador · B exporta Beamer</div>' +
+    '<div class="hint" id="hint">← → navegar · L escribir encima · H hoja en blanco · +/− tamaño · T temporizador · F pantalla completa</div>' +
     '<div class="viewport" id="viewport"><div class="stage" id="stage"></div></div>');
   const stage = $('#stage'), viewport = $('#viewport');
 
@@ -253,8 +254,10 @@
   function animacionFinal(a) {
     slides.forEach((s, i) => { if (!s.classList.contains('finale-slide')) return; s.classList.remove('play'); if (i === a) { void s.offsetWidth; s.classList.add('play'); } });
   }
-  let ultimo = -1;
+  let ultimo = -1, actual = idx;
   function actualizar() {
+    if (idx !== ultimo) document.dispatchEvent(new CustomEvent('pres:antes'));   // motor/lapiz.js termina el trazo en curso
+    actual = idx;
     slides.forEach((s, i) => s.classList.toggle('active', i === idx));
     progress.style.width = ((idx + 1) / total * 100) + '%';
     pintarPagina();
@@ -263,6 +266,7 @@
     if (idx !== ultimo) {
       autoFragmentos(slides[idx]); videos(idx); animacionFinal(idx); ultimo = idx;
       const t = slides[idx].dataset.tiempo; if (t && window.TEMPORIZADOR) window.TEMPORIZADOR.precargar(t);
+      document.dispatchEvent(new CustomEvent('pres:cambio', { detail: idx }));
     }
   }
   function ir(i) { idx = Math.max(0, Math.min(total - 1, i)); revelar(idx, frags(idx).length); actualizar(); }
@@ -280,11 +284,11 @@
   window.addEventListener('hashchange', () => { const h = parseInt(location.hash.slice(1), 10); if (h >= 1 && h <= total && h - 1 !== idx) ir(h - 1); });
 
   function pantallaCompleta() {
-    if (!document.fullscreenElement) (stage.requestFullscreen || stage.webkitRequestFullscreen || function () {}).call(stage);
+    if (!document.fullscreenElement) { const d = document.documentElement; (d.requestFullscreen || d.webkitRequestFullscreen || function () {}).call(d); }   // la página, no el escenario: así conserva 1280×720 y lo escrito no se corre
     else (document.exitFullscreen || document.webkitExitFullscreen || function () {}).call(document);
   }
   $('#fsBtn').onclick = pantallaCompleta;
-  function encajar() { stage.style.transform = 'scale(' + Math.min(viewport.clientWidth / 1280, viewport.clientHeight / 720) * 0.94 + ')'; }
+  function encajar() { stage.style.transform = 'scale(' + Math.min(viewport.clientWidth / 1280, viewport.clientHeight / 720) * (document.fullscreenElement ? 1 : 0.94) + ')'; }
   window.addEventListener('resize', encajar); document.addEventListener('fullscreenchange', encajar); encajar();
 
   document.addEventListener('keydown', e => {
@@ -370,7 +374,7 @@
       const t = await texto(src); const n = document.createElement('script');
       if (t != null) { n.textContent = t.replace(/<\/script/gi, '<\\/script'); s.replaceWith(n); } else faltan.push(src);
     }
-    for (const extra of ['motor/beamer.js', 'motor/temporizador.js']) {   // el exportador y el temporizador también van dentro
+    for (const extra of ['motor/beamer.js', 'motor/temporizador.js', 'motor/lapiz.js']) {   // el exportador y el temporizador también van dentro
       const bt = await texto(extra);
       if (bt) { const n = document.createElement('script'); n.textContent = bt.replace(/<\/script/gi, '<\\/script'); doc.querySelector('body').appendChild(n); }
     }
@@ -416,7 +420,10 @@
     new window.QRCode(caja, { text: q.dataset.url, width: 300, height: 300, colorDark: '#1F3554', colorLight: '#ffffff', correctLevel: window.QRCode.CorrectLevel.H });
     if (q.dataset.etiqueta) q.appendChild(crear('div', 'qr-lbl', esc(q.dataset.etiqueta)));
   });
-  window.PRESENTACION = { id, meta, CFG, fuente, ir };
+  window.PRESENTACION = { id, meta, CFG, fuente, ir, slides, get indice() { return actual; } };
+  /* Escribir encima (motor/lapiz.js): si faltara el archivo, la presentación funciona igual */
+  if (!window.LAPIZ) await cargar('motor/lapiz.js');
+  if (window.LAPIZ) window.LAPIZ.iniciar(window.PRESENTACION).catch(e => console.error('lapiz.js', e));
 })();
 
 /* SVG de la animación final (idéntico al de tu plantilla) */

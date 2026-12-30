@@ -1,7 +1,7 @@
-/* Generado por la Planificación General el 2026-12-29 16:08.
+/* Generado por la Planificación General el 2026-12-29 20:46.
    NO editar a mano: se reescribe al publicar. */
 window.PLAN_ESTUDIANTE = {
-  "generado": "2026-12-29T16:08",
+  "generado": "2026-12-29T20:46",
   "estudiante": {
     "nombre": "Fernando Ramirez",
     "asignatura": "2° año Ingeniería en Informática"
@@ -20,7 +20,7 @@ window.PLAN_ESTUDIANTE = {
         "objetivo": "Consolidar las bases de Álgebra y de Cálculo Diferencial e Integral del primer año de Ingeniería en Informática, para que Fernando razone con rigor, resuelva problemas de forma autónoma y enfrente con seguridad sus evaluaciones universitarias.",
         "inicio": "2026-12-14",
         "fin": "2027-02-28",
-        "horario": "Lunes 21:00–22:00 (Cálculo Diferencial e Integral) · Martes 21:00–22:00 (Álgebra) · Miércoles en la mañana · máx. 2 h (evaluación asincrónica de Álgebra) · Sábado 21:00–22:00 (Cálculo Diferencial e Integral) · Sábado 22:00–23:00 (Álgebra) · Domingo durante el día · máx. 2 h (evaluación asincrónica de Cálculo Diferencial e Integral)",
+        "horario": "Lunes 21:00–22:00 (Cálculo Diferencial e Integral) · Martes 21:00–22:00 (Álgebra) · Miércoles 18:00 hrs · máx. 2 h (evaluación asincrónica de Álgebra) · Sábado 21:00–22:00 (Cálculo Diferencial e Integral) · Sábado 22:00–23:00 (Álgebra) · Domingo 18:00 hrs · máx. 2 h (evaluación asincrónica de Cálculo Diferencial e Integral)",
         "frecuencia": "Semanal",
         "bloques": [
           {
@@ -41,11 +41,11 @@ window.PLAN_ESTUDIANTE = {
           },
           {
             "dia": "Miércoles",
-            "inicio": "09:00",
-            "fin": "11:00",
+            "inicio": "18:00",
+            "fin": "20:00",
             "linea": "ALG",
             "asinc": true,
-            "ventana": "en la mañana · máx. 2 h"
+            "ventana": "18:00 hrs · máx. 2 h"
           },
           {
             "dia": "Sábado",
@@ -65,11 +65,11 @@ window.PLAN_ESTUDIANTE = {
           },
           {
             "dia": "Domingo",
-            "inicio": "10:00",
-            "fin": "12:00",
+            "inicio": "18:00",
+            "fin": "20:00",
             "linea": "CAL",
             "asinc": true,
-            "ventana": "durante el día · máx. 2 h"
+            "ventana": "18:00 hrs · máx. 2 h"
           }
         ]
       },
@@ -129,7 +129,7 @@ window.PLAN_ESTUDIANTE = {
           "Dudas entre clases por la sección Dudas (texto, fórmulas e imágenes)."
         ],
         "evaluacion": [
-          "22 evaluaciones asincrónicas: 11 de Álgebra (miércoles en la mañana; la primera, el 16 de diciembre a las 20:00) y 11 de Cálculo (domingo), de máximo 2 horas cada una.",
+          "22 evaluaciones asincrónicas: 11 de Álgebra (miércoles) y 11 de Cálculo (domingo), a las 18:00 y de máximo 2 horas cada una. Las fechas que cambian figuran en el calendario.",
           "Álgebra: todas las evaluaciones son solemnes y globales. Incluyen toda la materia de la asignatura, con la mayor exigencia en lo visto en las últimas clases.",
           "Cálculo: cada evaluación abarca las dos clases de esa semana.",
           "Cada evaluación se corrige con una pauta de indicadores en tres niveles de logro: logrado, en desarrollo y por lograr.",
@@ -987,10 +987,39 @@ window.PLAN_ESTUDIANTE = {
           "tema": "Funciones: dominio, recorrido, gráfica, inyectividad e inversa",
           "objetivo": "Analizar una función y determinar su inversa cuando existe.",
           "material": [],
-          "agenda": [],
-          "archivo": "",
+          "agenda": [
+            {
+              "texto": "Activación: ejercicio 1, ¿es una función?",
+              "min": 4
+            },
+            {
+              "texto": "Dominio y recorrido: ejercicios 2(a), 2(d), 3(a) y 3(d)",
+              "min": 15
+            },
+            {
+              "texto": "Leer una gráfica: ejercicio 5",
+              "min": 4
+            },
+            {
+              "texto": "Inyectividad: ejercicios 8(a), (b), (c) y 13(a)",
+              "min": 13
+            },
+            {
+              "texto": "Función biyectiva e inversa: ejercicio 9",
+              "min": 7
+            },
+            {
+              "texto": "Ejercicios 10, 11 y 17",
+              "min": 14
+            },
+            {
+              "texto": "Cierre y ticket de salida",
+              "min": 3
+            }
+          ],
+          "archivo": "P20261214_S13",
           "guia": false,
-          "pres": false,
+          "pres": true,
           "linea": "ALG",
           "asinc": false,
           "fecha": "2026-12-29",
@@ -1014,10 +1043,10 @@ window.PLAN_ESTUDIANTE = {
           "linea": "ALG",
           "asinc": true,
           "fecha": "2026-12-30",
-          "inicio": "09:00",
-          "fin": "11:00",
+          "inicio": "18:00",
+          "fin": "20:00",
           "estado": "programada",
-          "ventana": "en la mañana · máx. 2 h",
+          "ventana": "18:00 hrs · máx. 2 h",
           "proximaEval": true,
           "nl": 3,
           "totl": 11
@@ -1098,10 +1127,10 @@ window.PLAN_ESTUDIANTE = {
           "linea": "CAL",
           "asinc": true,
           "fecha": "2027-01-03",
-          "inicio": "10:00",
-          "fin": "12:00",
+          "inicio": "18:00",
+          "fin": "20:00",
           "estado": "programada",
-          "ventana": "durante el día · máx. 2 h",
+          "ventana": "18:00 hrs · máx. 2 h",
           "proximaEval": false,
           "nl": 3,
           "totl": 11
@@ -1160,10 +1189,10 @@ window.PLAN_ESTUDIANTE = {
           "linea": "ALG",
           "asinc": true,
           "fecha": "2027-01-06",
-          "inicio": "09:00",
-          "fin": "11:00",
+          "inicio": "18:00",
+          "fin": "20:00",
           "estado": "programada",
-          "ventana": "en la mañana · máx. 2 h",
+          "ventana": "18:00 hrs · máx. 2 h",
           "proximaEval": false,
           "nl": 4,
           "totl": 11
@@ -1222,10 +1251,10 @@ window.PLAN_ESTUDIANTE = {
           "linea": "CAL",
           "asinc": true,
           "fecha": "2027-01-10",
-          "inicio": "10:00",
-          "fin": "12:00",
+          "inicio": "18:00",
+          "fin": "20:00",
           "estado": "programada",
-          "ventana": "durante el día · máx. 2 h",
+          "ventana": "18:00 hrs · máx. 2 h",
           "proximaEval": false,
           "nl": 4,
           "totl": 11
@@ -1284,10 +1313,10 @@ window.PLAN_ESTUDIANTE = {
           "linea": "ALG",
           "asinc": true,
           "fecha": "2027-01-13",
-          "inicio": "09:00",
-          "fin": "11:00",
+          "inicio": "18:00",
+          "fin": "20:00",
           "estado": "programada",
-          "ventana": "en la mañana · máx. 2 h",
+          "ventana": "18:00 hrs · máx. 2 h",
           "proximaEval": false,
           "nl": 5,
           "totl": 11
@@ -1346,10 +1375,10 @@ window.PLAN_ESTUDIANTE = {
           "linea": "CAL",
           "asinc": true,
           "fecha": "2027-01-17",
-          "inicio": "10:00",
-          "fin": "12:00",
+          "inicio": "18:00",
+          "fin": "20:00",
           "estado": "programada",
-          "ventana": "durante el día · máx. 2 h",
+          "ventana": "18:00 hrs · máx. 2 h",
           "proximaEval": false,
           "nl": 5,
           "totl": 11
@@ -1408,10 +1437,10 @@ window.PLAN_ESTUDIANTE = {
           "linea": "ALG",
           "asinc": true,
           "fecha": "2027-01-20",
-          "inicio": "09:00",
-          "fin": "11:00",
+          "inicio": "18:00",
+          "fin": "20:00",
           "estado": "programada",
-          "ventana": "en la mañana · máx. 2 h",
+          "ventana": "18:00 hrs · máx. 2 h",
           "proximaEval": false,
           "nl": 6,
           "totl": 11
@@ -1470,10 +1499,10 @@ window.PLAN_ESTUDIANTE = {
           "linea": "CAL",
           "asinc": true,
           "fecha": "2027-01-24",
-          "inicio": "10:00",
-          "fin": "12:00",
+          "inicio": "18:00",
+          "fin": "20:00",
           "estado": "programada",
-          "ventana": "durante el día · máx. 2 h",
+          "ventana": "18:00 hrs · máx. 2 h",
           "proximaEval": false,
           "nl": 6,
           "totl": 11
@@ -1532,10 +1561,10 @@ window.PLAN_ESTUDIANTE = {
           "linea": "ALG",
           "asinc": true,
           "fecha": "2027-01-27",
-          "inicio": "09:00",
-          "fin": "11:00",
+          "inicio": "18:00",
+          "fin": "20:00",
           "estado": "programada",
-          "ventana": "en la mañana · máx. 2 h",
+          "ventana": "18:00 hrs · máx. 2 h",
           "proximaEval": false,
           "nl": 7,
           "totl": 11
@@ -1594,10 +1623,10 @@ window.PLAN_ESTUDIANTE = {
           "linea": "CAL",
           "asinc": true,
           "fecha": "2027-01-31",
-          "inicio": "10:00",
-          "fin": "12:00",
+          "inicio": "18:00",
+          "fin": "20:00",
           "estado": "programada",
-          "ventana": "durante el día · máx. 2 h",
+          "ventana": "18:00 hrs · máx. 2 h",
           "proximaEval": false,
           "nl": 7,
           "totl": 11
@@ -1656,10 +1685,10 @@ window.PLAN_ESTUDIANTE = {
           "linea": "ALG",
           "asinc": true,
           "fecha": "2027-02-03",
-          "inicio": "09:00",
-          "fin": "11:00",
+          "inicio": "18:00",
+          "fin": "20:00",
           "estado": "programada",
-          "ventana": "en la mañana · máx. 2 h",
+          "ventana": "18:00 hrs · máx. 2 h",
           "proximaEval": false,
           "nl": 8,
           "totl": 11
@@ -1718,10 +1747,10 @@ window.PLAN_ESTUDIANTE = {
           "linea": "CAL",
           "asinc": true,
           "fecha": "2027-02-07",
-          "inicio": "10:00",
-          "fin": "12:00",
+          "inicio": "18:00",
+          "fin": "20:00",
           "estado": "programada",
-          "ventana": "durante el día · máx. 2 h",
+          "ventana": "18:00 hrs · máx. 2 h",
           "proximaEval": false,
           "nl": 8,
           "totl": 11
@@ -1780,10 +1809,10 @@ window.PLAN_ESTUDIANTE = {
           "linea": "ALG",
           "asinc": true,
           "fecha": "2027-02-10",
-          "inicio": "09:00",
-          "fin": "11:00",
+          "inicio": "18:00",
+          "fin": "20:00",
           "estado": "programada",
-          "ventana": "en la mañana · máx. 2 h",
+          "ventana": "18:00 hrs · máx. 2 h",
           "proximaEval": false,
           "nl": 9,
           "totl": 11
@@ -1842,10 +1871,10 @@ window.PLAN_ESTUDIANTE = {
           "linea": "CAL",
           "asinc": true,
           "fecha": "2027-02-14",
-          "inicio": "10:00",
-          "fin": "12:00",
+          "inicio": "18:00",
+          "fin": "20:00",
           "estado": "programada",
-          "ventana": "durante el día · máx. 2 h",
+          "ventana": "18:00 hrs · máx. 2 h",
           "proximaEval": false,
           "nl": 9,
           "totl": 11
@@ -1904,10 +1933,10 @@ window.PLAN_ESTUDIANTE = {
           "linea": "ALG",
           "asinc": true,
           "fecha": "2027-02-17",
-          "inicio": "09:00",
-          "fin": "11:00",
+          "inicio": "18:00",
+          "fin": "20:00",
           "estado": "programada",
-          "ventana": "en la mañana · máx. 2 h",
+          "ventana": "18:00 hrs · máx. 2 h",
           "proximaEval": false,
           "nl": 10,
           "totl": 11
@@ -1966,10 +1995,10 @@ window.PLAN_ESTUDIANTE = {
           "linea": "CAL",
           "asinc": true,
           "fecha": "2027-02-21",
-          "inicio": "10:00",
-          "fin": "12:00",
+          "inicio": "18:00",
+          "fin": "20:00",
           "estado": "programada",
-          "ventana": "durante el día · máx. 2 h",
+          "ventana": "18:00 hrs · máx. 2 h",
           "proximaEval": false,
           "nl": 10,
           "totl": 11
@@ -2028,10 +2057,10 @@ window.PLAN_ESTUDIANTE = {
           "linea": "ALG",
           "asinc": true,
           "fecha": "2027-02-24",
-          "inicio": "09:00",
-          "fin": "11:00",
+          "inicio": "18:00",
+          "fin": "20:00",
           "estado": "programada",
-          "ventana": "en la mañana · máx. 2 h",
+          "ventana": "18:00 hrs · máx. 2 h",
           "proximaEval": false,
           "nl": 11,
           "totl": 11
@@ -2090,16 +2119,33 @@ window.PLAN_ESTUDIANTE = {
           "linea": "CAL",
           "asinc": true,
           "fecha": "2027-02-28",
-          "inicio": "10:00",
-          "fin": "12:00",
+          "inicio": "18:00",
+          "fin": "20:00",
           "estado": "programada",
-          "ventana": "durante el día · máx. 2 h",
+          "ventana": "18:00 hrs · máx. 2 h",
           "proximaEval": false,
           "nl": 11,
           "totl": 11
         }
       ],
       "cambiosHorario": [
+        {
+          "registrado": "2026-12-29",
+          "que": "Evaluación 3 de Álgebra",
+          "estado": "movida",
+          "antes": {
+            "fecha": "2026-12-30",
+            "inicio": "09:00",
+            "fin": "11:00",
+            "ventana": "en la mañana · máx. 2 h"
+          },
+          "ahora": {
+            "fecha": "2026-12-30",
+            "inicio": "18:00",
+            "fin": "20:00",
+            "ventana": "18:00 hrs · máx. 2 h"
+          }
+        },
         {
           "registrado": "2026-12-29",
           "que": "Clase 5 de Álgebra",
@@ -2310,7 +2356,7 @@ window.PLAN_ESTUDIANTE = {
     "objetivo": "Consolidar las bases de Álgebra y de Cálculo Diferencial e Integral del primer año de Ingeniería en Informática, para que Fernando razone con rigor, resuelva problemas de forma autónoma y enfrente con seguridad sus evaluaciones universitarias.",
     "inicio": "2026-12-14",
     "fin": "2027-02-28",
-    "horario": "Lunes 21:00–22:00 (Cálculo Diferencial e Integral) · Martes 21:00–22:00 (Álgebra) · Miércoles en la mañana · máx. 2 h (evaluación asincrónica de Álgebra) · Sábado 21:00–22:00 (Cálculo Diferencial e Integral) · Sábado 22:00–23:00 (Álgebra) · Domingo durante el día · máx. 2 h (evaluación asincrónica de Cálculo Diferencial e Integral)",
+    "horario": "Lunes 21:00–22:00 (Cálculo Diferencial e Integral) · Martes 21:00–22:00 (Álgebra) · Miércoles 18:00 hrs · máx. 2 h (evaluación asincrónica de Álgebra) · Sábado 21:00–22:00 (Cálculo Diferencial e Integral) · Sábado 22:00–23:00 (Álgebra) · Domingo 18:00 hrs · máx. 2 h (evaluación asincrónica de Cálculo Diferencial e Integral)",
     "frecuencia": "Semanal",
     "bloques": [
       {
@@ -2331,11 +2377,11 @@ window.PLAN_ESTUDIANTE = {
       },
       {
         "dia": "Miércoles",
-        "inicio": "09:00",
-        "fin": "11:00",
+        "inicio": "18:00",
+        "fin": "20:00",
         "linea": "ALG",
         "asinc": true,
-        "ventana": "en la mañana · máx. 2 h"
+        "ventana": "18:00 hrs · máx. 2 h"
       },
       {
         "dia": "Sábado",
@@ -2355,11 +2401,11 @@ window.PLAN_ESTUDIANTE = {
       },
       {
         "dia": "Domingo",
-        "inicio": "10:00",
-        "fin": "12:00",
+        "inicio": "18:00",
+        "fin": "20:00",
         "linea": "CAL",
         "asinc": true,
-        "ventana": "durante el día · máx. 2 h"
+        "ventana": "18:00 hrs · máx. 2 h"
       }
     ]
   },
@@ -3207,10 +3253,39 @@ window.PLAN_ESTUDIANTE = {
       "tema": "Funciones: dominio, recorrido, gráfica, inyectividad e inversa",
       "objetivo": "Analizar una función y determinar su inversa cuando existe.",
       "material": [],
-      "agenda": [],
-      "archivo": "",
+      "agenda": [
+        {
+          "texto": "Activación: ejercicio 1, ¿es una función?",
+          "min": 4
+        },
+        {
+          "texto": "Dominio y recorrido: ejercicios 2(a), 2(d), 3(a) y 3(d)",
+          "min": 15
+        },
+        {
+          "texto": "Leer una gráfica: ejercicio 5",
+          "min": 4
+        },
+        {
+          "texto": "Inyectividad: ejercicios 8(a), (b), (c) y 13(a)",
+          "min": 13
+        },
+        {
+          "texto": "Función biyectiva e inversa: ejercicio 9",
+          "min": 7
+        },
+        {
+          "texto": "Ejercicios 10, 11 y 17",
+          "min": 14
+        },
+        {
+          "texto": "Cierre y ticket de salida",
+          "min": 3
+        }
+      ],
+      "archivo": "P20261214_S13",
       "guia": false,
-      "pres": false,
+      "pres": true,
       "linea": "ALG",
       "asinc": false,
       "fecha": "2026-12-29",
@@ -3234,10 +3309,10 @@ window.PLAN_ESTUDIANTE = {
       "linea": "ALG",
       "asinc": true,
       "fecha": "2026-12-30",
-      "inicio": "09:00",
-      "fin": "11:00",
+      "inicio": "18:00",
+      "fin": "20:00",
       "estado": "programada",
-      "ventana": "en la mañana · máx. 2 h",
+      "ventana": "18:00 hrs · máx. 2 h",
       "proximaEval": true,
       "nl": 3,
       "totl": 11
@@ -3318,10 +3393,10 @@ window.PLAN_ESTUDIANTE = {
       "linea": "CAL",
       "asinc": true,
       "fecha": "2027-01-03",
-      "inicio": "10:00",
-      "fin": "12:00",
+      "inicio": "18:00",
+      "fin": "20:00",
       "estado": "programada",
-      "ventana": "durante el día · máx. 2 h",
+      "ventana": "18:00 hrs · máx. 2 h",
       "proximaEval": false,
       "nl": 3,
       "totl": 11
@@ -3380,10 +3455,10 @@ window.PLAN_ESTUDIANTE = {
       "linea": "ALG",
       "asinc": true,
       "fecha": "2027-01-06",
-      "inicio": "09:00",
-      "fin": "11:00",
+      "inicio": "18:00",
+      "fin": "20:00",
       "estado": "programada",
-      "ventana": "en la mañana · máx. 2 h",
+      "ventana": "18:00 hrs · máx. 2 h",
       "proximaEval": false,
       "nl": 4,
       "totl": 11
@@ -3442,10 +3517,10 @@ window.PLAN_ESTUDIANTE = {
       "linea": "CAL",
       "asinc": true,
       "fecha": "2027-01-10",
-      "inicio": "10:00",
-      "fin": "12:00",
+      "inicio": "18:00",
+      "fin": "20:00",
       "estado": "programada",
-      "ventana": "durante el día · máx. 2 h",
+      "ventana": "18:00 hrs · máx. 2 h",
       "proximaEval": false,
       "nl": 4,
       "totl": 11
@@ -3504,10 +3579,10 @@ window.PLAN_ESTUDIANTE = {
       "linea": "ALG",
       "asinc": true,
       "fecha": "2027-01-13",
-      "inicio": "09:00",
-      "fin": "11:00",
+      "inicio": "18:00",
+      "fin": "20:00",
       "estado": "programada",
-      "ventana": "en la mañana · máx. 2 h",
+      "ventana": "18:00 hrs · máx. 2 h",
       "proximaEval": false,
       "nl": 5,
       "totl": 11
@@ -3566,10 +3641,10 @@ window.PLAN_ESTUDIANTE = {
       "linea": "CAL",
       "asinc": true,
       "fecha": "2027-01-17",
-      "inicio": "10:00",
-      "fin": "12:00",
+      "inicio": "18:00",
+      "fin": "20:00",
       "estado": "programada",
-      "ventana": "durante el día · máx. 2 h",
+      "ventana": "18:00 hrs · máx. 2 h",
       "proximaEval": false,
       "nl": 5,
       "totl": 11
@@ -3628,10 +3703,10 @@ window.PLAN_ESTUDIANTE = {
       "linea": "ALG",
       "asinc": true,
       "fecha": "2027-01-20",
-      "inicio": "09:00",
-      "fin": "11:00",
+      "inicio": "18:00",
+      "fin": "20:00",
       "estado": "programada",
-      "ventana": "en la mañana · máx. 2 h",
+      "ventana": "18:00 hrs · máx. 2 h",
       "proximaEval": false,
       "nl": 6,
       "totl": 11
@@ -3690,10 +3765,10 @@ window.PLAN_ESTUDIANTE = {
       "linea": "CAL",
       "asinc": true,
       "fecha": "2027-01-24",
-      "inicio": "10:00",
-      "fin": "12:00",
+      "inicio": "18:00",
+      "fin": "20:00",
       "estado": "programada",
-      "ventana": "durante el día · máx. 2 h",
+      "ventana": "18:00 hrs · máx. 2 h",
       "proximaEval": false,
       "nl": 6,
       "totl": 11
@@ -3752,10 +3827,10 @@ window.PLAN_ESTUDIANTE = {
       "linea": "ALG",
       "asinc": true,
       "fecha": "2027-01-27",
-      "inicio": "09:00",
-      "fin": "11:00",
+      "inicio": "18:00",
+      "fin": "20:00",
       "estado": "programada",
-      "ventana": "en la mañana · máx. 2 h",
+      "ventana": "18:00 hrs · máx. 2 h",
       "proximaEval": false,
       "nl": 7,
       "totl": 11
@@ -3814,10 +3889,10 @@ window.PLAN_ESTUDIANTE = {
       "linea": "CAL",
       "asinc": true,
       "fecha": "2027-01-31",
-      "inicio": "10:00",
-      "fin": "12:00",
+      "inicio": "18:00",
+      "fin": "20:00",
       "estado": "programada",
-      "ventana": "durante el día · máx. 2 h",
+      "ventana": "18:00 hrs · máx. 2 h",
       "proximaEval": false,
       "nl": 7,
       "totl": 11
@@ -3876,10 +3951,10 @@ window.PLAN_ESTUDIANTE = {
       "linea": "ALG",
       "asinc": true,
       "fecha": "2027-02-03",
-      "inicio": "09:00",
-      "fin": "11:00",
+      "inicio": "18:00",
+      "fin": "20:00",
       "estado": "programada",
-      "ventana": "en la mañana · máx. 2 h",
+      "ventana": "18:00 hrs · máx. 2 h",
       "proximaEval": false,
       "nl": 8,
       "totl": 11
@@ -3938,10 +4013,10 @@ window.PLAN_ESTUDIANTE = {
       "linea": "CAL",
       "asinc": true,
       "fecha": "2027-02-07",
-      "inicio": "10:00",
-      "fin": "12:00",
+      "inicio": "18:00",
+      "fin": "20:00",
       "estado": "programada",
-      "ventana": "durante el día · máx. 2 h",
+      "ventana": "18:00 hrs · máx. 2 h",
       "proximaEval": false,
       "nl": 8,
       "totl": 11
@@ -4000,10 +4075,10 @@ window.PLAN_ESTUDIANTE = {
       "linea": "ALG",
       "asinc": true,
       "fecha": "2027-02-10",
-      "inicio": "09:00",
-      "fin": "11:00",
+      "inicio": "18:00",
+      "fin": "20:00",
       "estado": "programada",
-      "ventana": "en la mañana · máx. 2 h",
+      "ventana": "18:00 hrs · máx. 2 h",
       "proximaEval": false,
       "nl": 9,
       "totl": 11
@@ -4062,10 +4137,10 @@ window.PLAN_ESTUDIANTE = {
       "linea": "CAL",
       "asinc": true,
       "fecha": "2027-02-14",
-      "inicio": "10:00",
-      "fin": "12:00",
+      "inicio": "18:00",
+      "fin": "20:00",
       "estado": "programada",
-      "ventana": "durante el día · máx. 2 h",
+      "ventana": "18:00 hrs · máx. 2 h",
       "proximaEval": false,
       "nl": 9,
       "totl": 11
@@ -4124,10 +4199,10 @@ window.PLAN_ESTUDIANTE = {
       "linea": "ALG",
       "asinc": true,
       "fecha": "2027-02-17",
-      "inicio": "09:00",
-      "fin": "11:00",
+      "inicio": "18:00",
+      "fin": "20:00",
       "estado": "programada",
-      "ventana": "en la mañana · máx. 2 h",
+      "ventana": "18:00 hrs · máx. 2 h",
       "proximaEval": false,
       "nl": 10,
       "totl": 11
@@ -4186,10 +4261,10 @@ window.PLAN_ESTUDIANTE = {
       "linea": "CAL",
       "asinc": true,
       "fecha": "2027-02-21",
-      "inicio": "10:00",
-      "fin": "12:00",
+      "inicio": "18:00",
+      "fin": "20:00",
       "estado": "programada",
-      "ventana": "durante el día · máx. 2 h",
+      "ventana": "18:00 hrs · máx. 2 h",
       "proximaEval": false,
       "nl": 10,
       "totl": 11
@@ -4248,10 +4323,10 @@ window.PLAN_ESTUDIANTE = {
       "linea": "ALG",
       "asinc": true,
       "fecha": "2027-02-24",
-      "inicio": "09:00",
-      "fin": "11:00",
+      "inicio": "18:00",
+      "fin": "20:00",
       "estado": "programada",
-      "ventana": "en la mañana · máx. 2 h",
+      "ventana": "18:00 hrs · máx. 2 h",
       "proximaEval": false,
       "nl": 11,
       "totl": 11
@@ -4310,10 +4385,10 @@ window.PLAN_ESTUDIANTE = {
       "linea": "CAL",
       "asinc": true,
       "fecha": "2027-02-28",
-      "inicio": "10:00",
-      "fin": "12:00",
+      "inicio": "18:00",
+      "fin": "20:00",
       "estado": "programada",
-      "ventana": "durante el día · máx. 2 h",
+      "ventana": "18:00 hrs · máx. 2 h",
       "proximaEval": false,
       "nl": 11,
       "totl": 11
